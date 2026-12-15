@@ -3,6 +3,8 @@
 Copies space/app.py, space/plain_language.py (if present), space/examples.json and space/rihai_rules/
 (no __pycache__, no .pyc) into space_static/py/ and writes space_static/py/manifest.json, a sorted
 list of every file under py/ (including the hand-written web_bridge.py) so index.html can fetch them.
+Also copies space/compare_examples.json (data of the "Compare on test notes" tab, built by
+scripts/build_space_compare.py) next to index.html: the page fetches it, Python never loads it.
 
 Safe to run again: the copied files are replaced, web_bridge.py is never touched.
 
@@ -21,6 +23,8 @@ DEST = ROOT / "space_static" / "py"
 
 FILES = ["app.py", "plain_language.py", "examples.json"]
 TREES = ["rihai_rules"]
+# Plain data files for the page itself (copied next to index.html, not into py/, not in the manifest).
+PAGE_FILES = ["compare_examples.json"]
 # Never listed in the manifest (the manifest itself).
 SKIP_IN_MANIFEST = {"manifest.json"}
 
@@ -32,6 +36,11 @@ def _ignore(_dir: str, names: list[str]) -> set[str]:
 def build(src: Path = SRC, dest: Path = DEST) -> list[str]:
     """Copy the files and write manifest.json. Returns the manifest (paths relative to dest)."""
     dest.mkdir(parents=True, exist_ok=True)
+    for name in PAGE_FILES:
+        if (src / name).exists():
+            shutil.copyfile(src / name, dest.parent / name)
+        else:
+            raise FileNotFoundError(src / name)
     for name in FILES:
         source = src / name
         if source.exists():

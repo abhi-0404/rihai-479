@@ -140,3 +140,136 @@ def test_page_info_is_json_with_app_texts(bridge):
     assert info["disclaimer"] == bridge.app.DISCLAIMER
     assert len(info["example_labels"]) == 10
     assert info["sample_cases"] and info["sample_model_output"]
+
+
+# ---------------------------------------------------------------- "Compare on test notes" tab
+
+BENCH = ROOT / "runs" / "tmp_bench"
+EVAL = ROOT / "runs" / "eval"
+needs_runs = pytest.mark.skipif(
+    not (BENCH / "core.jsonl").exists() or not (EVAL / "final_results.json").exists(),
+    reason="local benchmark files and predictions (runs/) are not in this checkout",
+)
+
+
+def _load_compare_script():
+    spec = importlib.util.spec_from_file_location(
+        "build_space_compare", ROOT / "scripts" / "build_space_compare.py"
+    )
+    module = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(module)
+    return module
+
+
+@pytest.fixture(scope="module")
+def compare_data():
+    return json.loads((STATIC / "compare_examples.json").read_text(encoding="utf-8"))
+
+
+def test_compare_data_is_copied_next_to_the_page(built):
+    assert (STATIC / "compare_examples.json").read_bytes() == (
+        ROOT / "space" / "compare_examples.json"
+    ).read_bytes()
+    assert (STATIC / "compare_examples.json").stat().st_size < 2_000_000
+    manifest = json.loads((PY / "manifest.json").read_text(encoding="utf-8"))["files"]
+    assert "compare_examples.json" not in manifest  # Python never loads it
+
+
+def test_compare_data_shape(compare_data):
+    notes = compare_data["notes"]
+    assert 50 <= len(notes) <= 80
+    assert {n["set"] for n in notes} == {"core", "messy3", "marathi"}
+    assert {n["lang"] for n in notes} == {"English", "Hindi", "Roman Hindi", "Marathi"}
+    assert len({n["id"] for n in notes}) == len(notes)
+    assert sum(1 for n in notes if n["disagree"]) >= 20
+    assert any(not n["disagree"] and n["final"]["right"] for n in notes)  # both-right notes
+    assert any(not n["final"]["right"] for n in notes)  # the final model's mistakes stay in
+    for n in notes:
+        assert n["note"].strip()
+        for who in ("untrained", "final"):
+            m = n[who]
+            assert m["status_title"]
+            assert m["right"] == (m["status"] == n["key"]["status"])
+            if m["valid"]:
+                assert set(m["facts"]) == {
+                    "offences",
+                    "custody_start",
+                    "reference_date",
+                    "first_time_offender",
+                    "other_pending_cases",
+                    "missing_facts",
+                }
+        same = (n["untrained"]["status"], n["untrained"]["eligible_from"]) == (
+            n["final"]["status"],
+            n["final"]["eligible_from"],
+        )
+        assert n["disagree"] == (not same)
+
+
+def test_compare_totals_match_final_results(compare_data):
+    path = ROOT / "runs" / "eval" / "final_results.json"
+    totals = compare_data["totals"]
+    assert totals["core"]["untrained_pct"] == 82.9 and totals["core"]["final_pct"] == 98.9
+    assert totals["core"]["n"] == 700
+    if path.exists():
+        cells = json.loads(path.read_text(encoding="utf-8"))["cells"]
+        for split, t in totals.items():
+            assert t["untrained_right"] == cells["untrained"][split]["right_decision_count"]
+            assert t["final_right"] == cells["v2inv_run1"][split]["right_decision_count"]
+            assert t["n"] == cells["v2inv_run1"][split]["n"]
+
+
+def test_compare_page_is_wired():
+    html = (STATIC / "index.html").read_text(encoding="utf-8")
+    for needed in ("tab-compare", "panel-compare", "cmp-set", "cmp-lang", "cmp-diff", "cmp-list"):
+        assert f'id="{needed}"' in html, needed
+    assert "Compare on test notes" in html and "Only where they disagree" in html
+    js = (STATIC / "main.js").read_text(encoding="utf-8")
+    assert 'fetch("compare_examples.json")' in js
+    for path in (STATIC / "main.js", STATIC / "style.css", STATIC / "index.html"):
+        text = path.read_text(encoding="utf-8")
+        assert "\u2014" not in text and "\u2013" not in text, path.name
+    for path in (ROOT / "scripts" / "build_space_compare.py", STATIC / "compare_examples.json"):
+        text = path.read_text(encoding="utf-8")
+        assert "\u2014" not in text and "\u2013" not in text, path.name
+
+
+@needs_runs
+def test_compare_builder_reproduces_the_committed_data(compare_data):
+    script = _load_compare_script()
+    data = script.build()
+    assert data == compare_data
+
+
+@needs_runs
+def test_compare_builder_decisions_match_the_scorer():
+    """A note's badge is the scorer's p_correct: counts over a whole set equal final_results.json."""
+    from rihai.eval.pipeline import default_engine
+    from rihai.eval.score import read_jsonl, score_item
+
+    script = _load_compare_script()
+    engine = default_engine()
+    bench = read_jsonl(BENCH / "marathi.jsonl")
+    raw = {
+        p["id"]: p["raw"]
+        for p in read_jsonl(EVAL / "qwen3.5-4b" / "zero_shot" / "marathi" / "predictions.jsonl")
+    }
+    rows = bench[:25]
+    for row in rows:
+        entry = script.model_entry(row, raw[row["id"]], engine)
+        item = score_item(row, raw[row["id"]], engine)
+        assert entry["right"] == item["p_correct"]
+        assert entry["status"] == item["p_status"]
+    chosen = script.build_set("marathi", engine)
+    assert all(n["set"] == "marathi" for n in chosen)
+    # Final model is 200/200 on Marathi, so only fixes and both-right notes are picked.
+    assert all(n["final"]["right"] for n in chosen)
+    assert len(chosen) == script.CAP_FIXES["marathi"] + script.CAP_BOTH_RIGHT["marathi"]
+
+
+def test_round_robin_balances_languages():
+    script = _load_compare_script()
+    rows = [{"id": f"{lang}-{i}", "lang": lang} for lang in ("hi", "en", "hi-Latn") for i in range(5)]
+    picked = script._round_robin(rows, 6)
+    assert [r["lang"] for r in picked] == ["hi", "hi-Latn", "en", "hi", "hi-Latn", "en"]
+    assert len(script._round_robin(rows[:2], 10)) == 2

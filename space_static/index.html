@@ -23,6 +23,7 @@
     <div class="tabs" role="tablist" aria-label="Sections">
       <button role="tab" id="tab-check" aria-controls="panel-check" aria-selected="true">Check the facts</button>
       <button role="tab" id="tab-examples" aria-controls="panel-examples" aria-selected="false" tabindex="-1">Worked examples</button>
+      <button role="tab" id="tab-compare" aria-controls="panel-compare" aria-selected="false" tabindex="-1">Compare on test notes</button>
       <button role="tab" id="tab-model" aria-controls="panel-model" aria-selected="false" tabindex="-1">Read a note with the model</button>
     </div>
 
@@ -69,6 +70,31 @@
       <label for="note-box">The case note</label>
       <textarea id="note-box" rows="10" readonly></textarea>
       <div id="example-out" class="result" aria-live="polite"></div>
+    </section>
+
+    <section id="panel-compare" role="tabpanel" aria-labelledby="tab-compare" hidden>
+      <p id="compare-help">Browse frozen test notes and see how the untrained Qwen3.5-4B and Rihai-479
+      (the final model, run 1) each read them. Both are scored the same way: the facts the model
+      read go to the same rule engine, and its decision is compared with the answer key.</p>
+      <p class="muted">These are synthetic benchmark notes written for this project: no real
+      person appears in them. This is a hand-picked sample of <span id="cmp-count">65</span> notes,
+      so it is not the score; the totals below are the score.</p>
+      <div id="cmp-totals" class="totals" aria-live="polite"></div>
+      <div id="cmp-error" class="status error" role="alert" hidden></div>
+      <div class="cmp-filters">
+        <div>
+          <label for="cmp-set">Test set</label>
+          <select id="cmp-set"></select>
+        </div>
+        <div>
+          <label for="cmp-lang">Language</label>
+          <select id="cmp-lang"></select>
+        </div>
+        <label class="check" for="cmp-diff"><input type="checkbox" id="cmp-diff">Only where they disagree</label>
+      </div>
+      <p id="cmp-summary" class="muted" aria-live="polite"></p>
+      <ul id="cmp-list" class="cmp-list" aria-label="Notes"></ul>
+      <div id="cmp-detail" class="cmp-detail" aria-live="polite"></div>
     </section>
 
     <section id="panel-model" role="tabpanel" aria-labelledby="tab-model" hidden>

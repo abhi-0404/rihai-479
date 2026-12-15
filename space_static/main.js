@@ -4,6 +4,7 @@
 "use strict";
 
 const APP_DIR = "/home/pyodide/app";
+const TABS = ["check", "examples", "compare", "model"];
 const $ = (id) => document.getElementById(id);
 
 let bridge = null; // the Python module web_bridge
@@ -73,6 +74,223 @@ async function loadPython() {
   return pyodide.pyimport("web_bridge");
 }
 
+// ------------------------------------------------------------------ compare tab
+// Pure display of compare_examples.json (built by scripts/build_space_compare.py). Every decision
+// in it was computed by the rule engine at build time; nothing is decided in this file.
+
+let cmp = null; // { data, shown: [notes], current: id }
+let cmpLoading = false;
+
+function el(tag, cls, text) {
+  const e = document.createElement(tag);
+  if (cls) e.className = cls;
+  if (text !== undefined && text !== null) e.textContent = text;
+  return e;
+}
+
+function niceDate(iso) {
+  if (!iso) return "not stated";
+  const m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(iso);
+  if (!m) return iso;
+  const months = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
+  return m[3] + " " + months[Number(m[2]) - 1] + " " + m[1];
+}
+
+function yesNo(v) {
+  return v === true ? "Yes" : v === false ? "No" : "not stated";
+}
+
+function offenceText(o) {
+  let t = o.code + " " + o.section;
+  if (o.life_or_death) t += " (life or death)";
+  return t;
+}
+
+// The facts of one model as [key, label, display text, comparison value] rows.
+function factRows(f) {
+  if (!f) return null;
+  const offs = f.offences.map(offenceText).sort();
+  const years = f.offences.map((o) => offenceText(o) + (o.max_years != null ? ", max " + o.max_years + " y" : ""));
+  return [
+    ["offences", "Offences", offs.length ? years.join("; ") : "none found", offs.join("|")],
+    ["custody_start", "In custody since", niceDate(f.custody_start), String(f.custody_start)],
+    ["reference_date", "Date of the note", niceDate(f.reference_date), String(f.reference_date)],
+    ["first_time_offender", "Never convicted before", yesNo(f.first_time_offender), String(f.first_time_offender)],
+    ["other_pending_cases", "Other case pending", yesNo(f.other_pending_cases), String(f.other_pending_cases)],
+    ["missing_facts", "Says is missing", f.missing_facts.length ? f.missing_facts.join(", ") : "nothing", f.missing_facts.slice().sort().join("|")],
+  ];
+}
+
+function cmpNoteMatches(n, set, lang, onlyDiff) {
+  return (set === "all" || n.set === set) && (lang === "all" || n.lang === lang) && (!onlyDiff || n.disagree);
+}
+
+function renderTotals(set) {
+  const box = $("cmp-totals");
+  box.textContent = "";
+  const sets = set === "all" ? cmp.data.sets : [set];
+  for (const s of sets) {
+    const t = cmp.data.totals[s];
+    const line = el("p", "totals-line");
+    line.append(el("strong", null, t.description + " "));
+    line.append(
+      document.createTextNode(
+        "Right decision on the whole set: untrained " + t.untrained_pct.toFixed(1) + "% (" +
+          t.untrained_right + " of " + t.n + "), Rihai-479 " + t.final_pct.toFixed(1) + "% (" +
+          t.final_right + " of " + t.n + ")."
+      )
+    );
+    box.append(line);
+  }
+}
+
+function badge(right, dateOk, status) {
+  if (right && status !== "ELIGIBLE_ON_DATE") return el("span", "badge ok", "Right");
+  if (right && dateOk) return el("span", "badge ok", "Right");
+  if (right) return el("span", "badge warn", "Right decision, wrong date");
+  return el("span", "badge bad", "Wrong");
+}
+
+function renderList() {
+  const set = $("cmp-set").value;
+  const lang = $("cmp-lang").value;
+  const onlyDiff = $("cmp-diff").checked;
+  const shown = cmp.data.notes.filter((n) => cmpNoteMatches(n, set, lang, onlyDiff));
+  cmp.shown = shown;
+  renderTotals(set);
+  const list = $("cmp-list");
+  list.textContent = "";
+  const dis = shown.filter((n) => n.disagree).length;
+  $("cmp-summary").textContent =
+    shown.length + " note" + (shown.length === 1 ? "" : "s") + " shown, " + dis + " where the two models reach a different decision.";
+  for (const n of shown) {
+    const li = el("li");
+    const b = el("button", "cmp-item");
+    b.type = "button";
+    b.dataset.id = n.id;
+    b.append(el("span", "cmp-id", n.id));
+    b.append(el("span", "cmp-lang", n.lang));
+    const marks = el("span", "cmp-marks");
+    marks.append(el("span", "mark " + (n.untrained.right ? "ok" : "bad"), "Untrained " + (n.untrained.right ? "right" : "wrong")));
+    marks.append(el("span", "mark " + (n.final.right ? "ok" : "bad"), "Rihai-479 " + (n.final.right ? "right" : "wrong")));
+    b.append(marks);
+    b.addEventListener("click", () => showCompare(n.id));
+    li.append(b);
+    list.append(li);
+  }
+  if (!shown.length) {
+    $("cmp-detail").textContent = "";
+    $("cmp-detail").append(el("p", "muted", "No note matches these filters."));
+    return;
+  }
+  const keep = shown.find((n) => n.id === cmp.current);
+  showCompare(keep ? keep.id : shown[0].id);
+}
+
+function modelColumn(title, m, other, key) {
+  const col = el("div", "cmp-col " + (m.right ? "is-right" : "is-wrong"));
+  col.append(el("h3", null, title));
+  const dec = el("div", "decision");
+  dec.append(el("div", "decision-title", m.status_title));
+  if (m.eligible_from_text) dec.append(el("div", "decision-date", "Eligible from " + m.eligible_from_text));
+  dec.append(badge(m.right, m.date_ok, m.status));
+  col.append(dec);
+  const rows = factRows(m.facts);
+  const otherRows = factRows(other.facts);
+  const keyRows = factRows(key.facts);
+  if (!rows) {
+    col.append(el("p", "muted", "The model did not write a usable answer for this note."));
+    return col;
+  }
+  const dl = el("dl", "facts");
+  rows.forEach((r, i) => {
+    const differs = !otherRows || otherRows[i][3] !== r[3];
+    const wrongVsKey = keyRows && keyRows[i][3] !== r[3];
+    const dt = el("dt", null, r[1]);
+    const dd = el("dd", differs ? "diff" : "");
+    dd.append(document.createTextNode(r[2]));
+    if (wrongVsKey) dd.append(el("small", "key-says", "Answer key: " + keyRows[i][2]));
+    dl.append(dt, dd);
+  });
+  col.append(dl);
+  return col;
+}
+
+function showCompare(id) {
+  const n = cmp.data.notes.find((x) => x.id === id);
+  if (!n) return;
+  cmp.current = id;
+  document.querySelectorAll("#cmp-list .cmp-item").forEach((b) => b.setAttribute("aria-current", String(b.dataset.id === id)));
+  const box = $("cmp-detail");
+  box.textContent = "";
+  const idx = cmp.shown.findIndex((x) => x.id === id);
+
+  const head = el("div", "cmp-head");
+  head.append(el("h3", null, n.id + " . " + n.lang + (n.style ? " . " + n.style : "")));
+  const nav = el("div", "cmp-nav");
+  const prev = el("button", null, "Previous");
+  const next = el("button", null, "Next");
+  prev.type = next.type = "button";
+  prev.disabled = idx <= 0;
+  next.disabled = idx >= cmp.shown.length - 1;
+  prev.addEventListener("click", () => showCompare(cmp.shown[idx - 1].id));
+  next.addEventListener("click", () => showCompare(cmp.shown[idx + 1].id));
+  nav.append(el("span", "muted", (idx + 1) + " of " + cmp.shown.length), prev, next);
+  head.append(nav);
+  box.append(head);
+
+  const note = el("pre", "cmp-note", n.note);
+  note.lang = n.lang === "English" ? "en" : n.lang === "Marathi" ? "mr" : n.lang === "Hindi" ? "hi" : "hi-Latn";
+  box.append(note);
+
+  const key = el("p", "cmp-key");
+  key.append(el("strong", null, "Answer key: "));
+  key.append(document.createTextNode(n.key.status_title + (n.key.eligible_from_text ? ", from " + n.key.eligible_from_text : "")));
+  if (!n.disagree) key.append(document.createTextNode(". The two models reach the same decision."));
+  else key.append(document.createTextNode(". The two models reach a different decision."));
+  box.append(key);
+
+  const cols = el("div", "cmp-cols");
+  cols.append(modelColumn(cmp.data.models.untrained, n.untrained, n.final, n.key));
+  cols.append(modelColumn(cmp.data.models.final, n.final, n.untrained, n.key));
+  box.append(cols);
+  box.append(el("p", "muted", "Highlighted facts are the ones the two models read differently. The decision always comes from the rule engine, using its own offence table for the maximum punishment."));
+}
+
+function fillSelect(sel, values) {
+  sel.textContent = "";
+  for (const [value, label] of values) {
+    const o = document.createElement("option");
+    o.value = value;
+    o.textContent = label;
+    sel.append(o);
+  }
+}
+
+async function initCompare() {
+  if (cmp || cmpLoading) return;
+  cmpLoading = true;
+  try {
+    const res = await fetch("compare_examples.json");
+    if (!res.ok) throw new Error("could not fetch compare_examples.json (HTTP " + res.status + ")");
+    const data = await res.json();
+    cmp = { data, shown: [], current: null };
+    $("cmp-count").textContent = String(data.notes.length);
+    fillSelect($("cmp-set"), [["all", "All sets"], ...data.sets.map((s) => [s, s])]);
+    const langs = [...new Set(data.notes.map((n) => n.lang))].sort();
+    fillSelect($("cmp-lang"), [["all", "All languages"], ...langs.map((l) => [l, l])]);
+    for (const id of ["cmp-set", "cmp-lang", "cmp-diff"]) $(id).addEventListener("change", renderList);
+    renderList();
+  } catch (err) {
+    console.error(err);
+    const box = $("cmp-error");
+    box.hidden = false;
+    box.textContent = "The comparison data could not be loaded: " + (err && err.message ? err.message : err);
+  } finally {
+    cmpLoading = false;
+  }
+}
+
 // ------------------------------------------------------------------ screens
 
 function radios(fieldsetId, name, choices, value) {
@@ -121,12 +339,13 @@ function runModelText() {
 }
 
 function selectTab(name) {
-  for (const t of ["check", "examples", "model"]) {
+  for (const t of TABS) {
     const on = t === name;
     $("tab-" + t).setAttribute("aria-selected", String(on));
     $("tab-" + t).tabIndex = on ? 0 : -1;
     $("panel-" + t).hidden = !on;
   }
+  if (name === "compare") initCompare();
 }
 
 function buildScreens() {
@@ -175,7 +394,7 @@ function buildScreens() {
     runModelText();
   });
 
-  const tabs = ["check", "examples", "model"];
+  const tabs = TABS;
   tabs.forEach((t, i) => {
     $("tab-" + t).addEventListener("click", () => selectTab(t));
     $("tab-" + t).addEventListener("keydown", (e) => {
