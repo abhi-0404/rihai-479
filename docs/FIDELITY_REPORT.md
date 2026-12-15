@@ -129,4 +129,4 @@ A record value of None means the source note does not state the fact. A rewrite 
 
 - Go/no-go 2 (drop rate under 30%): PASS (9.4%).
 - New weak spot: dates. Rewrites drop the arrest date or the reference date, or move a distractor date. Next blueprint line: copy the arrest date and the reference date into every note, and copy every other date unchanged.
-- Platform evaluation: grade B -> C (score 7.0 -> 6.3, completion quality -33%). The platform judge scores the completion column, which in this layout is the note, not the answer, so the grade does not measure our task. For the Week 2 run and the Hackyard before/after, get a platform grade on the final prompt + gold JSON pairs.
+- Platform evaluation: grade B -> C (score 7.0 -> 6.3, completion quality -33%). The platform judge scores the completion column, which in this layout is the note, not the answer, so the grade does not measure our task. For the Week 2 run and the before/after comparison, get a platform grade on the final prompt + gold JSON pairs.

@@ -108,8 +108,6 @@ Cards: [docs/MODEL_CARD.md](docs/MODEL_CARD.md), [docs/DATASET_CARD.md](docs/DAT
 - **AutoScientist.** Every model was fine-tuned on the platform (LoRA, SFT), 20+ runs used as controlled experiments, with the recipe pinned for the final model and repeated three times.
 - **Our additions:** the round-trip filter, exact rule-engine labels, a checked offence table, and held-out sets that never pass through Adaption.
 
-Disclosure: the RihaiBench-479 dataset was also entered in the Hackyard x Adaption Dataset Challenge; the model, its training runs, evaluation and release were built for this challenge.
-
 ## Run it in 5 minutes
 
 Needs Python 3.11 or 3.12 and [uv](https://docs.astral.sh/uv/).
