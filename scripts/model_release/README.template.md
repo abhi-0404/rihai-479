@@ -1,0 +1,348 @@
+---
+license: apache-2.0
+base_model: Qwen/Qwen3.5-4B
+library_name: peft
+pipeline_tag: text-generation
+language:
+  - en
+  - hi
+  - mr
+tags:
+  - legal
+  - india
+  - bnss
+  - bail
+  - undertrial
+  - information-extraction
+  - hindi
+  - roman-hindi
+  - lora
+  - peft
+  - gguf
+  - adaption
+  - adaptive-data
+  - hackculture
+  - marathi
+  - autoscientist
+  - screening-aid
+datasets:
+  - abhi-0404/rihaibench-479
+[[MODEL_INDEX]]
+---
+
+# Rihai-479 (Qwen3.5-4B, LoRA adapter and GGUF)
+
+`abhi-0404/rihai-479-qwen3.5-4b`
+
+**Try it:** [Demo video, 2.5 min](https://huggingface.co/abhi-0404/rihai-479-qwen3.5-4b/resolve/main/demo/rihai479_demo.mp4) | [Browser demo (Space)](https://huggingface.co/spaces/abhi-0404/rihai-479) | [Kaggle notebook](https://www.kaggle.com/code/abhi040404/rihai-479-demo) (T4 run on 15 Dec, 50 development notes: Rihai-479 right on 50, untrained 4B right on 41)
+
+Rihai-479 reads one undertrial prisoner's case note (English, Hindi in Devanagari, or Hindi typed in
+Roman letters) and writes down the legal facts as strict JSON: which offences are charged, when
+custody began, whether the person was convicted before, whether another case is pending, and what
+the note does not say. A published rule engine (`rihai_rules/`, in this repository) then applies
+Section 479 of the Bharatiya Nagarik Suraksha Sanhita (BNSS, 2023) to those facts and gives the
+decision. The model never decides alone: the dates and the verdict come from the rule engine, and a
+person checks the result. It helps find the people the law already says can be considered for
+release on bail.
+
+![How Rihai-479 works: case note, model reads the facts, rule engine decides, a person checks](https://huggingface.co/abhi-0404/rihai-479-qwen3.5-4b/resolve/main/assets/flow.png)
+
+## Links
+
+| What | Where |
+|---|---|
+| Model (this page) | https://huggingface.co/abhi-0404/rihai-479-qwen3.5-4b |
+| Dataset RihaiBench-479 (v1.1, includes the final training file) | https://huggingface.co/datasets/abhi-0404/rihaibench-479 |
+| Dataset on Kaggle | https://www.kaggle.com/datasets/abhi040404/rihaibench-479 |
+| Kaggle Model | https://www.kaggle.com/models/abhi040404/rihai-479 |
+| Code and docs | https://github.com/abhi-0404/rihai-479 |
+| Kaggle notebook (runs on a free T4) | https://www.kaggle.com/code/abhi040404/rihai-479-demo |
+| Live demo in the browser (rule engine, worked examples, no install) | https://huggingface.co/spaces/abhi-0404/rihai-479 |
+
+This repository holds a LoRA adapter (rank 32, alpha 64) for `Qwen/Qwen3.5-4B`, two quantised GGUF files
+of the same model with the adapter merged in (Q8_0 recommended; Q4_K_M is smaller and less accurate),
+the rule engine and an inference example. It was built for
+the Adaptive Intelligence Challenge (HackCulture x Adaption Labs) by Abhishek Kumar (Hugging Face:
+abhi-0404), the only author. The training data was improved with Adaption Adaptive Data and the
+model was trained with Adaption AutoScientist.
+
+**In plain words.** [[PLAIN_WORDS]]
+
+![Wrong bail decisions on the 700 frozen test notes: untrained 17.1%, prompts 12.9-18.1%, Rihai-479 1.1-2.1%](https://huggingface.co/abhi-0404/rihai-479-qwen3.5-4b/resolve/main/assets/headline_core.png)
+
+[[AT_A_GLANCE]]
+
+Gain is Rihai-479 run 1 minus the untrained 4B on the same notes, with the 95% interval from resampling the notes and the exact McNemar test (`docs/assets/final_tables.md`, section "Paired comparison"). An interval that includes zero means the gain could be chance.
+
+[[STATE_OF_THE_ART]]
+
+This is a screening aid, not legal advice. A lawyer or the District Legal Services Authority must
+confirm every result.
+
+## Why it matters
+
+India held 5,30,333 prisoners at the end of 2023, and 3,89,910 of them (73.5%) were undertrials,
+awaiting trial (NCRB, [Prison Statistics India 2023](https://www.ncrb.gov.in/uploads/files/PSI-2023.pdf), data as on 31 December 2023). The Supreme Court ruled on 23 August 2024 that
+Section 479 BNSS also applies to undertrials in cases registered before 1 July 2024, and asked jail
+superintendents to process the applications through the courts. Finding who has served the one-half
+or one-third of the maximum sentence that Section 479(1) names is slow work across many case
+files written in different languages. Section 479(1) is bail on a court order, with exceptions in
+479(2), so this tool shortlists people for a person to check; it releases no one.
+
+## What it does, and what it does not do
+
+Does:
+- Reads a messy case note and fills a fixed JSON format (offences, custody start date, reference
+  date, first-time-offender flag, other-pending-cases flag, missing facts, status, eligible date).
+- Says what is missing instead of guessing: if the note does not state the arrest date, the model
+  writes `null` and lists the fact in `missing_facts`, and the engine answers "not enough
+  information".
+- Feeds a deterministic rule engine that works out the one-half or one-third threshold and the date
+  from which Section 479 allows release on bail.
+
+Does not:
+- Give legal advice, decide anything, or file anything. "Eligible now" means only that the time
+  threshold in Section 479(1) has been met on the reference date, not that a court will grant bail.
+- Read special-law cases (NDPS, UAPA, POCSO and others). The offence table covers the BNS and the
+  IPC only.
+- Replace e-Prisons or a lawyer's review.
+
+## Intended users
+
+- Jail paralegal volunteers (PLVs) and legal-aid volunteers who shortlist undertrials for review
+  under Section 479 BNSS, working in Hindi or English.
+- District Legal Services Authority staff preparing Undertrial Review Committee lists; researchers
+  working on Indian legal NLP, Hindi and Roman Hindi, and rule-grounded evaluation.
+- Not intended for: prisoners advising themselves, automated release decisions, or any use outside
+  Section 479 BNSS.
+
+## Results: measurable improvement over the untrained model
+
+Measure: **right decision**: the published rule engine is given the
+facts the model extracted, and its status is compared with the answer key. Decoding is greedy,
+thinking off, 400 new tokens at most. All sets below are held out from training. The untrained
+model is the same Qwen3.5-4B with the same prompt and no adapter.[[BIGGER_MODEL_NOTE]]
+
+[[RESULTS_TABLE]]
+
+The final model is the adapter in this repository (AutoScientist run `742cd7a6`, called "v2inv"),
+run 1 of three trainings on the same data. Every figure comes from the project's results file
+`runs/eval/final_results.json`, built by `scripts/final_results.py` from the saved predictions; a
+cell is marked "[[NOT_RUN]]" when we did not score that combination of model and test set.
+
+### Three training runs, same recipe
+
+[[REPEATS_TABLE]]
+
+[[STABILITY]]
+
+### Frozen test sets
+
+[[TEST_SPLITS]]
+
+### What the model still gets wrong
+
+[[ERROR_SUMMARY]]
+
+Full error analysis, with examples: `docs/assets/error_analysis.md` in the repository.
+
+### Other measured facts (final run 1 against untrained)
+
+[[OTHER_FACTS_TABLE]]
+
+"Invented law sections" counts offence sections the model wrote that are neither in the answer key
+nor in the note. "Missing facts also listed" is the share of the facts the note leaves out that the
+model also listed as missing.
+
+### What the data changes, run by run (honest comparison)
+
+Same base model, same pinned recipe (LoRA r32, alpha 64, learning rate 1e-4, 3 epochs), same
+10,500 notes at the start. "Template" is the original generated notes; "v2" is the same records
+rewritten by Adaption Adaptive Data and filtered; "v2inv" adds 4,018 hard notes invented with
+Adaption "Invent a Dataset" and labelled by our rule engine.
+
+[[EARLIER_RUNS_TABLE]]
+
+Reading it plainly:
+- All trained models are close on clean development notes. That set is template-worded, so it
+  cannot show what the Adaption rewrite buys.
+- Template-only data tied the Adaption rewrite on the clean and messy notes, and on the two harder
+  sets both arms swung too much between repeats to be told apart. We say so openly: the rewrite's
+  value is the fidelity filter and the dataset, not a score gain. The fix was the invented hard notes
+  (Invent a Dataset), which is the data change that moved the hard sets.
+- Against the first v2 run, v2inv is better on messy2 (+7.1 points) and on messy3 (+25.4 points),
+  and both gaps are well outside the margin of error; on messy it is a tie (+1.3 points). Against
+  the first template-only run the gap on the hard sets is too small to separate (messy3 +1.8
+  points, could be chance).
+
+Earlier-experiment rows are scored from the prediction files, like every other number here
+(`runs/eval/final_results.json`). The margin of error comes from comparing two models on the same
+notes (see `scripts/week2_compare.py`, and the comparison table in `docs/assets/final_tables.md`).
+
+## The adapted dataset, and how Adaption was used
+
+Dataset: [`abhi-0404/rihaibench-479`](https://huggingface.co/datasets/abhi-0404/rihaibench-479)
+(CC-BY-4.0): the original and improved training notes, the final training file, the invented notes
+with audit flags, the frozen benchmark with answers, and the messy sets. Every label (status,
+eligible date, missing facts) is computed by the rule engine from a structured record and is never
+written by a language model.
+
+**Adaptive Data (data improvement)**
+- *Invent a Dataset (the data change that moved the hard sets and made training steady across
+  runs).* 4,500 hard notes invented with facts as JSON (450 credits; a 200-row probe cost
+  20 credits). 4,059 passed our audit, and 4,018 were labelled by our rule engine and added to
+  training (41 dropped for impossible dates; 119 kept with a note that our extractor and the
+  generator disagreed on a flag, where spot checks showed the generator right). Status mix of the
+  invented rows: eligible on a date 2,610, life or death 727, eligible now 349, not enough
+  information 330, multiple cases 2. The generator ignored our request for equal thirds by script
+  (only 206 Devanagari notes).
+- *Rewrite with a Blueprint.* 10,500 generated notes (English, Hindi, Roman Hindi) were rewritten by
+  Adaption under a fact-preserving Blueprint (keep every fact, add none, keep the language and
+  script, copy dates exactly): 105 credits. Facts were then re-extracted from each rewrite and
+  compared with the record; a rewrite that changed, lost or invented a fact was dropped and the
+  template note stayed. Kept: 8,759 of 10,500 rewrites; 1,741 rows keep the template note. Data
+  quality before and after: distinct three-word phrases 114,978 to 143,501; distinct words 1,155 to
+  1,977; notes in a labelled-form layout 18.4% to 50.8%.
+- *Expand (adding languages).* 3,000 notes translated into Marathi (30 credits; 2,241 kept after the check) for a
+  Marathi variant, and 10,500 notes translated into Bengali, Tamil, Telugu and Gujarati (420
+  credits; 37,148 translated rows kept) for a four-language variant. Neither is in this adapter
+  (the four-language variant helped translated notes but hurt messy notes).
+- Final training file: 14,518 rows = 10,500 (8,759 rewritten plus 1,741 template) + 4,018 invented.
+
+**AutoScientist (training).** Each run used Qwen3.5-4B with supervised fine-tuning (LoRA). Win rate is
+Adaption's own comparison against the base model, target 0.70.
+
+| Run | Data | Run id | Platform win rate |
+|---|---|---|---|
+| Final adapter (v2inv, run 1) | v2 + 4,018 invented hard notes, recipe pinned, 1 iteration | `742cd7a6-e04f-4eed-880d-3a5bb3cc0533` | 0.701 |
+| v2inv repeat, run 2 | same data, recipe pinned | `a8edf55a` | 0.770 |
+| v2inv repeat, run 3 | same data, recipe pinned | `66d4e9bb` | 0.703 |
+| v2 | Adaption-rewritten notes | `33c721e1-abc6-4bd6-b85e-d85721a43ef1` | 0.740 |
+| v2 repeat | same data, recipe pinned | `8a70429a-443d-48a9-a5ec-11da8f1b9e84` | 0.723 |
+| Template only | original notes | `61bb52bf-d6b8-4042-b4c7-f12b1a657237` | 0.747 |
+| Template only repeat | same data, recipe pinned | `2376281b-1f63-4a5d-aa7d-8934c264579c` | 0.740 |
+| First main run (search, 5 iterations allowed) | first rewrite filter | `677677af-65bf-4ac1-9d46-86068c88209b` | 0.742 |
+
+The search found LoRA rank 32, alpha 64, learning rate 1e-4, 3 epochs; later runs pinned that recipe
+so the data was the only thing that changed. Experiments
+tried and not chosen: a narrative-style rewrite, a four-language model, a 2B and a 9B model, and two
+preference-training (DPO) runs.
+
+## How to use
+
+Files in this repository:
+
+| File | What it is |
+|---|---|
+| `adapter_model.safetensors`, `adapter_config.json` | the LoRA adapter, keys renamed to the text-only `model.layers` form |
+| `tokenizer.json`, `tokenizer_config.json`, `chat_template.jinja` | tokenizer and chat template |
+| `rihai_rules/` | the rule engine, offence tables and plain-language text (runs on its own) |
+| `inference_example.py` | load, read one note, decide, explain |
+| `merge_and_gguf.md` | how the GGUF files were produced on Kaggle |
+| `release_manifest.json` | hashes and the adapter checks made when this folder was built |
+
+GGUF files, exported from the merged final model with llama.cpp b12774:
+
+| File | Quantisation | Size | sha256 |
+|---|---|---|---|
+[[GGUF_ROWS]]
+
+The merged float16 weights are not released: use the adapter with the base model, or the GGUF.
+GGUF accuracy on the [[MESSY3_N]] hardest notes (messy3): [[GGUF_ACCURACY]]. [[GGUF_Q4_NOTE]] Speed: [[LAPTOP_SPEED]] A laptop without a GPU can run the Q8_0 file ([[Q8_GB]] GB) or the smaller Q4_K_M file ([[Q4_GB]] GB), so the
+data about a prisoner does not have to leave the jail.
+
+Adapter with transformers and peft:
+
+```bash
+pip install "transformers==5.20.2" "peft==0.21.2" accelerate pydantic python-dateutil pyyaml
+python inference_example.py                       # built-in Roman Hindi note
+python inference_example.py --note-file note.txt  # your own note
+```
+
+GGUF with llama.cpp (CPU):
+
+```bash
+huggingface-cli download abhi-0404/rihai-479-qwen3.5-4b gguf/rihai-479-q8_0.gguf --local-dir .
+llama-server -m gguf/rihai-479-q8_0.gguf -c 4096 -t 8 --port 8080
+```
+
+The prompt is fixed: the project `INSTRUCTION` plus the note (`rihai_rules/rihai/gen/prompt.py`
+`build_prompt`). Use greedy decoding with thinking off. Run the model's JSON through the rule engine
+and do not trust the model's own `status` or `eligible_from`:
+
+```python
+import sys
+sys.path.insert(0, "rihai_rules")
+from rihai.eval.parse import parse_model_output
+from rihai.eval.pipeline import run_pipeline
+
+facts, error = parse_model_output(raw_text)      # None and an error name if the JSON is invalid
+verdict = run_pipeline(facts).verdict            # the offence table fixes punishment values
+print(verdict.status, verdict.eligible_from)
+```
+
+The adapter file was checked when this folder was built: sum of `|lora_B|` is [[LORA_B_SUM]] across
+[[LORA_B_MODULES]] modules, none all zero (an all-zero adapter would silently do nothing). Adapter
+sha256 `[[ADAPTER_SHA256]]`.
+
+Kaggle notebook for judges: `notebooks/kaggle_rihai479_demo.ipynb` in the project repository
+(Kaggle T4, runs top to bottom: sample notes, then untrained against trained on 50 dev notes).
+
+## Limits
+
+- Synthetic notes. Training and test notes are generated from templates, rewritten or invented by a
+  language model, and agent-written for the messy sets. They look like jail records but are not real
+  files. Performance on real jail files is unknown.
+- No lawyer has reviewed the rules. `docs/RULES_SPEC.md` in the repository resolves its open legal
+  questions from written sources only. Whether more than one offence in one FIR excludes a person
+  is disputed between High Courts; the default reading is lenient and is a config switch.
+- Marathi: this adapter was trained on English, Hindi and Roman Hindi only. The Marathi templates
+  and test notes were not read by a native speaker.
+- Real-order evidence is thin: 8 real High Court orders, 7 of them excluded by a life offence; the
+  engine agreed with the court on 1. It is an audit, not a score.
+- The engine counts every day from custody start. Courts may exclude delay caused by the accused,
+  so it can say "eligible now" where a court would not.
+- 51 IPC offence-table rows are marked unverified; special laws are not covered; amendments after
+  November 2026 are not tracked.
+- The released adapter is one training run (run 1); the other two runs are reported above.
+- [[GGUF_LIMIT]]
+
+## Reproducibility
+
+Source repository: `https://github.com/abhi-0404/rihai-479`. From the repo root:
+
+```bash
+uv run --offline pytest -q -o addopts=""                       # tests
+uv run --offline rihai bench verify                            # frozen benchmark hashes
+uv run --offline python scripts/build_invent_train.py          # label the invented notes with the rule engine
+uv run --offline python scripts/week2_runs.py launch v2inv     # AutoScientist run (pinned recipe; free)
+uv run --offline rihai kaggle export --adapter v2inv --model Qwen/Qwen3.5-4B --name 4b-v2inv
+uv run --offline python scripts/final_results.py               # every number in this card
+uv run --offline python scripts/build_model_release.py         # builds this folder
+```
+
+The `adapt` and `invent` steps spend Adaption credits. Training ran on the Adaption platform; the
+Kaggle notebooks score base models and adapters on T4 GPUs. Packages used for scoring on Kaggle:
+transformers 5.20.2, peft 0.21.2, torch 2.11.
+
+## Licence
+
+- This adapter, the GGUF files and the rule-engine code in this repository: Apache-2.0.
+- Base model Qwen3.5-4B: Apache-2.0.
+- Adaption Labs confirmed in writing (Nov 26, 2026) that the platform imposes no licence on generated
+  rows or exported weights.
+- Dataset `abhi-0404/rihaibench-479`: CC-BY-4.0.
+
+## Citation
+
+```bibtex
+@misc{kumar2026rihai,
+  title        = {Rihai-479: an offline fact extractor and rule-engine screening aid for Section 479 BNSS},
+  author       = {Kumar, Abhishek},
+  year         = {2026},
+  howpublished = {Hugging Face model, abhi-0404/rihai-479-qwen3.5-4b},
+  note         = {Built for the Adaptive Intelligence Challenge}
+}
+```
+
+Please also cite RihaiBench-479 (`abhi-0404/rihaibench-479`) and the Qwen3.5 base model.

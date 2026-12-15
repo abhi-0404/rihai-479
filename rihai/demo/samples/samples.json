@@ -1,0 +1,186 @@
+[
+  {
+    "id": "demo-01",
+    "label": "ELIGIBLE_NOW (en)",
+    "lang": "en",
+    "text": "Jail visit memo: inmate Sanjay Mishra, child of Deepak Mishra, home district Aligarh. Inmate says custody began 27/10/2024. Charges listed: BNS section 281. Inmate was convicted before. Inmate mentions no further pending case. FIR date noted as 7 October 2024. Memo date: 09.02.2027.",
+    "gold_status": "ELIGIBLE_NOW",
+    "gold_eligible_from": "2025-01-27",
+    "record": {
+      "offences": [
+        {
+          "code": "BNS",
+          "section": "281",
+          "max_years": 0.5,
+          "life_or_death": false
+        }
+      ],
+      "custody_start": "2024-10-27",
+      "reference_date": "2027-02-09",
+      "first_time_offender": false,
+      "other_pending_cases": false,
+      "fir_date": "2024-10-07"
+    }
+  },
+  {
+    "id": "demo-02",
+    "label": "ELIGIBLE_NOW (hi)",
+    "lang": "hi",
+    "text": "27/11/2026 को मैं जेल के गेट पर गया था। उन्होंने मेरी माँ सावित्री लोधी (पुत्री ब्रजेश लोधी, रोहतक) को बंद कर रखा है। इल्ज़ाम BNS, धारा 331(1) का है। उन्हें 26-11-2025 को अंदर लिया गया। एफ़आईआर 22-11-2025 से है। इससे पहले वे एक बार दोषी पाए गए थे। उन पर और कोई फ़ाइल खुली नहीं है।",
+    "gold_status": "ELIGIBLE_NOW",
+    "gold_eligible_from": "2026-11-26",
+    "record": {
+      "offences": [
+        {
+          "code": "BNS",
+          "section": "331(1)",
+          "max_years": 2.0,
+          "life_or_death": false
+        }
+      ],
+      "custody_start": "2025-11-26",
+      "reference_date": "2026-11-27",
+      "first_time_offender": false,
+      "other_pending_cases": false,
+      "fir_date": "2025-11-22"
+    }
+  },
+  {
+    "id": "demo-03",
+    "label": "ELIGIBLE_ON_DATE (en)",
+    "lang": "en",
+    "text": "Jail visit memo: inmate Deepak Saini, child of Sunil Saini, home district Morena. Inmate says custody began 01-03-2026. Charges listed: BNS section 77. No prior conviction, according to the inmate. Inmate mentions no further pending case. Memo date: 27.02.2027.",
+    "gold_status": "ELIGIBLE_ON_DATE",
+    "gold_eligible_from": "2027-03-01",
+    "record": {
+      "offences": [
+        {
+          "code": "BNS",
+          "section": "77",
+          "max_years": 3.0,
+          "life_or_death": false
+        }
+      ],
+      "custody_start": "2026-03-01",
+      "reference_date": "2027-02-27",
+      "first_time_offender": true,
+      "other_pending_cases": false,
+      "fir_date": null
+    }
+  },
+  {
+    "id": "demo-04",
+    "label": "ELIGIBLE_ON_DATE (hi-Latn)",
+    "lang": "hi-Latn",
+    "text": "[22/03/2027] vidhik sahayata desk\nClient: Zainab Ansari / Salim Ansari / Moradabad\nProvision: dhara 351(2) (BNS)\nfir: 21-2-2026\nGirftari tarikh: 23.03.2026\nPehle saja hui? Ha\nDoosra muqadma pending? Nahi",
+    "gold_status": "ELIGIBLE_ON_DATE",
+    "gold_eligible_from": "2027-03-23",
+    "record": {
+      "offences": [
+        {
+          "code": "BNS",
+          "section": "351(2)",
+          "max_years": 2.0,
+          "life_or_death": false
+        }
+      ],
+      "custody_start": "2026-03-23",
+      "reference_date": "2027-03-22",
+      "first_time_offender": false,
+      "other_pending_cases": false,
+      "fir_date": "2026-02-21"
+    }
+  },
+  {
+    "id": "demo-05",
+    "label": "EXCLUDED_LIFE_OR_DEATH (en)",
+    "lang": "en",
+    "text": "CRIME DETAIL FORM\nAccused: Samuel D'Souza (s/o Michael D'Souza)\nPlace: Varanasi\nReport generated: 23/01/2027\nUnder: BNS / section 103(1)\nTaken into custody on: 17-12-2024\nRegistered (FIR) on: 19th November 2024\nPrior convictions: yes\nAdditional cases under trial: none",
+    "gold_status": "EXCLUDED_LIFE_OR_DEATH",
+    "gold_eligible_from": null,
+    "record": {
+      "offences": [
+        {
+          "code": "BNS",
+          "section": "103(1)",
+          "max_years": 0.0,
+          "life_or_death": true
+        }
+      ],
+      "custody_start": "2024-12-17",
+      "reference_date": "2027-01-23",
+      "first_time_offender": false,
+      "other_pending_cases": false,
+      "fir_date": "2024-11-19"
+    }
+  },
+  {
+    "id": "demo-06",
+    "label": "EXCLUDED_LIFE_OR_DEATH (hi)",
+    "lang": "hi",
+    "text": "मैडम, बात मेरे भाई नईम अंसारी की है। पिता सलीम अंसारी थे, हम पूर्णिया में रहते हैं। 13/09/2024 वह दिन है जब उन्हें ले गए। कागज़ में BNS की धारा 139(1) लिखी है। शिकायत 27-08-2024 को लिखी गई थी। इन्हें पहले कभी सजा के लिए अदालत नहीं ले जाया गया। कोई और मामला नहीं चल रहा। मैं १८ फ़रवरी २०२७ को लिख रहा हूँ।",
+    "gold_status": "EXCLUDED_LIFE_OR_DEATH",
+    "gold_eligible_from": null,
+    "record": {
+      "offences": [
+        {
+          "code": "BNS",
+          "section": "139(1)",
+          "max_years": 0.0,
+          "life_or_death": true
+        }
+      ],
+      "custody_start": "2024-09-13",
+      "reference_date": "2027-02-18",
+      "first_time_offender": true,
+      "other_pending_cases": false,
+      "fir_date": "2024-08-27"
+    }
+  },
+  {
+    "id": "demo-07",
+    "label": "EXCLUDED_MULTIPLE_CASES (hi-Latn)",
+    "lang": "hi-Latn",
+    "text": "[untis disambar 2026] vidhik sahayata desk\nClient: Brijesh Prajapati / Pankaj Prajapati / Jabalpur\nProvision: dhra 275 (BNS)\nfir: 15/08/2024\nGiraftari tareekh: 1 sitambar 2024\nPahle saza hui? Ha\nDoosra mukadma pending? Ha",
+    "gold_status": "EXCLUDED_MULTIPLE_CASES",
+    "gold_eligible_from": null,
+    "record": {
+      "offences": [
+        {
+          "code": "BNS",
+          "section": "275",
+          "max_years": 0.5,
+          "life_or_death": false
+        }
+      ],
+      "custody_start": "2024-09-01",
+      "reference_date": "2026-12-29",
+      "first_time_offender": false,
+      "other_pending_cases": true,
+      "fir_date": "2024-08-15"
+    }
+  },
+  {
+    "id": "demo-08",
+    "label": "INSUFFICIENT_INFO (en)",
+    "lang": "en",
+    "text": "On 11/12/26 I went to the jail gate. They are holding my husband Pankaj Jatav, s/o Anil Jatav, of Jhansi. The charge is BNS, section 248(b). The FIR is from 20-1-2026. Before this, he was found guilty once. No other file is open against him.",
+    "gold_status": "INSUFFICIENT_INFO",
+    "gold_eligible_from": null,
+    "record": {
+      "offences": [
+        {
+          "code": "BNS",
+          "section": "248(b)",
+          "max_years": 10.0,
+          "life_or_death": false
+        }
+      ],
+      "custody_start": null,
+      "reference_date": "2026-12-11",
+      "first_time_offender": false,
+      "other_pending_cases": false,
+      "fir_date": "2026-01-20"
+    }
+  }
+]

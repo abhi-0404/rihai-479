@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Rihai-479</title>
+<meta name="description" content="Checks Section 479 BNSS bail eligibility from the facts of a case. Runs fully in your browser.">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main>
+  <h1>Rihai-479</h1>
+  <p id="intro" class="lead"></p>
+  <p id="disclaimer" class="disclaimer"></p>
+
+  <div id="loading" class="status" role="status" aria-live="polite">
+    <span class="spinner" aria-hidden="true"></span>
+    <span id="loading-text">Loading the rule engine in your browser, about 10-20 s</span>
+  </div>
+  <div id="load-error" class="status error" role="alert" hidden></div>
+
+  <div id="app" hidden>
+    <div class="tabs" role="tablist" aria-label="Sections">
+      <button role="tab" id="tab-check" aria-controls="panel-check" aria-selected="true">Check the facts</button>
+      <button role="tab" id="tab-examples" aria-controls="panel-examples" aria-selected="false" tabindex="-1">Worked examples</button>
+      <button role="tab" id="tab-model" aria-controls="panel-model" aria-selected="false" tabindex="-1">Read a note with the model</button>
+    </div>
+
+    <section id="panel-check" role="tabpanel" aria-labelledby="tab-check">
+      <p id="check-help"></p>
+      <form id="check-form" autocomplete="off">
+        <label for="offences">Offences (one per line)</label>
+        <textarea id="offences" rows="3">BNS 351(2)</textarea>
+
+        <div class="row">
+          <div>
+            <label for="custody">Date the person was taken into custody</label>
+            <input id="custody" type="text" value="23-03-2026" inputmode="numeric">
+            <small>Day-month-year, for example 23-03-2026. Leave empty if not known.</small>
+          </div>
+          <div>
+            <label for="reference">Date to check against (today if left empty)</label>
+            <input id="reference" type="text" value="22-03-2027" inputmode="numeric">
+            <small>Day-month-year, for example 22-03-2027.</small>
+          </div>
+        </div>
+
+        <div class="row">
+          <fieldset id="first-set">
+            <legend>Is this the person's first offence (never convicted before)?</legend>
+          </fieldset>
+          <fieldset id="other-set">
+            <legend>Is any other case pending against them?</legend>
+          </fieldset>
+        </div>
+
+        <button type="submit" class="primary">Check</button>
+      </form>
+      <div id="check-out" class="result" aria-live="polite"></div>
+
+      <h2>Try a sample case</h2>
+      <div id="samples" class="chips"></div>
+    </section>
+
+    <section id="panel-examples" role="tabpanel" aria-labelledby="tab-examples" hidden>
+      <p id="examples-help"></p>
+      <label for="pick">Pick an example</label>
+      <select id="pick"></select>
+      <label for="note-box">The case note</label>
+      <textarea id="note-box" rows="10" readonly></textarea>
+      <div id="example-out" class="result" aria-live="polite"></div>
+    </section>
+
+    <section id="panel-model" role="tabpanel" aria-labelledby="tab-model" hidden>
+      <div class="callout">
+        <p><strong>The model does not run in this page.</strong> It is a 4.5 GB file (the 8-bit
+        version of a 4 billion parameter model), far too large for a browser tab. It reads a case
+        note and writes the facts as JSON; the rule engine you used in the other tabs then makes the
+        decision.</p>
+        <ul>
+          <li>Run the model on a note in the Kaggle notebook:
+            <a href="https://www.kaggle.com/code/abhi040404/rihai-479-demo" target="_blank" rel="noopener">kaggle.com/code/abhi040404/rihai-479-demo</a></li>
+          <li>Download the model:
+            <a href="https://huggingface.co/abhi-0404/rihai-479-qwen3.5-4b" target="_blank" rel="noopener">huggingface.co/abhi-0404/rihai-479-qwen3.5-4b</a></li>
+        </ul>
+        <p>The rule-engine half works here. Paste the JSON text the model wrote below to see the
+        facts it read and the decision the engine makes from them.</p>
+      </div>
+      <label for="model-text">Text the model wrote (JSON)</label>
+      <textarea id="model-text" rows="9" placeholder='{"offences":[{"code":"BNS","section":"351(2)"}],"custody_start":"2026-03-23","reference_date":"2027-03-22","first_time_offender":false,"other_pending_cases":false,"missing_facts":[]}' spellcheck="false"></textarea>
+      <div class="buttons">
+        <button type="button" id="model-run" class="primary">Read the model text</button>
+        <button type="button" id="model-sample">Use a sample model output</button>
+      </div>
+      <div id="model-out" class="result" aria-live="polite"></div>
+    </section>
+  </div>
+
+  <footer>
+    Model: <a href="https://huggingface.co/abhi-0404/rihai-479-qwen3.5-4b">huggingface.co/abhi-0404/rihai-479-qwen3.5-4b</a> .
+    Data: <a href="https://huggingface.co/datasets/abhi-0404/rihaibench-479">huggingface.co/datasets/abhi-0404/rihaibench-479</a> .
+    Code: <a href="https://github.com/abhi-0404/rihai-479">github.com/abhi-0404/rihai-479</a> .
+    Everything you type stays in your browser.
+  </footer>
+</main>
+
+<script src="https://cdn.jsdelivr.net/npm/marked@18.4.1/lib/marked.umd.js" defer></script>
+<script src="https://cdn.jsdelivr.net/npm/dompurify@3.5.1/dist/purify.min.js" defer></script>
+<script src="https://cdn.jsdelivr.net/pyodide/v0.29.5/full/pyodide.js" defer></script>
+<script src="main.js" defer></script>
+</body>
+</html>

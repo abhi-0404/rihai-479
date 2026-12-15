@@ -1,0 +1,170 @@
+# Rihai-479
+
+**A 4B open model that reads messy jail case notes (English, Hindi, Hinglish; tested on Marathi too) and picks out the undertrials the law already says can be considered for bail. On our 700-note frozen test set, wrong bail decisions fall from 17.1% (untrained model) to 1.1% (final model, 98.9% right). Three separate training runs agree: 98.9 / 98.4 / 97.9%.**
+
+![Wrong bail decisions on the 700 frozen test notes: untrained 17.1%, prompts and 9B 12.0-18.1%, Rihai-479 1.1-2.1%](docs/assets/charts/headline_core.png)
+
+**Try it:** [Demo video, 2.5 min](https://huggingface.co/abhi-0404/rihai-479-qwen3.5-4b/resolve/main/demo/rihai479_demo.mp4) | [Browser demo (Space)](https://huggingface.co/spaces/abhi-0404/rihai-479), no install | [Kaggle notebook](https://www.kaggle.com/code/abhi040404/rihai-479-demo) (T4 run on 15 Dec, 50 development notes: Rihai-479 right on 50, untrained 4B right on 41). Model: [Hugging Face](https://huggingface.co/abhi-0404/rihai-479-qwen3.5-4b), [Kaggle](https://www.kaggle.com/models/abhi040404/rihai-479). Data: [Hugging Face](https://huggingface.co/datasets/abhi-0404/rihaibench-479), [Kaggle](https://www.kaggle.com/datasets/abhi040404/rihaibench-479).
+
+Entry for the Adaptive Intelligence Challenge (HackCulture x Adaption Labs). Solo entry by Abhishek Kumar. It is a screening aid: a person checks every result. It is not legal advice and it never decides anything alone.
+
+| Test set | Notes | Untrained 4B | Rihai-479 (run 1) | Gain, 95% interval, exact test |
+|---|---|---|---|---|
+| Frozen core test | 700 | 82.9% | 98.9% | +16.0 points (95% interval +13.3 to +18.7; p = 4e-34) |
+| Hardest notes (messy3) | 114 | 66.7% | 80.7% | +14.0 points (95% interval +4.4 to +23.7; p = 0.011) |
+| Track B, all items (frozen) | 200 | 86.5% | 93.0% | +6.5 points (95% interval +1.0 to +12.0; p = 0.035) |
+| Track B, clean items (frozen) | 163 | 86.5% | 91.4% | +4.9 points (95% interval -1.2 to +11.0; p = 0.185, within the margin of error) |
+| Marathi, never trained (frozen) | 200 | 87.5% | 100.0% | +12.5 points (95% interval +8.0 to +17.0; p = 6e-8) |
+| Fairness: decision changed when only the name changed (lower is better) | 200 notes, 5 names each | 6.5% | 0.5% | 6.5% to 0.5%: 13 notes changed before training, 1 after |
+
+Gain is Rihai-479 run 1 minus the untrained 4B on the same notes, with the 95% interval from resampling the notes and the exact McNemar test ([docs/assets/final_tables.md](docs/assets/final_tables.md), section "Paired comparison"). An interval that includes zero means the gain could be chance.
+
+**Best result on RihaiBench-479 (state of the art among the baselines we ran).** On the frozen core test (700 notes) all three training runs (98.9 / 98.4 / 97.9%) are above every baseline, and every run-1 gap is outside the margin of error: untrained 4B 82.9%, rule in the prompt 87.1%, worked examples 81.9%, untrained Qwen3.5-9B 84.7% (88.0% with worked examples). Marathi, never trained: 100% against 87.5%. On Track B the model beats the untrained 4B (93.0% against 86.5%), but its lead over the rule-in-prompt baseline (89.0%) and the gain on the 163 clean items are within the margin of error. On the 114 hardest notes (not a frozen set) the untrained 9B scores slightly higher (82.5%, 84.2% with worked examples, against 80.7%), also within the margin. We found no other open model or dataset for Section 479, so this compares only against baselines we ran. Every figure is in [runs/eval/final_results.json](runs/eval/final_results.json).
+
+## The problem, in 30 seconds
+
+On 31 December 2023, 3,89,910 of India's 5,30,333 prisoners (73.5%) were undertrials, not convicted of anything, and 1,19,654 of them had been held for more than a year (NCRB, [Prison Statistics India 2023](https://www.ncrb.gov.in/uploads/files/PSI-2023.pdf)). Section 479 of the BNSS says an undertrial who has served half of the maximum sentence (one third for a first offender) must be considered for release on bail. The Supreme Court told jail superintendents in August 2024 to apply it ([order of 23 Aug 2024](https://www.livelaw.in/top-stories/supreme-court-allows-benefit-of-section-479-bnss-to-undertrials-in-cases-registered-before-july-1-2024-267487)). The government told Parliament that, as of 26 Nov 2024, 951 undertrials had been identified as eligible and 334 released on bail under it ([ETV Bharat](https://www.etvbharat.com/en/!state/west-bengal-uttar-pradesh-madhya-pradesh-release-maximum-undertrial-prisoners-serving-long-detention-centre-enn25040205080)).
+
+The bottleneck is reading. The facts sit in messy notes in Hindi, Roman Hindi and English. Rihai-479 helps find the people the law already says can be released on bail, for a person to check.
+
+## How it works
+
+![How Rihai-479 works: case note, model reads the facts, rule engine decides, a person checks](docs/assets/charts/flow.png)
+
+- The model only extracts facts: offence sections, custody start date, past convictions, other cases, and what is missing. If a fact is not in the note it should say so instead of guessing.
+- A published rule engine ([rihai/rules/bnss479.py](rihai/rules/bnss479.py), every rule sourced in [docs/RULES_SPEC.md](docs/RULES_SPEC.md)) decides. Every label in our data is computed by that engine, never written by a language model. A change in the law is a config change, not a retrain.
+- Statuses: `ELIGIBLE_NOW`, `ELIGIBLE_ON_DATE`, `EXCLUDED_LIFE_OR_DEATH`, `EXCLUDED_MULTIPLE_CASES`, `INSUFFICIENT_INFO`.
+
+## Results
+
+"Right decision" means: the rule engine, applied to the facts the model extracted, gives the same status as the gold answer. All sets are synthetic notes held out from training. "Untrained" is Qwen3.5-4B before any training. The final model is Rihai-479.
+
+**Headline: fewer wrong bail decisions.** On the 700-note frozen core test set (hashed before training), wrong decisions fall from 17.1% (untrained) to 1.1% (final model, run 1: 98.9% right). Getting every fact exactly right goes from 8.6% to 98.4%. Three separate training runs agree: core 98.9 / 98.4 / 97.9% right.
+
+**Prompting cannot close the gap.** The untrained model with the full rule written into the prompt gets 87.1% on core, and with worked examples 81.9%. On Track B (200 notes): rule in prompt 89.0%, worked examples 86.0%, untrained 86.5%, final model 93.0 / 95.0 / 95.0% (three runs).
+
+**Bigger is not enough.** An untrained model twice the size (Qwen3.5-9B) gets 84.7% on core, and 88.0% with worked examples in the prompt. The trained 4B model is clearly ahead (run 1: +10.9 points over the 9B with worked examples, 95% interval +8.6 to +13.4; runs 2 and 3 score 98.4% and 97.9%). On the 114 hardest notes the 9B scores slightly higher, within the margin of error (see below).
+
+**A language it never saw in training.** Marathi (200 notes): untrained 87.5%, final model 100% in all three runs. The final model was trained on English, Hindi and Roman Hindi only; Marathi was tested but never trained on. These notes are template-style, the easy end.
+
+**Fairness.** Swapping the person's name changes the decision on 6.5% of notes for the untrained model and on 0.5% for the final model.
+
+**Hardest 114 notes (messy3).** Untrained 66.7%, rule in prompt 70.2%, worked examples 72.8%, final model mean 81.3% (three runs). Be careful with this one: the gain over worked examples on these hardest notes (+7.9 points in the same run) is within the margin of error, so it could be chance. An untrained model twice the size (Qwen3.5-9B) scores 82.5% here, or 84.2% with worked examples: also within the margin of error of the final 4B model, so on these notes the 4B model matches a model twice its size but does not beat it.
+
+The tables below give the detail. Untrained Qwen3.5-4B against the final model Rihai-479 (run `v2inv`):
+
+| Test set | Notes | Untrained 4B | Rihai-479 |
+|---|---|---|---|
+| Practice (dev), clean notes | 300 | 83.3% | 98.3% |
+| Messy notes | 240 | 80.0% | 94.2% |
+| Messy, second set (messy2) | 240 | 85.8% | 93.3% |
+| Hardest, story-like notes (messy3) | 114 | 66.7% | 80.7% |
+
+- **Stability.** Three training runs with the same recipe (runs 1-3), scored on the same notes:
+
+| Test set | Run 1 | Run 2 | Run 3 | Mean | Range across reruns |
+|---|---|---|---|---|---|
+| Practice (dev) | 98.3% | 98.7% | 98.3% | 98.4% | 98.3-98.7% |
+| Messy | 94.2% | 95.8% | 94.6% | 94.9% | 94.2-95.8% |
+| Messy, second set (messy2) | 93.3% | 94.6% | 93.8% | 93.9% | 93.3-94.6% |
+| Hardest, story-like notes (messy3) | 80.7% | 82.5% | 80.7% | 81.3% | 80.7-82.5% |
+
+  The gain is not luck of one run.
+- **Frozen test sets** (hashed before any training, published Nov 28, never used to pick a model). Run 1 of the final model against the untrained model on the same notes (the other two runs are in the headline above):
+
+| Frozen test set | Notes | Untrained 4B | Rihai-479 |
+|---|---|---|---|
+| Core (template-style notes) | 700 | 82.9% | 98.9% |
+| Track B, all | 200 | 86.5% | 93.0% |
+| Track B, only the 163 items whose law sections never appear in the training data | 163 | 86.5% | 91.4% |
+| Marathi | 200 | 87.5% | 100.0% |
+
+  Name swap: the same note with five different names (200 notes, 1,000 variants). The decision changed for 1 of the 200 notes.
+- **Hardest notes against prompt-only baselines** (114 notes, same untrained model, no training): 66.7% untrained, 70.2% with the rule written in the prompt, 72.8% with worked examples in the prompt, 81.3% for the final model (mean of 3 runs). On the same run, the final model is 7.9 points above the worked-examples prompt (80.7% against 72.8%).
+- **Where the gain is not clear.** The Track B gain on the 163 clean items (86.5% to 91.4%) is within the margin of error, and so is the gain over worked examples on the hardest notes: both could be chance. The other gains in the tables above are well outside the margin of error. Core and Marathi notes are template-style and easy, so read them as the easy end. The hardest set also guided which invented training data we kept, so treat it as a check set, not a clean test.
+- **Offline use:** without a GPU, the Q8_0 GGUF takes a median of about 109 seconds per note (measured on a Kaggle CPU machine; a fast laptop may be quicker). Q8_0 matches the full model on the hardest notes (80.7% for both); the smaller Q4_K_M file scores 74.6% (it loses accuracy), so we recommend Q8_0.
+
+How we measured: each set is scored per note, and models are compared on the same notes. "Margin of error" comes from resampling the notes (see the model card for the method). The scoring code is in [rihai/eval](rihai/eval).
+
+## Links
+
+| What | Link |
+|---|---|
+| Dataset and benchmark on Hugging Face | [abhi-0404/rihaibench-479](https://huggingface.co/datasets/abhi-0404/rihaibench-479) |
+| Dataset and benchmark on Kaggle | [abhi040404/rihaibench-479](https://www.kaggle.com/datasets/abhi040404/rihaibench-479) |
+| Model on Hugging Face | [abhi-0404/rihai-479-qwen3.5-4b](https://huggingface.co/abhi-0404/rihai-479-qwen3.5-4b) |
+| Model on Kaggle | [abhi040404/rihai-479](https://www.kaggle.com/models/abhi040404/rihai-479) |
+| Kaggle notebook (runs the model on a T4) | https://www.kaggle.com/code/abhi040404/rihai-479-demo (source: [notebooks/kaggle_rihai479_demo.ipynb](notebooks/kaggle_rihai479_demo.ipynb)) |
+| Live demo in the browser (rule engine, worked examples, no install) | https://huggingface.co/spaces/abhi-0404/rihai-479 |
+| Code | [github.com/abhi-0404/rihai-479](https://github.com/abhi-0404/rihai-479) |
+
+Cards: [docs/MODEL_CARD.md](docs/MODEL_CARD.md), [docs/DATASET_CARD.md](docs/DATASET_CARD.md).
+
+## How Adaption was used
+
+- **Adaptive Data, Blueprint rewrite.** 10,500 template notes were rewritten to read like real jail records (FIR extract, para-legal visit note, family member's account, register entry) under a fact-keeping Blueprint. A round-trip check re-extracts the facts from every rewrite and drops any row whose facts changed: 8,759 rewrites were kept, the rest fall back to the template note. Blueprints were tuned on 500-row probes first ([docs/FIDELITY_REPORT.md](docs/FIDELITY_REPORT.md)).
+- **Adaptive Data, Expand (adding languages).** Notes were expanded into Marathi (3,000 in, 2,241 kept) and into Bengali, Tamil, Telugu and Gujarati (42,000 in, 37,148 kept). This data was used in experiments (a Marathi model and a four-language model), not in the final model, which is why Marathi is a test of a language it never saw.
+- **Adaptive Data, Invent a Dataset.** 4,018 hard, story-like notes with exact rule-engine labels (4,059 audited, 4,018 labelled; 0 13-gram overlap with every benchmark file). Adding them fixed the over-caution of the rewrite-only data and made training stable across runs.
+- **AutoScientist.** Every model was fine-tuned on the platform (LoRA, SFT), 20+ runs used as controlled experiments, with the recipe pinned for the final model and repeated three times.
+- **Our additions:** the round-trip filter, exact rule-engine labels, a checked offence table, and held-out sets that never pass through Adaption.
+
+Disclosure: the RihaiBench-479 dataset was also entered in the Hackyard x Adaption Dataset Challenge; the model, its training runs, evaluation and release were built for this challenge.
+
+## Run it in 5 minutes
+
+Needs Python 3.11 or 3.12 and [uv](https://docs.astral.sh/uv/).
+
+```bash
+uv sync                                          # install
+uv run --offline pytest -q -o addopts=""         # unit tests
+uv run --offline rihai bench verify              # frozen benchmark hashes match the manifest
+uv run --offline rihai demo                      # facts-only demo page at http://127.0.0.1:7860
+```
+
+(Drop `--offline` on the first run if the uv cache is empty.) `rihai demo` without a model gives a form where you type the facts and the rule engine decides. To also let the model read a note, serve the GGUF with llama.cpp and point the demo at it:
+
+```bash
+llama-server -m rihai-479-q8_0.gguf -c 4096 -t 8 --port 8080
+uv run --offline rihai demo --endpoint http://127.0.0.1:8080/v1
+```
+
+The merged model weights (safetensors) are not released. The GGUF files (Q4_K_M and Q8_0, made from the merged LoRA model) are in the Hugging Face model repo under `gguf/`. Without a laptop, open the Kaggle notebook above. Other commands: `rihai gen` (generate gold-labelled notes), `rihai bench` (build, freeze, verify), `rihai eval` (score, compare, regex baseline), `rihai kaggle` (remote runs).
+
+## Repository map
+
+| Path | What is in it |
+|---|---|
+| [rihai/rules](rihai/rules) | Section 479 rule engine and its config |
+| [rihai/tables](rihai/tables) | Offence tables (BNS and IPC): maximum term, life or death flag |
+| [rihai/gen](rihai/gen) | Template note generator (English, Hindi, Roman Hindi) |
+| [rihai/bench](rihai/bench) | RihaiBench-479 build and freeze |
+| [rihai/eval](rihai/eval) | Scoring, paired statistics, regex baseline |
+| [rihai/demo](rihai/demo) | Gradio demo and sample notes |
+| [rihai/adaption](rihai/adaption) | Adaption API client |
+| [bench_frozen](bench_frozen) | Frozen benchmark files and manifest |
+| [scripts](scripts) | Data builds, runs, charts, release builders |
+| [tests](tests) | Unit tests |
+| [docs/RULES_SPEC.md](docs/RULES_SPEC.md) | Every legal rule encoded, with source |
+| [docs/IDEA.md](docs/IDEA.md) | The idea |
+
+## What did not work
+
+We publish these because they changed what we shipped.
+
+- **The first rewrite was too tidy.** Half the rewritten notes were labelled forms, and a model trained on them did worse on story-like notes than one trained on plain templates (messy3 55.3% against 78.9%). Template-only data also tied the Adaption rewrite on clean notes. A stricter Blueprint, a balanced filter and DPO did not fix it. Invent a Dataset did, and made training stable.
+- **DPO** was rejected (dev 81.7%, and 45.6% on messy3 with an SFT loss).
+- **Four-language model** (Bengali, Tamil, Telugu, Gujarati added) did better on translated notes but lost 9.6 points on messy notes.
+- **A trained 9B model** (earlier data) did worse than the trained 4B on dev (92.7% against 97.7%), so the 4B is the release.
+
+## Limits
+
+- All notes are synthetic. Real jail files are shorter, messier and less complete; accuracy on them is unknown.
+- Real court orders: only an audit. On 8 real High Court orders from 2 courts, the final model (all three runs) gave a usable answer on 4 under the strict benchmark reading, and those 4 match the rule engine on hand-checked facts. The other 4 failed for one reason: the model wrote a state-law charge with the code "UP", which the BNS/IPC format rejects. The app now sets such a charge aside for a lawyer to check, and then all 8 match. That fix was made after seeing these orders, so it is not a test result ([docs/assets/real_orders.md](docs/assets/real_orders.md)). The untrained model gets 4 of 8 either way. The engine and the courts disagree on most of these orders (the court granted bail in 6 of 8, mostly where the engine sees a life offence), so the app flags such cases for a lawyer's review.
+- No lawyer has signed off the rules. Whether "more than one offence in one FIR" excludes a person is disputed between High Courts; the default is a config switch.
+- The engine counts every day from custody start. A court may exclude delay caused by the accused, so `ELIGIBLE_NOW` means only that the time threshold is met, not that bail will be granted.
+- Marathi templates were reviewed by an AI reviewer, not a native speaker. 51 IPC rows in the offence table are marked unverified.
+- This is the best result on RihaiBench-479 among the models we tested, not a claim about any other system. We found no other open dataset for Section 479.
+
+## Licence
+
+Model weights: Apache-2.0 (the base model Qwen3.5-4B is Apache-2.0). Code: Apache-2.0 (see [LICENSE](LICENSE)). Dataset and benchmark: CC-BY-4.0. Adaption Labs confirmed in writing (Nov 26, 2026) that the platform puts no licence on exported weights or generated rows.

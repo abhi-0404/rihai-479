@@ -1,0 +1,30 @@
+{
+  "files": [
+    "app.py",
+    "examples.json",
+    "rihai_rules/README.md",
+    "rihai_rules/plain_language.py",
+    "rihai_rules/rihai/__init__.py",
+    "rihai_rules/rihai/eval/__init__.py",
+    "rihai_rules/rihai/eval/grounding.py",
+    "rihai_rules/rihai/eval/parse.py",
+    "rihai_rules/rihai/eval/pipeline.py",
+    "rihai_rules/rihai/gen/__init__.py",
+    "rihai_rules/rihai/gen/prompt.py",
+    "rihai_rules/rihai/rules/__init__.py",
+    "rihai_rules/rihai/rules/base.py",
+    "rihai_rules/rihai/rules/bnss479.py",
+    "rihai_rules/rihai/rules/config.py",
+    "rihai_rules/rihai/rules/config_479.yaml",
+    "rihai_rules/rihai/schema.py",
+    "rihai_rules/rihai/tables/__init__.py",
+    "rihai_rules/rihai/tables/ipc_bns_map.csv",
+    "rihai_rules/rihai/tables/load.py",
+    "rihai_rules/rihai/tables/offences_bns.csv",
+    "rihai_rules/rihai/tables/offences_ipc.csv",
+    "rihai_rules/rihai/tables/trackb_sections.csv",
+    "rihai_rules/rihai/verify/__init__.py",
+    "rihai_rules/rihai/verify/extract.py",
+    "web_bridge.py"
+  ]
+}

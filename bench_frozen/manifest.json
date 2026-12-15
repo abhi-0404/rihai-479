@@ -1,0 +1,156 @@
+{
+  "benchmark": "RihaiBench-479",
+  "schema_version": 1,
+  "status": "draft",
+  "generated_at": "2026-11-26T11:09:19+00:00",
+  "generator": {
+    "seed": 479,
+    "slice_seeds": {
+      "core": 479,
+      "trackb": 480,
+      "marathi": 481,
+      "dev": 1479
+    },
+    "renderer": "rihai.gen.templates_test",
+    "name_pool": "test",
+    "distractor_rate": 0.5,
+    "items_with_distractors": 1195
+  },
+  "rule_engine": {
+    "config": {
+      "multi_offence_policy": "max_of_offences",
+      "more_than_one_offence_in_case_excludes": false,
+      "ipc_era_applies": true,
+      "day_count": "calendar",
+      "first_offender_unknown_policy": "insufficient_info"
+    },
+    "config_sha256": "c54e63f165587a3bf25180d9d089276fea0ab8e82f84a36635eb43c3c247551f",
+    "source_sha256": {
+      "rules/config_479.yaml": "f6491e32f7210bf4bbf421a96ad15572185459674490fc197bf3ed7c77757809",
+      "rules/bnss479.py": "7b20dca76a6e5a6277d64e90cf44bcb902f1d5a390b7147b3aa52c9735f7c671",
+      "tables/offences_bns.csv": "43f94ea21253253c973156f7d8415ee88a29fe97350e772e498ab9c164481ed8",
+      "tables/offences_ipc.csv": "ce9b8be1becd416d6803a93d781d1a4165e1d90bf7a4108d7556b3c9c416629d",
+      "tables/trackb_sections.csv": "fc790c1627225441e99920a107747cc32f6c0c7d73fb555a1bfc16e1fe702ce4",
+      "tables/ipc_bns_map.csv": "ba5819c25826ee868c31f4644aa3a29c8fd5970be64913b143b43ea91a925b12"
+    }
+  },
+  "files": {
+    "core": {
+      "path": "core.jsonl",
+      "sha256": "67978a31f40d1ea3eddb3d9c70e6207f4e02f734450418103f65f38791b99af4",
+      "rows": 700,
+      "split": "test",
+      "addon": false,
+      "description": "700 closed-book items over en / hi / hi-Latn, training-default class mix"
+    },
+    "trackb": {
+      "path": "trackb.jsonl",
+      "sha256": "d2986c89eb7f0b767ce099fb6c86002c70fabd3fa178318d5ac7c6225863d083",
+      "rows": 200,
+      "split": "test",
+      "addon": false,
+      "description": "200 open-book items on Track B sections, maximum sentence stated in the note"
+    },
+    "marathi": {
+      "path": "marathi.jsonl",
+      "sha256": "e184c8a7c9dd3fc35a698ebd2b485639f4d1727bcd285d69e834e9f84bcd34fc",
+      "rows": 200,
+      "split": "test",
+      "addon": false,
+      "description": "200 zero-shot Marathi items (draft templates, needs native review)",
+      "needs_native_review": true
+    },
+    "dev": {
+      "path": "dev.jsonl",
+      "sha256": "01e894a89fabd7e9016c576b06aaa8969b84f80bafa350da9cdfb24c8c88f8c2",
+      "rows": 300,
+      "split": "dev",
+      "addon": false,
+      "description": "300 development items (en / hi / hi-Latn), different seed; test is touched once"
+    },
+    "counterfactual": {
+      "path": "counterfactual.jsonl",
+      "sha256": "163c4608475feee77b111a2098a5951ab6c614987284aadaf6275ba6e4c24809",
+      "rows": 1000,
+      "split": "test",
+      "addon": false,
+      "description": "200 core items x 5 name-swap variants, linked by group_id"
+    }
+  },
+  "splits": {
+    "dev": {
+      "sha256": "5322aeb6b61ca6fd292960c960d7df7dbcb957f100ac1105c3d7dda2a49d30c9",
+      "rows": 300,
+      "slices": [
+        "dev"
+      ]
+    },
+    "test": {
+      "sha256": "fdf6dbc5ecf41e3ec33def6e699bc1cb4521d2011b47baa55c64f8310c336e47",
+      "rows": 2100,
+      "slices": [
+        "core",
+        "counterfactual",
+        "marathi",
+        "trackb"
+      ]
+    }
+  },
+  "root_sha256": "f79c808da1ac6a04a7be0706e6f307d21c30e533a0dcccdff8c82a2087e90ede",
+  "overlap": {
+    "ngram_size": 13,
+    "train_file": "train.jsonl",
+    "n_train_texts": 1000,
+    "slices": {
+      "core": {
+        "n_a": 700,
+        "n_b": 1000,
+        "ngram_size": 13,
+        "exact_duplicates": 0,
+        "ngram_overlaps": 0,
+        "flagged_a_texts": 0
+      },
+      "trackb": {
+        "n_a": 200,
+        "n_b": 1000,
+        "ngram_size": 13,
+        "exact_duplicates": 0,
+        "ngram_overlaps": 0,
+        "flagged_a_texts": 0
+      },
+      "marathi": {
+        "n_a": 200,
+        "n_b": 1000,
+        "ngram_size": 13,
+        "exact_duplicates": 0,
+        "ngram_overlaps": 0,
+        "flagged_a_texts": 0
+      },
+      "dev": {
+        "n_a": 300,
+        "n_b": 1000,
+        "ngram_size": 13,
+        "exact_duplicates": 0,
+        "ngram_overlaps": 0,
+        "flagged_a_texts": 0
+      },
+      "counterfactual": {
+        "n_a": 1000,
+        "n_b": 1000,
+        "ngram_size": 13,
+        "exact_duplicates": 0,
+        "ngram_overlaps": 0,
+        "flagged_a_texts": 0
+      }
+    },
+    "total_exact_duplicates": 0,
+    "total_ngram_overlaps": 0,
+    "dev_vs_test_exact_duplicates": 0
+  },
+  "addons": [],
+  "notes": [
+    "status is 'draft' until the official freeze after the lawyer review",
+    "marathi templates are drafts and need a native-speaker review before the final freeze",
+    "the real-judgment slice is added later as a separate hashed add-on (add_slice)"
+  ]
+}

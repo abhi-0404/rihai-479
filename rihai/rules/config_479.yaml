@@ -1,0 +1,58 @@
+# Switches for the Section 479 BNSS engine (rihai/rules/bnss479.py).
+# Every contested legal reading is a switch here, so a lawyer's ruling or a new court order is a
+# config change, not a retrain or a code change. Defaults are the reading used for the headline
+# benchmark. See docs/RULES_SPEC.md for the full rule text and the open questions for the lawyer.
+
+# Which maximum term governs when one case carries several offences (479(1) speaks of "the
+# maximum period of imprisonment specified for that offence", singular, so the statute is silent).
+#   max_of_offences : the longest maximum among the offences (default; it gives the LATER
+#                     eligibility date, the safe side for a screening tool)
+# Written-source review 2026-11-26 (Q2), confidence MEDIUM, default kept: Delhi HC (DB), Mohd. Waqar
+# Lone v. NIA, 25 Nov 2026, para 84: "the maximum sentence under any of the offences charged can be
+# considered" (sentences not aggregated for one transaction, paras 95-105).
+#   min_of_offences : the shortest maximum (earlier date; alternative reading to test)
+multi_offence_policy: max_of_offences
+
+# Contested (review blocker B1, research/08-review.md). 479(2) bars release where investigation,
+# inquiry or trial "in more than one offence or in multiple cases" is pending. A literal reading
+# would exclude every FIR carrying two or more sections. Commentators (LiveLaw, Bar and Bench)
+# argue it should mean separate proceedings only.
+# Written-source review 2026-11-26 (Q1), confidence LOW (High Courts split), default kept, report
+# both values: strict, Karnataka HC K. Ramakrishna v. ED (23 Nov 2024) and J&K HC Muninder Singh
+# (28 Nov 2025); lenient, Delhi HC Leena Paulose v. ED (5 May 2026) and Delhi HC (DB) Mohd. Waqar
+# Lone v. NIA (25 Nov 2026, paras 76, 128(d)). No Supreme Court ruling.
+#   false : more than one offence inside ONE case does not exclude (default); only
+#           other_pending_cases == true excludes
+#   true  : literal reading: more than one offence in the record also gives EXCLUDED_MULTIPLE_CASES
+more_than_one_offence_in_case_excludes: false
+
+# Supreme Court, In Re: Inhuman Conditions in 1382 Prisons, W.P.(C) 406/2013, order of
+# 23 Aug 2024: Section 479 BNSS benefits undertrials in cases registered before 1 Jul 2024
+# (IPC-era cases) too.
+# Written-source review 2026-11-26 (docs/RULES_SPEC.md section 6, Q6), confidence HIGH, default
+# confirmed: order text para 3 "shall apply to all undertrials in pending cases irrespective of
+# whether the case was registered against them before 01st July, 2024" (full text:
+# https://taxguru.in/?p=1102297); reaffirmed 22 Oct and 19 Nov 2024; followed by Delhi HC (DB),
+# Mohd. Waqar Lone v. NIA, CRL.A. 375/2025, 25 Nov 2026, paras 124-127. For IPC-era cases the
+# maximum is the IPC section's (BNS s.358(2)(c), Constitution Art. 20(1)).
+#   true  : IPC-era cases are evaluated under 479 like BNS-era cases (default)
+#   false : IPC-era cases are out of scope: verdict INSUFFICIENT_INFO, reason R0_pre_bnss_out_of_scope
+ipc_era_applies: true
+
+# How the threshold date is computed from the custody start (the statute does not say).
+# Written-source review 2026-11-26 (docs/RULES_SPEC.md section 6, Q3), confidence HIGH for calendar,
+# default confirmed: BNS 2023 s.2(20) "the month or the year is to be reckoned according to the
+# Gregorian calendar", applied to BNSS by BNSS s.2(2) (Gazette CG-DL-E-25122023-250883 and -250884).
+# Arrest day counted as day 0 is at most one day late, never early, if the day of arrest is
+# included (analogy: ED v. Kapil Wadhawan, SC, 27 Mar 2023, on s.167(2) CrPC).
+#   calendar : add years and months on the calendar (relativedelta); a leftover fraction of a
+#              month is converted to days in that month, rounded up (default)
+#   days365  : years * 365 days, rounded up
+day_count: calendar
+
+# What to do when first_time_offender is not stated (1/3 versus 1/2 changes the date).
+#   insufficient_info : abstain and list first_time_offender in missing_facts (default; the safe
+#                       choice, a wrong guess either way misleads the reader)
+#   assume_not_first  : use 1/2 (later date, conservative)
+#   assume_first      : use 1/3 (earlier date, for sensitivity analysis only)
+first_offender_unknown_policy: insufficient_info

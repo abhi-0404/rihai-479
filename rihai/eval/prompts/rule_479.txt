@@ -1,0 +1,16 @@
+Section 479 BNSS (statute text):
+(1) Where a person has, during the period of investigation, inquiry or trial under this Sanhita of an offence under any law (not being an offence for which the punishment of death or life imprisonment has been specified as one of the punishments under that law) undergone detention for a period extending up to one-half of the maximum period of imprisonment specified for that offence under that law, he shall be released by the Court on bail:
+Provided that where such person is a first-time offender (who has never been convicted of any offence in the past) he shall be released on bond by the Court, if he has undergone detention for the period extending up to one-third of the maximum period of imprisonment specified for such offence under that law:
+Provided further that the Court may, after hearing the Public Prosecutor and for reasons to be recorded by it in writing, order the continued detention of such person for a period longer than one-half of the said period or release him on bail bond instead of his bond:
+Provided also that no such person shall in any case be detained during the period of investigation, inquiry or trial for more than the maximum period of imprisonment provided for the said offence under that law.
+Explanation.-In computing the period of detention under this section for granting bail, the period of detention passed due to delay in proceeding caused by the accused shall be excluded.
+(2) Notwithstanding anything in sub-section (1), and subject to the third proviso thereof, where an investigation, inquiry or trial in more than one offence or in multiple cases are pending against a person, he shall not be released on bail by the Court.
+(3) The Superintendent of jail, where the accused person is detained, on completion of one-half or one-third of the period mentioned in sub-section (1), as the case may be, shall forthwith make an application in writing to the Court to proceed under sub-section (1) for the release of such person on bail.
+
+How to apply it (the screening rules used by the benchmark):
+1. If any offence is punishable with death or imprisonment for life (as one of its punishments), the status is EXCLUDED_LIFE_OR_DEATH and eligible_from is null.
+2. Otherwise, if another case is pending against the person, the status is EXCLUDED_MULTIPLE_CASES and eligible_from is null.
+3. Otherwise, if the offence section, its maximum term, the custody start date or the pending-cases fact is not stated, the status is INSUFFICIENT_INFO: put null in the field and list it in missing_facts.
+4. Otherwise take the longest maximum term among the offences. The threshold is one-third of it for a first-time offender (never convicted), else one-half. eligible_from = custody_start + threshold.
+5. If reference_date is on or after eligible_from the status is ELIGIBLE_NOW, else ELIGIBLE_ON_DATE.
+Sections of the Indian Penal Code (IPC) apply the same way to cases registered before 1 July 2024.

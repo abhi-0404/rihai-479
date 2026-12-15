@@ -1,0 +1,233 @@
+section,title,max_years,life_or_death,fine_only,min_years,source_url,notes
+121,Waging war against the Government of India,0,true,false,,https://www.mahapolice.gov.in/uploads/acts_rules/TheIndianPenalCode.pdf,Death or imprisonment for life
+121A,Conspiracy to commit offences punishable by section 121,10,true,false,,https://www.mahapolice.gov.in/uploads/acts_rules/TheIndianPenalCode.pdf,"Imprisonment for life, or up to 10 years"
+122,Collecting arms etc. with intention of waging war,10,true,false,,https://www.keralaprisons.gov.in/userfiles/act-and-rules/comparison_summary_BNS_to_IPC.pdf,"Imprisonment for life, or up to 10 years; UNVERIFIED: IPC text on hand predates later amendments or lacks this section; term from memory of the amended text and the BNS comparison tables"
+123,Concealing with intent to facilitate design to wage war,10,false,false,,https://www.mahapolice.gov.in/uploads/acts_rules/TheIndianPenalCode.pdf,
+124,"Assaulting President, Governor etc. with intent to compel exercise of lawful power",7,false,false,,https://www.keralaprisons.gov.in/userfiles/act-and-rules/comparison_summary_BNS_to_IPC.pdf,UNVERIFIED: IPC text on hand predates later amendments or lacks this section; term from memory of the amended text and the BNS comparison tables
+143,Being a member of an unlawful assembly,0.5,false,false,,https://www.mahapolice.gov.in/uploads/acts_rules/TheIndianPenalCode.pdf,
+144,Joining unlawful assembly armed with deadly weapon,2,false,false,,https://www.mahapolice.gov.in/uploads/acts_rules/TheIndianPenalCode.pdf,
+145,Joining unlawful assembly knowing it has been commanded to disperse,2,false,false,,https://www.mahapolice.gov.in/uploads/acts_rules/TheIndianPenalCode.pdf,
+147,Rioting,2,false,false,,https://www.mahapolice.gov.in/uploads/acts_rules/TheIndianPenalCode.pdf,
+148,Rioting armed with deadly weapon,3,false,false,,https://www.mahapolice.gov.in/uploads/acts_rules/TheIndianPenalCode.pdf,
+151,Knowingly joining or continuing assembly of five or more after command to disperse,0.5,false,false,,https://www.mahapolice.gov.in/uploads/acts_rules/TheIndianPenalCode.pdf,
+152,Assaulting or obstructing public servant when suppressing riot,3,false,false,,https://www.mahapolice.gov.in/uploads/acts_rules/TheIndianPenalCode.pdf,
+153,Wantonly giving provocation with intent to cause riot,1,false,false,,https://www.mahapolice.gov.in/uploads/acts_rules/TheIndianPenalCode.pdf,"Up to 1 year if riot is committed, else up to 6 months"
+153A(1),"Promoting enmity between groups on grounds of religion, race, place of birth etc.",3,false,false,,https://www.keralaprisons.gov.in/userfiles/act-and-rules/comparison_summary_BNS_to_IPC.pdf,UNVERIFIED: IPC text on hand predates later amendments or lacks this section; term from memory of the amended text and the BNS comparison tables
+153B(1),Imputations and assertions prejudicial to national integration,3,false,false,,https://www.mahapolice.gov.in/uploads/acts_rules/TheIndianPenalCode.pdf,
+157,Harbouring persons hired for an unlawful assembly,0.5,false,false,,https://www.mahapolice.gov.in/uploads/acts_rules/TheIndianPenalCode.pdf,
+158,Being hired to take part in an unlawful assembly or riot,0.5,false,false,,https://www.mahapolice.gov.in/uploads/acts_rules/TheIndianPenalCode.pdf,Up to 2 years if armed with a deadly weapon
+160,Affray,0.0833,false,false,,https://www.mahapolice.gov.in/uploads/acts_rules/TheIndianPenalCode.pdf,
+166,Public servant disobeying law with intent to cause injury,1,false,false,,https://www.mahapolice.gov.in/uploads/acts_rules/TheIndianPenalCode.pdf,
+166A,Public servant disobeying direction under law,2,false,false,0.5,https://www.keralaprisons.gov.in/userfiles/act-and-rules/comparison_summary_BNS_to_IPC.pdf,Inserted 2013; rigorous imprisonment 6 months to 2 years; UNVERIFIED: IPC text on hand predates later amendments or lacks this section; term from memory of the amended text and the BNS comparison tables
+167,Public servant framing incorrect document with intent to cause injury,3,false,false,,https://www.mahapolice.gov.in/uploads/acts_rules/TheIndianPenalCode.pdf,
+168,Public servant unlawfully engaging in trade,1,false,false,,https://www.mahapolice.gov.in/uploads/acts_rules/TheIndianPenalCode.pdf,
+169,Public servant unlawfully buying or bidding for property,2,false,false,,https://www.mahapolice.gov.in/uploads/acts_rules/TheIndianPenalCode.pdf,
+170,Personating a public servant,2,false,false,,https://www.mahapolice.gov.in/uploads/acts_rules/TheIndianPenalCode.pdf,
+171,Wearing garb or carrying token used by public servant with fraudulent intent,0.25,false,false,,https://www.mahapolice.gov.in/uploads/acts_rules/TheIndianPenalCode.pdf,Fine up to 200 rupees as alternative
+174A,Non-appearance in response to a proclamation,3,false,false,,https://www.keralaprisons.gov.in/userfiles/act-and-rules/comparison_summary_BNS_to_IPC.pdf,Up to 7 years where proclaimed as offender in a serious offence; UNVERIFIED: IPC text on hand predates later amendments or lacks this section; term from memory of the amended text and the BNS comparison tables
+186,Obstructing public servant in discharge of public functions,0.25,false,false,,https://www.mahapolice.gov.in/uploads/acts_rules/TheIndianPenalCode.pdf,
+188,Disobedience to order duly promulgated by public servant,0.5,false,false,,https://www.mahapolice.gov.in/uploads/acts_rules/TheIndianPenalCode.pdf,"Up to 1 year if it causes danger to human life, health or safety or a riot"
+189,Threat of injury to public servant,2,false,false,,https://www.mahapolice.gov.in/uploads/acts_rules/TheIndianPenalCode.pdf,
+193,Punishment for false evidence,7,false,false,,https://www.mahapolice.gov.in/uploads/acts_rules/TheIndianPenalCode.pdf,3 years if in a stage other than a judicial proceeding
+195A,Threatening a person to give false evidence,7,false,false,,https://www.keralaprisons.gov.in/userfiles/act-and-rules/comparison_summary_BNS_to_IPC.pdf,UNVERIFIED: IPC text on hand predates later amendments or lacks this section; term from memory of the amended text and the BNS comparison tables
+204,Destruction of document to prevent its production as evidence,2,false,false,,https://www.mahapolice.gov.in/uploads/acts_rules/TheIndianPenalCode.pdf,
+205,False personation for purpose of act or proceeding in a suit,3,false,false,,https://www.mahapolice.gov.in/uploads/acts_rules/TheIndianPenalCode.pdf,
+211,False charge of offence made with intent to injure,2,false,false,,https://www.mahapolice.gov.in/uploads/acts_rules/TheIndianPenalCode.pdf,"7 years if charge is of an offence punishable with death, life or 7 years or more"
+217,Public servant disobeying direction of law to save person from punishment,2,false,false,,https://www.mahapolice.gov.in/uploads/acts_rules/TheIndianPenalCode.pdf,
+218,Public servant framing incorrect record to save person from punishment,3,false,false,,https://www.mahapolice.gov.in/uploads/acts_rules/TheIndianPenalCode.pdf,
+219,Public servant in judicial proceeding acting contrary to law,7,false,false,,https://www.keralaprisons.gov.in/userfiles/act-and-rules/comparison_summary_BNS_to_IPC.pdf,UNVERIFIED: IPC text on hand predates later amendments or lacks this section; term from memory of the amended text and the BNS comparison tables
+220,Commitment for trial or confinement contrary to law by person in authority,7,false,false,,https://www.mahapolice.gov.in/uploads/acts_rules/TheIndianPenalCode.pdf,
+223,Escape from confinement negligently suffered by public servant,2,false,false,,https://www.mahapolice.gov.in/uploads/acts_rules/TheIndianPenalCode.pdf,
+224,Resistance or obstruction to lawful apprehension of oneself,2,false,false,,https://www.mahapolice.gov.in/uploads/acts_rules/TheIndianPenalCode.pdf,
+228A(1),Disclosure of identity of victim of certain offences,2,false,false,,https://www.keralaprisons.gov.in/userfiles/act-and-rules/comparison_summary_BNS_to_IPC.pdf,UNVERIFIED: IPC text on hand predates later amendments or lacks this section; term from memory of the amended text and the BNS comparison tables
+228A(3),Printing or publishing court proceedings on sexual offences without permission,2,false,false,,https://www.keralaprisons.gov.in/userfiles/act-and-rules/comparison_summary_BNS_to_IPC.pdf,UNVERIFIED: IPC text on hand predates later amendments or lacks this section; term from memory of the amended text and the BNS comparison tables
+229A,Failure by person released on bail to appear in court,1,false,false,,https://www.keralaprisons.gov.in/userfiles/act-and-rules/comparison_summary_BNS_to_IPC.pdf,UNVERIFIED: IPC text on hand predates later amendments or lacks this section; term from memory of the amended text and the BNS comparison tables
+269,Negligent act likely to spread infection of disease dangerous to life,0.5,false,false,,https://www.mahapolice.gov.in/uploads/acts_rules/TheIndianPenalCode.pdf,
+270,Malignant act likely to spread infection of disease dangerous to life,2,false,false,,https://www.mahapolice.gov.in/uploads/acts_rules/TheIndianPenalCode.pdf,
+272,Adulteration of food or drink intended for sale,0.5,false,false,,https://www.keralaprisons.gov.in/userfiles/act-and-rules/comparison_summary_BNS_to_IPC.pdf,UNVERIFIED: IPC text on hand predates later amendments or lacks this section; term from memory of the amended text and the BNS comparison tables
+273,Sale of noxious food or drink,0.5,false,false,,https://www.mahapolice.gov.in/uploads/acts_rules/TheIndianPenalCode.pdf,
+274,Adulteration of drugs,0.5,false,false,,https://www.mahapolice.gov.in/uploads/acts_rules/TheIndianPenalCode.pdf,
+275,Sale of adulterated drugs,0.5,false,false,,https://www.mahapolice.gov.in/uploads/acts_rules/TheIndianPenalCode.pdf,
+276,Sale of drug as a different drug or preparation,0.5,false,false,,https://www.mahapolice.gov.in/uploads/acts_rules/TheIndianPenalCode.pdf,
+279,Rash driving or riding on a public way,0.5,false,false,,https://www.mahapolice.gov.in/uploads/acts_rules/TheIndianPenalCode.pdf,Fine up to 1000 rupees as alternative
+280,Rash navigation of vessel,0.5,false,false,,https://www.mahapolice.gov.in/uploads/acts_rules/TheIndianPenalCode.pdf,
+284,Negligent conduct with respect to poisonous substance,0.5,false,false,,https://www.mahapolice.gov.in/uploads/acts_rules/TheIndianPenalCode.pdf,
+285,Negligent conduct with respect to fire or combustible matter,0.5,false,false,,https://www.mahapolice.gov.in/uploads/acts_rules/TheIndianPenalCode.pdf,
+287,Negligent conduct with respect to machinery,0.5,false,false,,https://www.mahapolice.gov.in/uploads/acts_rules/TheIndianPenalCode.pdf,
+290,Public nuisance in cases not otherwise provided for,0,false,true,,https://www.keralaprisons.gov.in/userfiles/act-and-rules/comparison_summary_BNS_to_IPC.pdf,Fine only (up to 200 rupees); UNVERIFIED: IPC text on hand predates later amendments or lacks this section; term from memory of the amended text and the BNS comparison tables
+292,Sale etc. of obscene books and objects,2,false,false,,https://www.keralaprisons.gov.in/userfiles/act-and-rules/comparison_summary_BNS_to_IPC.pdf,Up to 5 years on second or subsequent conviction; UNVERIFIED: IPC text on hand predates later amendments or lacks this section; term from memory of the amended text and the BNS comparison tables
+293,Sale etc. of obscene objects to a person under twenty years,3,false,false,,https://www.keralaprisons.gov.in/userfiles/act-and-rules/comparison_summary_BNS_to_IPC.pdf,Up to 7 years on second or subsequent conviction; UNVERIFIED: IPC text on hand predates later amendments or lacks this section; term from memory of the amended text and the BNS comparison tables
+294,Obscene acts and songs in public,0.25,false,false,,https://www.mahapolice.gov.in/uploads/acts_rules/TheIndianPenalCode.pdf,
+295,Injuring or defiling place of worship with intent to insult religion,2,false,false,,https://www.mahapolice.gov.in/uploads/acts_rules/TheIndianPenalCode.pdf,
+295A,Deliberate and malicious acts intended to outrage religious feelings,3,false,false,,https://www.mahapolice.gov.in/uploads/acts_rules/TheIndianPenalCode.pdf,
+296,Disturbing religious assembly,1,false,false,,https://www.mahapolice.gov.in/uploads/acts_rules/TheIndianPenalCode.pdf,
+297,Trespassing on burial places and wounding religious feelings,1,false,false,,https://www.mahapolice.gov.in/uploads/acts_rules/TheIndianPenalCode.pdf,
+298,Uttering words with deliberate intent to wound religious feelings,1,false,false,,https://www.keralaprisons.gov.in/userfiles/act-and-rules/comparison_summary_BNS_to_IPC.pdf,UNVERIFIED: IPC text on hand predates later amendments or lacks this section; term from memory of the amended text and the BNS comparison tables
+302,Murder,0,true,false,,https://www.mahapolice.gov.in/uploads/acts_rules/TheIndianPenalCode.pdf,Death or imprisonment for life
+303,Murder by life-convict,0,true,false,,https://www.mahapolice.gov.in/uploads/acts_rules/TheIndianPenalCode.pdf,"Death (mandatory death held unconstitutional in Mithu v. State of Punjab, 1983)"
+304,Culpable homicide not amounting to murder,10,true,false,,https://www.mahapolice.gov.in/uploads/acts_rules/TheIndianPenalCode.pdf,"Life or up to 10 years (Part I), up to 10 years (Part II)"
+304A,Causing death by negligence,2,false,false,,https://www.mahapolice.gov.in/uploads/acts_rules/TheIndianPenalCode.pdf,
+304B,Dowry death,0,true,false,7,https://www.mahapolice.gov.in/uploads/acts_rules/TheIndianPenalCode.pdf,Imprisonment 7 years to life; no finite maximum
+305,Abetment of suicide of child or person of unsound mind,10,true,false,,https://www.mahapolice.gov.in/uploads/acts_rules/TheIndianPenalCode.pdf,"Death, life, or up to 10 years"
+306,Abetment of suicide,10,false,false,,https://www.mahapolice.gov.in/uploads/acts_rules/TheIndianPenalCode.pdf,
+307,Attempt to murder,10,true,false,,https://www.mahapolice.gov.in/uploads/acts_rules/TheIndianPenalCode.pdf,Imprisonment for life if hurt is caused
+308,Attempt to commit culpable homicide,3,false,false,,https://www.mahapolice.gov.in/uploads/acts_rules/TheIndianPenalCode.pdf,7 years if hurt is caused
+312,Causing miscarriage,3,false,false,,https://www.mahapolice.gov.in/uploads/acts_rules/TheIndianPenalCode.pdf,7 years if the woman is quick with child
+313,Causing miscarriage without woman's consent,10,true,false,,https://www.mahapolice.gov.in/uploads/acts_rules/TheIndianPenalCode.pdf,"Imprisonment for life, or up to 10 years"
+314,Death caused by act done with intent to cause miscarriage,10,true,false,,https://www.mahapolice.gov.in/uploads/acts_rules/TheIndianPenalCode.pdf,Life or 10 years if act done without woman's consent
+315,Act done with intent to prevent child being born alive or to cause its death after birth,10,false,false,,https://www.mahapolice.gov.in/uploads/acts_rules/TheIndianPenalCode.pdf,
+316,Causing death of quick unborn child by act amounting to culpable homicide,10,false,false,,https://www.mahapolice.gov.in/uploads/acts_rules/TheIndianPenalCode.pdf,
+317,Exposure and abandonment of child under twelve years,7,false,false,,https://www.mahapolice.gov.in/uploads/acts_rules/TheIndianPenalCode.pdf,
+318,Concealment of birth by secret disposal of dead body,2,false,false,,https://www.mahapolice.gov.in/uploads/acts_rules/TheIndianPenalCode.pdf,
+323,Voluntarily causing hurt,1,false,false,,https://www.mahapolice.gov.in/uploads/acts_rules/TheIndianPenalCode.pdf,
+324,Voluntarily causing hurt by dangerous weapons or means,3,false,false,,https://www.mahapolice.gov.in/uploads/acts_rules/TheIndianPenalCode.pdf,
+325,Voluntarily causing grievous hurt,7,false,false,,https://www.keralaprisons.gov.in/userfiles/act-and-rules/comparison_summary_BNS_to_IPC.pdf,UNVERIFIED: IPC text on hand predates later amendments or lacks this section; term from memory of the amended text and the BNS comparison tables
+326,Voluntarily causing grievous hurt by dangerous weapons or means,10,true,false,,https://www.mahapolice.gov.in/uploads/acts_rules/TheIndianPenalCode.pdf,"Imprisonment for life, or up to 10 years"
+326A,Voluntarily causing grievous hurt by acid,0,true,false,10,https://www.keralaprisons.gov.in/userfiles/act-and-rules/comparison_summary_BNS_to_IPC.pdf,Imprisonment 10 years to life; no finite maximum; UNVERIFIED: IPC text on hand predates later amendments or lacks this section; term from memory of the amended text and the BNS comparison tables
+326B,Voluntarily throwing or attempting to throw acid,7,false,false,5,https://www.keralaprisons.gov.in/userfiles/act-and-rules/comparison_summary_BNS_to_IPC.pdf,UNVERIFIED: IPC text on hand predates later amendments or lacks this section; term from memory of the amended text and the BNS comparison tables
+327,Voluntarily causing hurt to extort property or constrain to illegal act,10,false,false,,https://www.mahapolice.gov.in/uploads/acts_rules/TheIndianPenalCode.pdf,
+328,Causing hurt by poison etc. with intent to commit an offence,10,false,false,,https://www.keralaprisons.gov.in/userfiles/act-and-rules/comparison_summary_BNS_to_IPC.pdf,UNVERIFIED: IPC text on hand predates later amendments or lacks this section; term from memory of the amended text and the BNS comparison tables
+329,Voluntarily causing grievous hurt to extort property or constrain to illegal act,10,true,false,,https://www.mahapolice.gov.in/uploads/acts_rules/TheIndianPenalCode.pdf,"Imprisonment for life, or up to 10 years"
+330,Voluntarily causing hurt to extort confession or compel restoration of property,7,false,false,,https://www.keralaprisons.gov.in/userfiles/act-and-rules/comparison_summary_BNS_to_IPC.pdf,UNVERIFIED: IPC text on hand predates later amendments or lacks this section; term from memory of the amended text and the BNS comparison tables
+331,Voluntarily causing grievous hurt to extort confession or compel restoration of property,10,false,false,,https://www.mahapolice.gov.in/uploads/acts_rules/TheIndianPenalCode.pdf,
+332,Voluntarily causing hurt to deter public servant from duty,3,false,false,,https://www.mahapolice.gov.in/uploads/acts_rules/TheIndianPenalCode.pdf,
+333,Voluntarily causing grievous hurt to deter public servant from duty,10,false,false,,https://www.mahapolice.gov.in/uploads/acts_rules/TheIndianPenalCode.pdf,
+334,Voluntarily causing hurt on provocation,0.0833,false,false,,https://www.mahapolice.gov.in/uploads/acts_rules/TheIndianPenalCode.pdf,
+335,Voluntarily causing grievous hurt on provocation,4,false,false,,https://www.mahapolice.gov.in/uploads/acts_rules/TheIndianPenalCode.pdf,
+336,Act endangering life or personal safety of others,0.25,false,false,,https://www.mahapolice.gov.in/uploads/acts_rules/TheIndianPenalCode.pdf,
+337,Causing hurt by act endangering life or personal safety of others,0.5,false,false,,https://www.mahapolice.gov.in/uploads/acts_rules/TheIndianPenalCode.pdf,
+338,Causing grievous hurt by act endangering life or personal safety of others,2,false,false,,https://www.mahapolice.gov.in/uploads/acts_rules/TheIndianPenalCode.pdf,
+341,Wrongful restraint,0.0833,false,false,,https://www.mahapolice.gov.in/uploads/acts_rules/TheIndianPenalCode.pdf,
+342,Wrongful confinement,1,false,false,,https://www.mahapolice.gov.in/uploads/acts_rules/TheIndianPenalCode.pdf,
+343,Wrongful confinement for three or more days,2,false,false,,https://www.mahapolice.gov.in/uploads/acts_rules/TheIndianPenalCode.pdf,
+344,Wrongful confinement for ten or more days,3,false,false,,https://www.mahapolice.gov.in/uploads/acts_rules/TheIndianPenalCode.pdf,
+345,Confinement of person for whose liberation a writ has been issued,2,false,false,,https://www.mahapolice.gov.in/uploads/acts_rules/TheIndianPenalCode.pdf,
+346,Wrongful confinement in secret,2,false,false,,https://www.mahapolice.gov.in/uploads/acts_rules/TheIndianPenalCode.pdf,
+347,Wrongful confinement to extort property or constrain to illegal act,3,false,false,,https://www.keralaprisons.gov.in/userfiles/act-and-rules/comparison_summary_BNS_to_IPC.pdf,UNVERIFIED: IPC text on hand predates later amendments or lacks this section; term from memory of the amended text and the BNS comparison tables
+348,Wrongful confinement to extort confession or compel restoration of property,3,false,false,,https://www.mahapolice.gov.in/uploads/acts_rules/TheIndianPenalCode.pdf,
+352,Assault or criminal force otherwise than on grave provocation,0.25,false,false,,https://www.mahapolice.gov.in/uploads/acts_rules/TheIndianPenalCode.pdf,
+353,Assault or criminal force to deter public servant from discharge of duty,2,false,false,,https://www.mahapolice.gov.in/uploads/acts_rules/TheIndianPenalCode.pdf,
+354,Assault or criminal force to woman with intent to outrage her modesty,5,false,false,1,https://www.keralaprisons.gov.in/userfiles/act-and-rules/comparison_summary_BNS_to_IPC.pdf,"Amended 2013 (earlier up to 2 years, no minimum); UNVERIFIED: IPC text on hand predates later amendments or lacks this section; term from memory of the amended text and the BNS comparison tables"
+354A(2),"Sexual harassment (unwelcome contact, demand for sexual favours, showing pornography)",3,false,false,,https://www.keralaprisons.gov.in/userfiles/act-and-rules/comparison_summary_BNS_to_IPC.pdf,Inserted 2013; UNVERIFIED: IPC text on hand predates later amendments or lacks this section; term from memory of the amended text and the BNS comparison tables
+354A(3),Sexual harassment by sexually coloured remarks,1,false,false,,https://www.keralaprisons.gov.in/userfiles/act-and-rules/comparison_summary_BNS_to_IPC.pdf,Inserted 2013; UNVERIFIED: IPC text on hand predates later amendments or lacks this section; term from memory of the amended text and the BNS comparison tables
+354B,Assault or criminal force to woman with intent to disrobe,7,false,false,3,https://www.keralaprisons.gov.in/userfiles/act-and-rules/comparison_summary_BNS_to_IPC.pdf,Inserted 2013; UNVERIFIED: IPC text on hand predates later amendments or lacks this section; term from memory of the amended text and the BNS comparison tables
+354C,Voyeurism (first conviction),3,false,false,1,https://www.keralaprisons.gov.in/userfiles/act-and-rules/comparison_summary_BNS_to_IPC.pdf,Inserted 2013; second conviction 3 to 7 years; UNVERIFIED: IPC text on hand predates later amendments or lacks this section; term from memory of the amended text and the BNS comparison tables
+354D,Stalking (first conviction),3,false,false,,https://www.keralaprisons.gov.in/userfiles/act-and-rules/comparison_summary_BNS_to_IPC.pdf,Inserted 2013; second conviction up to 5 years; UNVERIFIED: IPC text on hand predates later amendments or lacks this section; term from memory of the amended text and the BNS comparison tables
+356,Assault or criminal force in attempt to commit theft of property carried by a person,2,false,false,,https://www.mahapolice.gov.in/uploads/acts_rules/TheIndianPenalCode.pdf,
+357,Assault or criminal force in attempt wrongfully to confine a person,1,false,false,,https://www.mahapolice.gov.in/uploads/acts_rules/TheIndianPenalCode.pdf,
+355,Assault or criminal force with intent to dishonour a person,2,false,false,,https://www.mahapolice.gov.in/uploads/acts_rules/TheIndianPenalCode.pdf,
+358,Assault or criminal force on grave provocation,0.0833,false,false,,https://www.mahapolice.gov.in/uploads/acts_rules/TheIndianPenalCode.pdf,
+363,Kidnapping,7,false,false,,https://www.mahapolice.gov.in/uploads/acts_rules/TheIndianPenalCode.pdf,
+363A(1),Kidnapping a minor for purposes of begging,10,false,false,,https://www.mahapolice.gov.in/uploads/acts_rules/TheIndianPenalCode.pdf,
+363A(2),Maiming a minor for purposes of begging,0,true,false,,https://www.mahapolice.gov.in/uploads/acts_rules/TheIndianPenalCode.pdf,Imprisonment for life
+364,Kidnapping or abducting in order to murder,10,true,false,,https://www.mahapolice.gov.in/uploads/acts_rules/TheIndianPenalCode.pdf,"Imprisonment for life, or rigorous imprisonment up to 10 years"
+364A,Kidnapping for ransom,0,true,false,,https://www.keralaprisons.gov.in/userfiles/act-and-rules/comparison_summary_BNS_to_IPC.pdf,Death or imprisonment for life; UNVERIFIED: IPC text on hand predates later amendments or lacks this section; term from memory of the amended text and the BNS comparison tables
+365,Kidnapping or abducting with intent secretly and wrongfully to confine a person,7,false,false,,https://www.mahapolice.gov.in/uploads/acts_rules/TheIndianPenalCode.pdf,
+366,"Kidnapping, abducting or inducing woman to compel her marriage",10,false,false,,https://www.mahapolice.gov.in/uploads/acts_rules/TheIndianPenalCode.pdf,
+366A,Procuration of minor girl,10,false,false,,https://www.mahapolice.gov.in/uploads/acts_rules/TheIndianPenalCode.pdf,
+366B,Importation of girl from foreign country,10,false,false,,https://www.mahapolice.gov.in/uploads/acts_rules/TheIndianPenalCode.pdf,
+367,"Kidnapping or abducting to subject person to grievous hurt, slavery etc.",10,false,false,,https://www.mahapolice.gov.in/uploads/acts_rules/TheIndianPenalCode.pdf,
+369,Kidnapping or abducting child under ten years with intent to steal from its person,7,false,false,,https://www.mahapolice.gov.in/uploads/acts_rules/TheIndianPenalCode.pdf,
+370(2),Trafficking of a person,10,false,false,7,https://www.keralaprisons.gov.in/userfiles/act-and-rules/comparison_summary_BNS_to_IPC.pdf,Inserted 2013; UNVERIFIED: IPC text on hand predates later amendments or lacks this section; term from memory of the amended text and the BNS comparison tables
+370(3),Trafficking of more than one person,0,true,false,10,https://www.keralaprisons.gov.in/userfiles/act-and-rules/comparison_summary_BNS_to_IPC.pdf,Inserted 2013; 10 years to life; UNVERIFIED: IPC text on hand predates later amendments or lacks this section; term from memory of the amended text and the BNS comparison tables
+370(4),Trafficking of a minor,0,true,false,10,https://www.keralaprisons.gov.in/userfiles/act-and-rules/comparison_summary_BNS_to_IPC.pdf,Inserted 2013; 10 years to life; UNVERIFIED: IPC text on hand predates later amendments or lacks this section; term from memory of the amended text and the BNS comparison tables
+370A(1),Exploitation of a trafficked minor,10,false,false,5,https://www.keralaprisons.gov.in/userfiles/act-and-rules/comparison_summary_BNS_to_IPC.pdf,Inserted 2013; UNVERIFIED: IPC text on hand predates later amendments or lacks this section; term from memory of the amended text and the BNS comparison tables
+370A(2),Exploitation of a trafficked person,7,false,false,3,https://www.keralaprisons.gov.in/userfiles/act-and-rules/comparison_summary_BNS_to_IPC.pdf,Inserted 2013; UNVERIFIED: IPC text on hand predates later amendments or lacks this section; term from memory of the amended text and the BNS comparison tables
+372,Selling minor for purposes of prostitution,10,false,false,,https://www.mahapolice.gov.in/uploads/acts_rules/TheIndianPenalCode.pdf,
+373,Buying minor for purposes of prostitution,10,false,false,,https://www.mahapolice.gov.in/uploads/acts_rules/TheIndianPenalCode.pdf,
+374,Unlawful compulsory labour,1,false,false,,https://www.mahapolice.gov.in/uploads/acts_rules/TheIndianPenalCode.pdf,
+376(1),Rape (punishment for rape),0,true,false,10,https://www.keralaprisons.gov.in/userfiles/act-and-rules/comparison_summary_BNS_to_IPC.pdf,Amended 2018 (earlier 7 years to life); 10 years to life; UNVERIFIED: IPC text on hand predates later amendments or lacks this section; term from memory of the amended text and the BNS comparison tables
+376(2),Rape in aggravated circumstances,0,true,false,10,https://www.keralaprisons.gov.in/userfiles/act-and-rules/comparison_summary_BNS_to_IPC.pdf,Amended 2013 and 2018; UNVERIFIED: IPC text on hand predates later amendments or lacks this section; term from memory of the amended text and the BNS comparison tables
+376(3),Rape of a woman under sixteen years,0,true,false,20,https://www.keralaprisons.gov.in/userfiles/act-and-rules/comparison_summary_BNS_to_IPC.pdf,Inserted 2018; UNVERIFIED: IPC text on hand predates later amendments or lacks this section; term from memory of the amended text and the BNS comparison tables
+376A,Rape causing death or persistent vegetative state of victim,0,true,false,20,https://www.keralaprisons.gov.in/userfiles/act-and-rules/comparison_summary_BNS_to_IPC.pdf,Amended 2013 and 2018; UNVERIFIED: IPC text on hand predates later amendments or lacks this section; term from memory of the amended text and the BNS comparison tables
+376AB,Rape of a woman under twelve years,0,true,false,20,https://www.keralaprisons.gov.in/userfiles/act-and-rules/comparison_summary_BNS_to_IPC.pdf,Inserted 2018; UNVERIFIED: IPC text on hand predates later amendments or lacks this section; term from memory of the amended text and the BNS comparison tables
+376B,Sexual intercourse by husband with wife living separately,7,false,false,2,https://www.keralaprisons.gov.in/userfiles/act-and-rules/comparison_summary_BNS_to_IPC.pdf,Amended 2013; UNVERIFIED: IPC text on hand predates later amendments or lacks this section; term from memory of the amended text and the BNS comparison tables
+376C,Sexual intercourse by person in authority,10,false,false,5,https://www.keralaprisons.gov.in/userfiles/act-and-rules/comparison_summary_BNS_to_IPC.pdf,Amended 2013; UNVERIFIED: IPC text on hand predates later amendments or lacks this section; term from memory of the amended text and the BNS comparison tables
+376D,Gang rape,0,true,false,20,https://www.keralaprisons.gov.in/userfiles/act-and-rules/comparison_summary_BNS_to_IPC.pdf,Amended 2013 and 2018; UNVERIFIED: IPC text on hand predates later amendments or lacks this section; term from memory of the amended text and the BNS comparison tables
+376DA,Gang rape of a woman under sixteen years,0,true,false,,https://www.keralaprisons.gov.in/userfiles/act-and-rules/comparison_summary_BNS_to_IPC.pdf,Inserted 2018; imprisonment for life; UNVERIFIED: IPC text on hand predates later amendments or lacks this section; term from memory of the amended text and the BNS comparison tables
+376DB,Gang rape of a woman under twelve years,0,true,false,,https://www.keralaprisons.gov.in/userfiles/act-and-rules/comparison_summary_BNS_to_IPC.pdf,Inserted 2018; life or death; UNVERIFIED: IPC text on hand predates later amendments or lacks this section; term from memory of the amended text and the BNS comparison tables
+376E,Punishment for repeat offenders (rape offences),0,true,false,,https://www.keralaprisons.gov.in/userfiles/act-and-rules/comparison_summary_BNS_to_IPC.pdf,Inserted 2013; life or death; UNVERIFIED: IPC text on hand predates later amendments or lacks this section; term from memory of the amended text and the BNS comparison tables
+379,Theft,3,false,false,,https://www.mahapolice.gov.in/uploads/acts_rules/TheIndianPenalCode.pdf,
+380,Theft in dwelling house etc.,7,false,false,,https://www.mahapolice.gov.in/uploads/acts_rules/TheIndianPenalCode.pdf,
+381,Theft by clerk or servant of property in possession of master,7,false,false,,https://www.mahapolice.gov.in/uploads/acts_rules/TheIndianPenalCode.pdf,
+382,"Theft after preparation made for causing death, hurt or restraint",10,false,false,,https://www.mahapolice.gov.in/uploads/acts_rules/TheIndianPenalCode.pdf,
+384,Extortion,3,false,false,,https://www.mahapolice.gov.in/uploads/acts_rules/TheIndianPenalCode.pdf,
+385,Putting person in fear of injury in order to commit extortion,2,false,false,,https://www.mahapolice.gov.in/uploads/acts_rules/TheIndianPenalCode.pdf,
+386,Extortion by putting person in fear of death or grievous hurt,10,false,false,,https://www.mahapolice.gov.in/uploads/acts_rules/TheIndianPenalCode.pdf,
+387,Putting person in fear of death or grievous hurt in order to commit extortion,7,false,false,,https://www.mahapolice.gov.in/uploads/acts_rules/TheIndianPenalCode.pdf,
+388,Extortion by threat of accusation of an offence punishable with death or life etc.,10,false,false,,https://www.mahapolice.gov.in/uploads/acts_rules/TheIndianPenalCode.pdf,
+389,Putting person in fear of accusation of offence in order to commit extortion,10,false,false,,https://www.mahapolice.gov.in/uploads/acts_rules/TheIndianPenalCode.pdf,
+392,Robbery,10,false,false,,https://www.mahapolice.gov.in/uploads/acts_rules/TheIndianPenalCode.pdf,14 years if committed on a highway between sunset and sunrise
+393,Attempt to commit robbery,7,false,false,,https://www.mahapolice.gov.in/uploads/acts_rules/TheIndianPenalCode.pdf,
+394,Voluntarily causing hurt in committing robbery,10,true,false,,https://www.mahapolice.gov.in/uploads/acts_rules/TheIndianPenalCode.pdf,"Imprisonment for life, or rigorous imprisonment up to 10 years"
+395,Dacoity,10,true,false,,https://www.mahapolice.gov.in/uploads/acts_rules/TheIndianPenalCode.pdf,"Imprisonment for life, or rigorous imprisonment up to 10 years"
+396,Dacoity with murder,10,true,false,,https://www.mahapolice.gov.in/uploads/acts_rules/TheIndianPenalCode.pdf,"Death, life, or rigorous imprisonment up to 10 years"
+399,Making preparation to commit dacoity,10,false,false,,https://www.mahapolice.gov.in/uploads/acts_rules/TheIndianPenalCode.pdf,
+400,Belonging to a gang of dacoits,10,true,false,,https://www.mahapolice.gov.in/uploads/acts_rules/TheIndianPenalCode.pdf,"Imprisonment for life, or rigorous imprisonment up to 10 years"
+401,Belonging to a gang of thieves,7,false,false,,https://www.mahapolice.gov.in/uploads/acts_rules/TheIndianPenalCode.pdf,
+402,Assembling for the purpose of committing dacoity,7,false,false,,https://www.mahapolice.gov.in/uploads/acts_rules/TheIndianPenalCode.pdf,
+403,Dishonest misappropriation of property,2,false,false,,https://www.mahapolice.gov.in/uploads/acts_rules/TheIndianPenalCode.pdf,
+404,Dishonest misappropriation of property possessed by a deceased person at time of death,3,false,false,,https://www.keralaprisons.gov.in/userfiles/act-and-rules/comparison_summary_BNS_to_IPC.pdf,7 years if offender was the deceased's clerk or servant; UNVERIFIED: IPC text on hand predates later amendments or lacks this section; term from memory of the amended text and the BNS comparison tables
+406,Criminal breach of trust,3,false,false,,https://www.mahapolice.gov.in/uploads/acts_rules/TheIndianPenalCode.pdf,
+407,"Criminal breach of trust by carrier, wharfinger or warehouse-keeper",7,false,false,,https://www.mahapolice.gov.in/uploads/acts_rules/TheIndianPenalCode.pdf,
+408,Criminal breach of trust by clerk or servant,7,false,false,,https://www.mahapolice.gov.in/uploads/acts_rules/TheIndianPenalCode.pdf,
+409,"Criminal breach of trust by public servant, banker, merchant or agent",10,true,false,,https://www.mahapolice.gov.in/uploads/acts_rules/TheIndianPenalCode.pdf,"Imprisonment for life, or up to 10 years"
+411,Dishonestly receiving stolen property,3,false,false,,https://www.mahapolice.gov.in/uploads/acts_rules/TheIndianPenalCode.pdf,
+412,Dishonestly receiving property stolen in the commission of a dacoity,10,true,false,,https://www.mahapolice.gov.in/uploads/acts_rules/TheIndianPenalCode.pdf,"Imprisonment for life, or up to 10 years"
+413,Habitually dealing in stolen property,10,true,false,,https://www.mahapolice.gov.in/uploads/acts_rules/TheIndianPenalCode.pdf,"Imprisonment for life, or up to 10 years"
+414,Assisting in concealment of stolen property,3,false,false,,https://www.mahapolice.gov.in/uploads/acts_rules/TheIndianPenalCode.pdf,
+417,Cheating,1,false,false,,https://www.keralaprisons.gov.in/userfiles/act-and-rules/comparison_summary_BNS_to_IPC.pdf,UNVERIFIED: IPC text on hand predates later amendments or lacks this section; term from memory of the amended text and the BNS comparison tables
+418,Cheating with knowledge that wrongful loss may be caused to person whose interest offender is bound to protect,3,false,false,,https://www.mahapolice.gov.in/uploads/acts_rules/TheIndianPenalCode.pdf,
+419,Cheating by personation,3,false,false,,https://www.mahapolice.gov.in/uploads/acts_rules/TheIndianPenalCode.pdf,
+420,Cheating and dishonestly inducing delivery of property,7,false,false,,https://www.mahapolice.gov.in/uploads/acts_rules/TheIndianPenalCode.pdf,
+421,Dishonest or fraudulent removal or concealment of property to prevent distribution among creditors,2,false,false,,https://www.mahapolice.gov.in/uploads/acts_rules/TheIndianPenalCode.pdf,
+422,Dishonestly or fraudulently preventing debt or demand from being available for creditors,2,false,false,,https://www.mahapolice.gov.in/uploads/acts_rules/TheIndianPenalCode.pdf,
+423,Dishonest or fraudulent execution of deed of transfer containing false statement of consideration,2,false,false,,https://www.mahapolice.gov.in/uploads/acts_rules/TheIndianPenalCode.pdf,
+424,Dishonest or fraudulent removal or concealment of property,2,false,false,,https://www.keralaprisons.gov.in/userfiles/act-and-rules/comparison_summary_BNS_to_IPC.pdf,UNVERIFIED: IPC text on hand predates later amendments or lacks this section; term from memory of the amended text and the BNS comparison tables
+426,Mischief,0.25,false,false,,https://www.mahapolice.gov.in/uploads/acts_rules/TheIndianPenalCode.pdf,
+427,Mischief causing damage of fifty rupees or more,2,false,false,,https://www.mahapolice.gov.in/uploads/acts_rules/TheIndianPenalCode.pdf,
+428,Mischief by killing or maiming animal of the value of ten rupees,2,false,false,,https://www.keralaprisons.gov.in/userfiles/act-and-rules/comparison_summary_BNS_to_IPC.pdf,UNVERIFIED: IPC text on hand predates later amendments or lacks this section; term from memory of the amended text and the BNS comparison tables
+429,Mischief by killing or maiming cattle etc. of any value or any animal of the value of fifty rupees,5,false,false,,https://www.keralaprisons.gov.in/userfiles/act-and-rules/comparison_summary_BNS_to_IPC.pdf,UNVERIFIED: IPC text on hand predates later amendments or lacks this section; term from memory of the amended text and the BNS comparison tables
+440,Mischief after preparation made for causing death or hurt,5,false,false,,https://www.mahapolice.gov.in/uploads/acts_rules/TheIndianPenalCode.pdf,
+447,Criminal trespass,0.25,false,false,,https://www.mahapolice.gov.in/uploads/acts_rules/TheIndianPenalCode.pdf,
+448,House-trespass,1,false,false,,https://www.mahapolice.gov.in/uploads/acts_rules/TheIndianPenalCode.pdf,
+449,House-trespass in order to commit an offence punishable with death,10,true,false,,https://www.mahapolice.gov.in/uploads/acts_rules/TheIndianPenalCode.pdf,"Imprisonment for life, or rigorous imprisonment up to 10 years"
+450,House-trespass in order to commit an offence punishable with life imprisonment,10,false,false,,https://www.mahapolice.gov.in/uploads/acts_rules/TheIndianPenalCode.pdf,
+451,House-trespass in order to commit an offence punishable with imprisonment,2,false,false,,https://www.mahapolice.gov.in/uploads/acts_rules/TheIndianPenalCode.pdf,7 years if the offence intended is theft
+452,"House-trespass after preparation for hurt, assault or wrongful restraint",7,false,false,,https://www.mahapolice.gov.in/uploads/acts_rules/TheIndianPenalCode.pdf,
+453,Lurking house-trespass or house-breaking,2,false,false,,https://www.mahapolice.gov.in/uploads/acts_rules/TheIndianPenalCode.pdf,
+454,Lurking house-trespass or house-breaking in order to commit an offence punishable with imprisonment,3,false,false,,https://www.mahapolice.gov.in/uploads/acts_rules/TheIndianPenalCode.pdf,10 years if the offence intended is theft
+455,"Lurking house-trespass or house-breaking after preparation for hurt, assault or wrongful restraint",10,false,false,,https://www.mahapolice.gov.in/uploads/acts_rules/TheIndianPenalCode.pdf,
+456,Lurking house-trespass or house-breaking by night,3,false,false,,https://www.keralaprisons.gov.in/userfiles/act-and-rules/comparison_summary_BNS_to_IPC.pdf,UNVERIFIED: IPC text on hand predates later amendments or lacks this section; term from memory of the amended text and the BNS comparison tables
+457,Lurking house-trespass or house-breaking by night in order to commit an offence punishable with imprisonment,5,false,false,,https://www.mahapolice.gov.in/uploads/acts_rules/TheIndianPenalCode.pdf,14 years if the offence intended is theft
+458,"Lurking house-trespass or house-breaking by night after preparation for hurt, assault or wrongful restraint",14,false,false,,https://www.mahapolice.gov.in/uploads/acts_rules/TheIndianPenalCode.pdf,
+459,Grievous hurt caused while committing lurking house-trespass or house-breaking,10,true,false,,https://www.mahapolice.gov.in/uploads/acts_rules/TheIndianPenalCode.pdf,"Imprisonment for life, or up to 10 years"
+460,All persons jointly concerned in lurking house-trespass or house-breaking by night where death or grievous hurt is caused,10,true,false,,https://www.mahapolice.gov.in/uploads/acts_rules/TheIndianPenalCode.pdf,"Imprisonment for life, or up to 10 years"
+461,Dishonestly breaking open receptacle containing property,2,false,false,,https://www.mahapolice.gov.in/uploads/acts_rules/TheIndianPenalCode.pdf,
+462,Dishonestly breaking open receptacle by person entrusted with custody,3,false,false,,https://www.mahapolice.gov.in/uploads/acts_rules/TheIndianPenalCode.pdf,
+465,Forgery,2,false,false,,https://www.mahapolice.gov.in/uploads/acts_rules/TheIndianPenalCode.pdf,
+466,Forgery of court record or register of births etc.,7,false,false,,https://www.mahapolice.gov.in/uploads/acts_rules/TheIndianPenalCode.pdf,
+467,Forgery of valuable security or will,10,true,false,,https://www.mahapolice.gov.in/uploads/acts_rules/TheIndianPenalCode.pdf,"Imprisonment for life, or up to 10 years"
+468,Forgery for purpose of cheating,7,false,false,,https://www.mahapolice.gov.in/uploads/acts_rules/TheIndianPenalCode.pdf,
+469,Forgery for purpose of harming reputation,3,false,false,,https://www.mahapolice.gov.in/uploads/acts_rules/TheIndianPenalCode.pdf,
+474,Having possession of a document known to be forged and intending to use it as genuine,7,true,false,,https://www.mahapolice.gov.in/uploads/acts_rules/TheIndianPenalCode.pdf,Imprisonment for life if the document is a valuable security or will
+477A,Falsification of accounts,7,false,false,,https://www.mahapolice.gov.in/uploads/acts_rules/TheIndianPenalCode.pdf,
+491,Breach of contract to attend on and supply wants of helpless person,0.25,false,false,,https://www.mahapolice.gov.in/uploads/acts_rules/TheIndianPenalCode.pdf,
+493,Cohabitation caused by man deceitfully inducing belief of lawful marriage,10,false,false,,https://www.mahapolice.gov.in/uploads/acts_rules/TheIndianPenalCode.pdf,
+494,Marrying again during lifetime of husband or wife,7,false,false,,https://www.mahapolice.gov.in/uploads/acts_rules/TheIndianPenalCode.pdf,
+495,Same offence with concealment of former marriage,10,false,false,,https://www.mahapolice.gov.in/uploads/acts_rules/TheIndianPenalCode.pdf,
+496,Marriage ceremony fraudulently gone through without lawful marriage,7,false,false,,https://www.mahapolice.gov.in/uploads/acts_rules/TheIndianPenalCode.pdf,
+498,Enticing or detaining a married woman with criminal intent,2,false,false,,https://www.mahapolice.gov.in/uploads/acts_rules/TheIndianPenalCode.pdf,
+498A,Husband or relative of husband subjecting woman to cruelty,3,false,false,,https://www.mahapolice.gov.in/uploads/acts_rules/TheIndianPenalCode.pdf,
+500,Defamation,2,false,false,,https://www.mahapolice.gov.in/uploads/acts_rules/TheIndianPenalCode.pdf,
+501,Printing or engraving matter known to be defamatory,2,false,false,,https://www.mahapolice.gov.in/uploads/acts_rules/TheIndianPenalCode.pdf,
+502,Sale of printed or engraved defamatory matter,2,false,false,,https://www.mahapolice.gov.in/uploads/acts_rules/TheIndianPenalCode.pdf,
+504,Intentional insult with intent to provoke breach of the peace,2,false,false,,https://www.mahapolice.gov.in/uploads/acts_rules/TheIndianPenalCode.pdf,
+505(1),Statements conducing to public mischief,3,false,false,,https://www.mahapolice.gov.in/uploads/acts_rules/TheIndianPenalCode.pdf,
+505(2),"Statements creating or promoting enmity, hatred or ill-will between classes",3,false,false,,https://www.mahapolice.gov.in/uploads/acts_rules/TheIndianPenalCode.pdf,
+505(3),"Statements creating or promoting enmity, hatred or ill-will in a place of worship",5,false,false,,https://www.mahapolice.gov.in/uploads/acts_rules/TheIndianPenalCode.pdf,
+506(1),Criminal intimidation,2,false,false,,https://www.mahapolice.gov.in/uploads/acts_rules/TheIndianPenalCode.pdf,
+506(2),"Criminal intimidation by threat of death, grievous hurt, arson or imputing unchastity",7,false,false,,https://www.mahapolice.gov.in/uploads/acts_rules/TheIndianPenalCode.pdf,
+507,Criminal intimidation by anonymous communication,2,false,false,,https://www.mahapolice.gov.in/uploads/acts_rules/TheIndianPenalCode.pdf,
+508,Act caused by inducing a person to believe he will be object of divine displeasure,1,false,false,,https://www.mahapolice.gov.in/uploads/acts_rules/TheIndianPenalCode.pdf,
+509,"Word, gesture or act intended to insult modesty of a woman",3,false,false,,https://www.keralaprisons.gov.in/userfiles/act-and-rules/comparison_summary_BNS_to_IPC.pdf,Amended 2013 (earlier up to 1 year); UNVERIFIED: IPC text on hand predates later amendments or lacks this section; term from memory of the amended text and the BNS comparison tables

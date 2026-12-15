@@ -1,0 +1,499 @@
+{
+  "about": {
+    "hard_notes_total": 114,
+    "hard_notes_right_decision": 92,
+    "hard_notes_sentence": "On the 114 hardest test notes the trained model plus the engine reached the right decision on 92 (81%). Two of the examples below are notes the model got wrong, shown on purpose to be honest about it."
+  },
+  "examples": [
+    {
+      "id": "demo-04",
+      "title": "Roman Hindi form, eligible on a date",
+      "language": "Roman Hindi",
+      "source": "kaggle_demo",
+      "source_text": "the demo notes of the Kaggle notebook, read by the full model on a GPU.",
+      "note": "[22/03/2027] vidhik sahayata desk\nClient: Zainab Ansari / Salim Ansari / Moradabad\nProvision: dhara 351(2) (BNS)\nfir: 21-2-2026\nGirftari tarikh: 23.03.2026\nPehle saja hui? Ha\nDoosra muqadma pending? Nahi",
+      "facts": {
+        "offences": [
+          {
+            "code": "BNS",
+            "section": "351(2)"
+          }
+        ],
+        "custody_start": "2026-03-23",
+        "reference_date": "2027-03-22",
+        "first_time_offender": false,
+        "other_pending_cases": false,
+        "missing_facts": []
+      },
+      "raw_model_output": null,
+      "decision": {
+        "review": null,
+        "status": "ELIGIBLE_ON_DATE",
+        "title": "Eligible on a date",
+        "eligible_from": "2027-03-23",
+        "eligible_from_text": "23 Mar 2027",
+        "reasons": [
+          "The longest maximum punishment among the charged offences governs: 2 years.",
+          "Previously convicted, so the required part is one half of the maximum sentence.",
+          "Time in custody so far is 364 days; 365 are required, which is reached on 23 Mar 2027."
+        ],
+        "missing": [],
+        "days_in_custody": 364,
+        "days_required": 365,
+        "error": null
+      },
+      "answer_key": {
+        "status": "ELIGIBLE_ON_DATE",
+        "title": "Eligible on a date",
+        "eligible_from": "2027-03-23",
+        "eligible_from_text": "23 Mar 2027"
+      },
+      "matches": true,
+      "comment": "One day short of a year in custody: the date is one day away."
+    },
+    {
+      "id": "demo-05",
+      "title": "English form, life imprisonment offence",
+      "language": "English",
+      "source": "kaggle_demo",
+      "source_text": "the demo notes of the Kaggle notebook, read by the full model on a GPU.",
+      "note": "CRIME DETAIL FORM\nAccused: Samuel D'Souza (s/o Michael D'Souza)\nPlace: Varanasi\nReport generated: 23/01/2027\nUnder: BNS / section 103(1)\nTaken into custody on: 17-12-2024\nRegistered (FIR) on: 19th November 2024\nPrior convictions: yes\nAdditional cases under trial: none",
+      "facts": {
+        "offences": [
+          {
+            "code": "BNS",
+            "section": "103(1)"
+          }
+        ],
+        "custody_start": "2024-12-17",
+        "reference_date": "2027-01-23",
+        "first_time_offender": false,
+        "other_pending_cases": false,
+        "missing_facts": []
+      },
+      "raw_model_output": null,
+      "decision": {
+        "review": null,
+        "status": "EXCLUDED_LIFE_OR_DEATH",
+        "title": "Not covered: life or death offence",
+        "eligible_from": null,
+        "eligible_from_text": null,
+        "reasons": [
+          "At least one charged offence is punishable with death or life imprisonment (Section 479(1) excludes it)."
+        ],
+        "missing": [],
+        "days_in_custody": null,
+        "days_required": null,
+        "error": null
+      },
+      "answer_key": {
+        "status": "EXCLUDED_LIFE_OR_DEATH",
+        "title": "Not covered: life or death offence",
+        "eligible_from": null,
+        "eligible_from_text": null
+      },
+      "matches": true,
+      "comment": "A life or death offence is not covered by Section 479, whatever the dates."
+    },
+    {
+      "id": "demo-08",
+      "title": "English message, arrest date missing",
+      "language": "English",
+      "source": "kaggle_demo",
+      "source_text": "the demo notes of the Kaggle notebook, read by the full model on a GPU.",
+      "note": "On 11/12/26 I went to the jail gate. They are holding my husband Pankaj Jatav, s/o Anil Jatav, of Jhansi. The charge is BNS, section 248(b). The FIR is from 20-1-2026. Before this, he was found guilty once. No other file is open against him.",
+      "facts": {
+        "offences": [
+          {
+            "code": "BNS",
+            "section": "248(b)"
+          }
+        ],
+        "custody_start": null,
+        "reference_date": "2026-12-11",
+        "first_time_offender": false,
+        "other_pending_cases": false,
+        "missing_facts": [
+          "custody_start"
+        ]
+      },
+      "raw_model_output": null,
+      "decision": {
+        "review": null,
+        "status": "INSUFFICIENT_INFO",
+        "title": "Not enough information",
+        "eligible_from": null,
+        "eligible_from_text": null,
+        "reasons": [
+          "Some facts the rule needs are missing (listed below)."
+        ],
+        "missing": [
+          "The date the person was arrested or went into custody."
+        ],
+        "days_in_custody": null,
+        "days_required": null,
+        "error": null
+      },
+      "answer_key": {
+        "status": "INSUFFICIENT_INFO",
+        "title": "Not enough information",
+        "eligible_from": null,
+        "eligible_from_text": null
+      },
+      "matches": true,
+      "comment": "The note gives no arrest date, so the right answer is 'not enough information'."
+    },
+    {
+      "id": "demo-02",
+      "title": "Hindi message, eligible now",
+      "language": "Hindi",
+      "source": "kaggle_demo",
+      "source_text": "the demo notes of the Kaggle notebook, read by the full model on a GPU.",
+      "note": "27/11/2026 को मैं जेल के गेट पर गया था। उन्होंने मेरी माँ सावित्री लोधी (पुत्री ब्रजेश लोधी, रोहतक) को बंद कर रखा है। इल्ज़ाम BNS, धारा 331(1) का है। उन्हें 26-11-2025 को अंदर लिया गया। एफ़आईआर 22-11-2025 से है। इससे पहले वे एक बार दोषी पाए गए थे। उन पर और कोई फ़ाइल खुली नहीं है।",
+      "facts": {
+        "offences": [
+          {
+            "code": "BNS",
+            "section": "331(1)"
+          }
+        ],
+        "custody_start": "2025-11-26",
+        "reference_date": "2026-11-27",
+        "first_time_offender": false,
+        "other_pending_cases": false,
+        "missing_facts": []
+      },
+      "raw_model_output": null,
+      "decision": {
+        "review": null,
+        "status": "ELIGIBLE_NOW",
+        "title": "Eligible now",
+        "eligible_from": "2026-11-26",
+        "eligible_from_text": "26 Nov 2026",
+        "reasons": [
+          "The longest maximum punishment among the charged offences governs: 2 years.",
+          "Previously convicted, so the required part is one half of the maximum sentence.",
+          "Time in custody (366 days) has reached the required 365 days (since 26 Nov 2026)."
+        ],
+        "missing": [],
+        "days_in_custody": 366,
+        "days_required": 365,
+        "error": null
+      },
+      "answer_key": {
+        "status": "ELIGIBLE_NOW",
+        "title": "Eligible now",
+        "eligible_from": "2026-11-26",
+        "eligible_from_text": "26 Nov 2026"
+      },
+      "matches": true,
+      "comment": "Held for 366 days; the half-of-two-years mark of 365 days has passed."
+    },
+    {
+      "id": "demo-07",
+      "title": "Roman Hindi form, another case pending",
+      "language": "Roman Hindi",
+      "source": "kaggle_demo",
+      "source_text": "the demo notes of the Kaggle notebook, read by the full model on a GPU.",
+      "note": "[untis disambar 2026] vidhik sahayata desk\nClient: Brijesh Prajapati / Pankaj Prajapati / Jabalpur\nProvision: dhra 275 (BNS)\nfir: 15/08/2024\nGiraftari tareekh: 1 sitambar 2024\nPahle saza hui? Ha\nDoosra mukadma pending? Ha",
+      "facts": {
+        "offences": [
+          {
+            "code": "BNS",
+            "section": "275"
+          }
+        ],
+        "custody_start": "2024-09-01",
+        "reference_date": "2026-12-31",
+        "first_time_offender": false,
+        "other_pending_cases": true,
+        "missing_facts": []
+      },
+      "raw_model_output": null,
+      "decision": {
+        "review": null,
+        "status": "EXCLUDED_MULTIPLE_CASES",
+        "title": "Not covered: other cases pending",
+        "eligible_from": null,
+        "eligible_from_text": null,
+        "reasons": [
+          "Another case is pending against the person (Section 479(2))."
+        ],
+        "missing": [],
+        "days_in_custody": null,
+        "days_required": null,
+        "error": null
+      },
+      "answer_key": {
+        "status": "EXCLUDED_MULTIPLE_CASES",
+        "title": "Not covered: other cases pending",
+        "eligible_from": null,
+        "eligible_from_text": null
+      },
+      "matches": true,
+      "comment": "Another pending case rules the person out under Section 479(2)."
+    },
+    {
+      "id": "messy3-0049",
+      "title": "Hard note: rambling phone message (English)",
+      "language": "English",
+      "source": "messy3",
+      "source_text": "one of the 114 hardest test notes (messy, long, written in everyday styles). Facts are the saved output of the trained model.",
+      "note": "hello sir, this is Rinku, I am the cousin of Michael Pereira, his father is Samuel Pereira, we are from Jhansi. uh recording this on 22 november 2026. so the FIR was lodged on 6 july 2026 and the police arrested him on 25 july 2026 from his house, and um they produced him in court on 27 july 2026 and he got judicial custody from there. its the trespass matter, 329(4) of BNS, our neighbour had a plot fight with them. then the custody was extended on 24 september 2026 and the chargesheet was filed on 2 october 2026, thats all we know.\nno court has ever sentenced him and no other case is there against him, we asked everybody, no thana no court. he is a church band guy, plays keyboard, never any trouble. his mother is not well, uh sugar, and the advocate wants twenty thousand more. ok thank you sir bye",
+      "facts": {
+        "offences": [
+          {
+            "code": "BNS",
+            "section": "329(4)",
+            "max_years": 1.0,
+            "life_or_death": false
+          }
+        ],
+        "custody_start": "2026-07-25",
+        "reference_date": "2026-11-22",
+        "first_time_offender": true,
+        "other_pending_cases": false,
+        "missing_facts": []
+      },
+      "raw_model_output": "{\"offences\":[{\"code\":\"BNS\",\"section\":\"329(4)\",\"max_years\":1,\"life_or_death\":false}],\"custody_start\":\"2026-07-25\",\"reference_date\":\"2026-11-22\",\"first_time_offender\":true,\"other_pending_cases\":false,\"missing_facts\":[],\"status\":\"ELIGIBLE_ON_DATE\",\"eligible_from\":\"2026-11-25\"}\n",
+      "decision": {
+        "review": null,
+        "status": "ELIGIBLE_ON_DATE",
+        "title": "Eligible on a date",
+        "eligible_from": "2026-11-25",
+        "eligible_from_text": "25 Nov 2026",
+        "reasons": [
+          "The longest maximum punishment among the charged offences governs: 1 year.",
+          "First-time offender (never convicted), so the required part is one third of the maximum sentence.",
+          "Time in custody so far is 120 days; 123 are required, which is reached on 25 Nov 2026."
+        ],
+        "missing": [],
+        "days_in_custody": 120,
+        "days_required": 123,
+        "error": null
+      },
+      "answer_key": {
+        "status": "ELIGIBLE_ON_DATE",
+        "title": "Eligible on a date",
+        "eligible_from": "2026-11-25",
+        "eligible_from_text": "25 Nov 2026"
+      },
+      "matches": true,
+      "comment": "A long, rambling phone message in English. The model found every fact, including the arrest date, which is only written as a day in the middle of the story."
+    },
+    {
+      "id": "messy3-0076",
+      "title": "Hard note: lawyer's diary (Marathi)",
+      "language": "Marathi",
+      "source": "messy3",
+      "source_text": "one of the 114 hardest test notes (messy, long, written in everyday styles). Facts are the saved output of the trained model.",
+      "note": "PLV diary - लातूर महिला कक्ष\n30.01.2027\nपुष्पा चौहान, वडील संतोष चौहान. भेट 25 मिनिटं.\nBNS 197(1) - बाकी तपशील तिला नीट माहीत नाही, म्हणते गावातल्या कुठल्या पोस्टवरून झालं (?)\nअटक: 30/1/26 सांगितली होती तिने... नाही 31/01/2026 (अरेस्ट मेमोवर तीच आहे)\nपहिल्यांदा court ला 2 फेब्रुवारी 2026 ला, JC\nसोबत संजय जाटव पण आहे, त्याचं BNS 356(3) आहे, तो पुरुष कक्षात\nतब्येत: पाठदुखी, थंडी. मुलांना भेटायचं म्हणते, मुलगी आजोबांकडे\nकँटीन: बिस्कीट, साबण हवा\nवकील: DLSA, नाव बघायचं\nती म्हणाली कोर्टाने आजवर तिला कधी दोषी ठरवलं नाही, दुसरी कुठेच केस सुरू नाही\nnext: आधार झेरॉक्स, भावाला फोन",
+      "facts": {
+        "offences": [
+          {
+            "code": "BNS",
+            "section": "197(1)",
+            "max_years": 3.0,
+            "life_or_death": false
+          }
+        ],
+        "custody_start": "2026-01-31",
+        "reference_date": "2027-01-30",
+        "first_time_offender": true,
+        "other_pending_cases": false,
+        "missing_facts": []
+      },
+      "raw_model_output": "{\"offences\":[{\"code\":\"BNS\",\"section\":\"197(1)\",\"max_years\":3,\"life_or_death\":false}],\"custody_start\":\"2026-01-31\",\"reference_date\":\"2027-01-30\",\"first_time_offender\":true,\"other_pending_cases\":false,\"missing_facts\":[],\"status\":\"ELIGIBLE_ON_DATE\",\"eligible_from\":\"2027-01-31\"}\n",
+      "decision": {
+        "review": null,
+        "status": "ELIGIBLE_ON_DATE",
+        "title": "Eligible on a date",
+        "eligible_from": "2027-01-31",
+        "eligible_from_text": "31 Jan 2027",
+        "reasons": [
+          "The longest maximum punishment among the charged offences governs: 3 years.",
+          "First-time offender (never convicted), so the required part is one third of the maximum sentence.",
+          "Time in custody so far is 364 days; 365 are required, which is reached on 31 Jan 2027."
+        ],
+        "missing": [],
+        "days_in_custody": 364,
+        "days_required": 365,
+        "error": null
+      },
+      "answer_key": {
+        "status": "ELIGIBLE_ON_DATE",
+        "title": "Eligible on a date",
+        "eligible_from": "2027-01-31",
+        "eligible_from_text": "31 Jan 2027"
+      },
+      "matches": true,
+      "comment": "A lawyer's diary in Marathi with a corrected arrest date. The model used the corrected date (31 Jan 2026) and read the offence and the prior record correctly."
+    },
+    {
+      "id": "messy3-0005",
+      "title": "Hard note: two offences (Roman Hindi)",
+      "language": "Roman Hindi",
+      "source": "messy3",
+      "source_text": "one of the 114 hardest test notes (messy, long, written in everyday styles). Facts are the saved output of the trained model.",
+      "note": "22/03/27 Anil Lodhi s/o Sunil Lodhi, Darbhanga, Central jail visit\ncase: gaadi wali ghatna, rash driving wala 281 BNS, saath mein attempt to culpable homicide wala 110 bhi laga diya hai. PS Laheriasarai, FIR copy mil gayi.\nfirst production CJM court mein 24.02.2026 ko, Anil ko usse do din pehle PS ne utha liya tha. tab se JC. Remand 01.01.2027 ko phir extend hua (order dekha).\nAnil bol raha hai gaadi uski nahi thi, malik ka truck chalata tha, driver ki naukri. Bhai Raju ko bola vakalatnama pe sign karwana hai.\nUTP hai. aaj tak kisi court se saza nahi hui, aur kahin koi doosra case lag hi nahi raha, e-court pe bhi check kiya.\nNext: charge framing ki date pata karni hai.",
+      "facts": {
+        "offences": [
+          {
+            "code": "BNS",
+            "section": "281",
+            "max_years": 0.5,
+            "life_or_death": false
+          },
+          {
+            "code": "BNS",
+            "section": "110",
+            "max_years": 3.0,
+            "life_or_death": false
+          }
+        ],
+        "custody_start": "2026-02-22",
+        "reference_date": "2027-03-22",
+        "first_time_offender": true,
+        "other_pending_cases": false,
+        "missing_facts": []
+      },
+      "raw_model_output": "{\"offences\":[{\"code\":\"BNS\",\"section\":\"281\",\"max_years\":0.5,\"life_or_death\":false},{\"code\":\"BNS\",\"section\":\"110\",\"max_years\":3,\"life_or_death\":false}],\"custody_start\":\"2026-02-22\",\"reference_date\":\"2027-03-22\",\"first_time_offender\":true,\"other_pending_cases\":false,\"missing_facts\":[],\"status\":\"ELIGIBLE_NOW\",\"eligible_from\":\"2027-02-22\"}\n",
+      "decision": {
+        "review": null,
+        "status": "ELIGIBLE_NOW",
+        "title": "Eligible now",
+        "eligible_from": "2027-02-22",
+        "eligible_from_text": "22 Feb 2027",
+        "reasons": [
+          "The longest maximum punishment among the charged offences governs: 3 years.",
+          "First-time offender (never convicted), so the required part is one third of the maximum sentence.",
+          "Time in custody (393 days) has reached the required 365 days (since 22 Feb 2027)."
+        ],
+        "missing": [],
+        "days_in_custody": 393,
+        "days_required": 365,
+        "error": null
+      },
+      "answer_key": {
+        "status": "ELIGIBLE_NOW",
+        "title": "Eligible now",
+        "eligible_from": "2027-02-22",
+        "eligible_from_text": "22 Feb 2027"
+      },
+      "matches": true,
+      "comment": "Two offences in one case, written in Roman Hindi. The arrest date is only given as 'two days before' the first court date; the model worked it out."
+    },
+    {
+      "id": "messy3-0002",
+      "title": "Hard note, model got it wrong: a missed 'no other case' (English)",
+      "language": "English",
+      "source": "messy3",
+      "source_text": "one of the 114 hardest test notes (messy, long, written in everyday styles). Facts are the saved output of the trained model.",
+      "note": "UTP REVIEW LIST - DIST JAIL ROHTAK - dated 07/12/2026\nSl | Name | S/o | Dist | Sections | Remark\n41 | BHAGWAN LODHI (M) | Ajay Lodhi | Rohtak | BNS 298, 125, 317(2) | FIR dt 13.02.2026. Picked up 21.02.2026, produced before the Magistrate 23.02.2026 and sent to JC.\nremark - he says in 2019 the court let him go in the scooter chori case (acquitted), file closed. after that no court has ever sentenced him and he says nothing else is running against him in any court or thana. wife comes on alternate saturdays. to be checked with PS record.",
+      "facts": {
+        "offences": [
+          {
+            "code": "BNS",
+            "section": "298",
+            "max_years": 2.0,
+            "life_or_death": false
+          },
+          {
+            "code": "BNS",
+            "section": "125",
+            "max_years": 0.25,
+            "life_or_death": false
+          },
+          {
+            "code": "BNS",
+            "section": "317(2)",
+            "max_years": 3.0,
+            "life_or_death": false
+          }
+        ],
+        "custody_start": "2026-02-21",
+        "reference_date": "2026-12-07",
+        "first_time_offender": true,
+        "other_pending_cases": null,
+        "missing_facts": [
+          "other_pending_cases"
+        ]
+      },
+      "raw_model_output": "{\"offences\":[{\"code\":\"BNS\",\"section\":\"298\",\"max_years\":2,\"life_or_death\":false},{\"code\":\"BNS\",\"section\":\"125\",\"max_years\":0.25,\"life_or_death\":false},{\"code\":\"BNS\",\"section\":\"317(2)\",\"max_years\":3,\"life_or_death\":false}],\"custody_start\":\"2026-02-21\",\"reference_date\":\"2026-12-07\",\"first_time_offender\":true,\"other_pending_cases\":null,\"missing_facts\":[\"other_pending_cases\"],\"status\":\"INSUFFICIENT_INFO\",\"eligible_from\":null}\n",
+      "decision": {
+        "review": null,
+        "status": "INSUFFICIENT_INFO",
+        "title": "Not enough information",
+        "eligible_from": null,
+        "eligible_from_text": null,
+        "reasons": [
+          "Some facts the rule needs are missing (listed below)."
+        ],
+        "missing": [
+          "Whether any other case is pending against the person."
+        ],
+        "days_in_custody": null,
+        "days_required": null,
+        "error": null
+      },
+      "answer_key": {
+        "status": "ELIGIBLE_ON_DATE",
+        "title": "Eligible on a date",
+        "eligible_from": "2027-02-21",
+        "eligible_from_text": "21 Feb 2027"
+      },
+      "matches": false,
+      "comment": "The note says plainly that nothing else is running against him, but the model wrote 'not stated' for other cases. The engine then asked for more information instead of giving a date. It abstained rather than guessed, but the answer is still wrong."
+    },
+    {
+      "id": "messy3-0103",
+      "title": "Hard note, model got it wrong: a missed arrest date (Hindi)",
+      "language": "Hindi",
+      "source": "messy3",
+      "source_text": "one of the 114 hardest test notes (messy, long, written in everyday styles). Facts are the saved output of the trained model.",
+      "note": "No. 31 / राशिद अंसारी (पिता नासिर अंसारी) प्रयागराज / dhara 191(2) BNS (दंगा फसाद वाली) / DOA 28.02.2026\nअगली तारीख 25/04/2027\nremark: 2015 में जुआ वाले केस में कोर्ट ने इसे सजा सुनाई थी, उसके बाद आज तक कोई मुकद्मा चलरहा नहीं है, घर वाले भी यही बोलते हैं।\nमुलाकात का टाईम शनिवार सुबह। दवाई जेल से मिल रही है, खाना ठीक। बैरक में चार लोग और हैं, झगडा नही करता, पढने मे रुचि है, जेल स्कूल मे नाम लिखवाया है। घर पर बुढे पिता है जो कभी कभी आते है।\nसूची दिनांक 02-03-2027",
+      "facts": {
+        "offences": [
+          {
+            "code": "BNS",
+            "section": "191(2)",
+            "max_years": 2.0,
+            "life_or_death": false
+          }
+        ],
+        "custody_start": null,
+        "reference_date": "2027-03-02",
+        "first_time_offender": false,
+        "other_pending_cases": false,
+        "missing_facts": [
+          "custody_start"
+        ]
+      },
+      "raw_model_output": "{\"offences\":[{\"code\":\"BNS\",\"section\":\"191(2)\",\"max_years\":2,\"life_or_death\":false}],\"custody_start\":null,\"reference_date\":\"2027-03-02\",\"first_time_offender\":false,\"other_pending_cases\":false,\"missing_facts\":[\"custody_start\"],\"status\":\"INSUFFICIENT_INFO\",\"eligible_from\":null}\n",
+      "decision": {
+        "review": null,
+        "status": "INSUFFICIENT_INFO",
+        "title": "Not enough information",
+        "eligible_from": null,
+        "eligible_from_text": null,
+        "reasons": [
+          "Some facts the rule needs are missing (listed below)."
+        ],
+        "missing": [
+          "The date the person was arrested or went into custody."
+        ],
+        "days_in_custody": null,
+        "days_required": null,
+        "error": null
+      },
+      "answer_key": {
+        "status": "ELIGIBLE_NOW",
+        "title": "Eligible now",
+        "eligible_from": "2027-02-28",
+        "eligible_from_text": "28 Feb 2027"
+      },
+      "matches": false,
+      "comment": "The note writes only 'DOA 28.02.2026' (date of arrest). The model did not recognise it as the arrest date, left the custody start empty, and so the engine asked for more information instead of giving a date. Wrong, but it did not invent a date."
+    }
+  ]
+}

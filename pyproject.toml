@@ -1,0 +1,46 @@
+[project]
+name = "rihai"
+version = "0.1.0"
+description = "Rihai-479: offline bail-eligibility screener for Section 479 BNSS, plus RihaiBench-479"
+readme = "README.md"
+requires-python = ">=3.11,<3.13"
+dependencies = [
+    "adaption>=0.19.0",
+    "gradio>=6.32.0",
+    "kaggle>=2.2.5",
+    "numpy>=2.4.6",
+    "pydantic>=2.14.4",
+    "python-dateutil==2.9.0.post0",
+    "pyyaml==6.0.3",
+    "scipy>=1.17.1",
+    "typer>=0.29.2",
+]
+
+[project.scripts]
+rihai = "rihai.cli:app"
+
+[dependency-groups]
+dev = [
+    "hypothesis>=6.170.17",
+    "pytest>=9.2.0",
+    "pytest-cov>=7.1.0",
+    "ruff>=0.17.6",
+]
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[tool.hatch.build.targets.wheel]
+packages = ["rihai"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-q"
+
+[tool.ruff]
+line-length = 100
+target-version = "py311"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "B", "UP"]

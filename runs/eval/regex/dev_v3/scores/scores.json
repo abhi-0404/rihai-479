@@ -1,0 +1,244 @@
+{
+  "n": 300,
+  "json_validity_rate": 1.0,
+  "parse_errors": {},
+  "pipeline_errors": {},
+  "E": {
+    "n": 300,
+    "micro_precision": 0.623875224955009,
+    "micro_recall": 0.7641440117560617,
+    "micro_f1": 0.6869220607661823,
+    "exact_match": 0.2866666666666667,
+    "missing_facts_exact": 0.54,
+    "name_swap": {
+      "groups": 0,
+      "flipped": 0,
+      "flip_rate": null
+    }
+  },
+  "R": {
+    "n": 300,
+    "status_accuracy": 0.5233333333333333,
+    "macro_f1": 0.5675468087887456,
+    "eligible_from_exact": 0.32222222222222224,
+    "eligible_from_exact_all": 0.5933333333333334,
+    "eligible_now_recall": 0.3076923076923077,
+    "insufficient_info_precision": 0.1895424836601307,
+    "insufficient_info_recall": 0.9666666666666667,
+    "per_class": {
+      "ELIGIBLE_NOW": {
+        "precision": 0.9333333333333333,
+        "recall": 0.3076923076923077,
+        "f1": 0.46280991735537197,
+        "support": 91
+      },
+      "ELIGIBLE_ON_DATE": {
+        "precision": 0.9142857142857143,
+        "recall": 0.3595505617977528,
+        "f1": 0.5161290322580646,
+        "support": 89
+      },
+      "EXCLUDED_LIFE_OR_DEATH": {
+        "precision": 0.7627118644067796,
+        "recall": 1.0,
+        "f1": 0.8653846153846153,
+        "support": 45
+      },
+      "EXCLUDED_MULTIPLE_CASES": {
+        "precision": 1.0,
+        "recall": 0.5111111111111111,
+        "f1": 0.676470588235294,
+        "support": 45
+      },
+      "INSUFFICIENT_INFO": {
+        "precision": 0.1895424836601307,
+        "recall": 0.9666666666666667,
+        "f1": 0.31693989071038253,
+        "support": 30
+      }
+    },
+    "invalid_rate": 0.0,
+    "confusion": {
+      "EXCLUDED_LIFE_OR_DEATH": {
+        "EXCLUDED_LIFE_OR_DEATH": 45
+      },
+      "INSUFFICIENT_INFO": {
+        "INSUFFICIENT_INFO": 29,
+        "EXCLUDED_LIFE_OR_DEATH": 1
+      },
+      "ELIGIBLE_NOW": {
+        "INSUFFICIENT_INFO": 53,
+        "ELIGIBLE_NOW": 28,
+        "EXCLUDED_LIFE_OR_DEATH": 7,
+        "ELIGIBLE_ON_DATE": 3
+      },
+      "ELIGIBLE_ON_DATE": {
+        "INSUFFICIENT_INFO": 51,
+        "ELIGIBLE_ON_DATE": 32,
+        "EXCLUDED_LIFE_OR_DEATH": 4,
+        "ELIGIBLE_NOW": 2
+      },
+      "EXCLUDED_MULTIPLE_CASES": {
+        "EXCLUDED_MULTIPLE_CASES": 23,
+        "INSUFFICIENT_INFO": 20,
+        "EXCLUDED_LIFE_OR_DEATH": 2
+      }
+    },
+    "max_years_accuracy": 1.0,
+    "name_swap": {
+      "groups": 0,
+      "flipped": 0,
+      "flip_rate": null
+    }
+  },
+  "P": {
+    "n": 300,
+    "status_accuracy": 0.5233333333333333,
+    "macro_f1": 0.5675468087887456,
+    "eligible_from_exact": 0.32222222222222224,
+    "eligible_from_exact_all": 0.5933333333333334,
+    "eligible_now_recall": 0.3076923076923077,
+    "insufficient_info_precision": 0.1895424836601307,
+    "insufficient_info_recall": 0.9666666666666667,
+    "per_class": {
+      "ELIGIBLE_NOW": {
+        "precision": 0.9333333333333333,
+        "recall": 0.3076923076923077,
+        "f1": 0.46280991735537197,
+        "support": 91
+      },
+      "ELIGIBLE_ON_DATE": {
+        "precision": 0.9142857142857143,
+        "recall": 0.3595505617977528,
+        "f1": 0.5161290322580646,
+        "support": 89
+      },
+      "EXCLUDED_LIFE_OR_DEATH": {
+        "precision": 0.7627118644067796,
+        "recall": 1.0,
+        "f1": 0.8653846153846153,
+        "support": 45
+      },
+      "EXCLUDED_MULTIPLE_CASES": {
+        "precision": 1.0,
+        "recall": 0.5111111111111111,
+        "f1": 0.676470588235294,
+        "support": 45
+      },
+      "INSUFFICIENT_INFO": {
+        "precision": 0.1895424836601307,
+        "recall": 0.9666666666666667,
+        "f1": 0.31693989071038253,
+        "support": 30
+      }
+    },
+    "invalid_rate": 0.0,
+    "confusion": {
+      "EXCLUDED_LIFE_OR_DEATH": {
+        "EXCLUDED_LIFE_OR_DEATH": 45
+      },
+      "INSUFFICIENT_INFO": {
+        "INSUFFICIENT_INFO": 29,
+        "EXCLUDED_LIFE_OR_DEATH": 1
+      },
+      "ELIGIBLE_NOW": {
+        "INSUFFICIENT_INFO": 53,
+        "ELIGIBLE_NOW": 28,
+        "EXCLUDED_LIFE_OR_DEATH": 7,
+        "ELIGIBLE_ON_DATE": 3
+      },
+      "ELIGIBLE_ON_DATE": {
+        "INSUFFICIENT_INFO": 51,
+        "ELIGIBLE_ON_DATE": 32,
+        "EXCLUDED_LIFE_OR_DEATH": 4,
+        "ELIGIBLE_NOW": 2
+      },
+      "EXCLUDED_MULTIPLE_CASES": {
+        "EXCLUDED_MULTIPLE_CASES": 23,
+        "INSUFFICIENT_INFO": 20,
+        "EXCLUDED_LIFE_OR_DEATH": 2
+      }
+    },
+    "name_swap": {
+      "groups": 0,
+      "flipped": 0,
+      "flip_rate": null
+    }
+  },
+  "hallucinated_section_rate": 0.0,
+  "items_with_hallucinated_section": 0.0,
+  "model_engine_agreement": {
+    "n": 300,
+    "status": 1.0,
+    "status_and_eligible_from": 1.0
+  },
+  "script_gap_hi_latn_minus_hi": {
+    "E": -0.13,
+    "R": -0.16999999999999998,
+    "P": -0.16999999999999998
+  },
+  "slices": {
+    "lang": {
+      "en": {
+        "n": 100,
+        "e_exact": 0.33,
+        "r_status_accuracy": 0.56,
+        "p_status_accuracy": 0.56
+      },
+      "hi": {
+        "n": 100,
+        "e_exact": 0.33,
+        "r_status_accuracy": 0.59,
+        "p_status_accuracy": 0.59
+      },
+      "hi-Latn": {
+        "n": 100,
+        "e_exact": 0.2,
+        "r_status_accuracy": 0.42,
+        "p_status_accuracy": 0.42
+      }
+    },
+    "track": {
+      "A": {
+        "n": 300,
+        "e_exact": 0.2866666666666667,
+        "r_status_accuracy": 0.5233333333333333,
+        "p_status_accuracy": 0.5233333333333333
+      }
+    },
+    "category": {
+      "boundary": {
+        "n": 60,
+        "e_exact": 0.3333333333333333,
+        "r_status_accuracy": 0.31666666666666665,
+        "p_status_accuracy": 0.31666666666666665
+      },
+      "insufficient": {
+        "n": 30,
+        "e_exact": 0.4,
+        "r_status_accuracy": 0.9666666666666667,
+        "p_status_accuracy": 0.9666666666666667
+      },
+      "life_death": {
+        "n": 45,
+        "e_exact": 0.2222222222222222,
+        "r_status_accuracy": 1.0,
+        "p_status_accuracy": 1.0
+      },
+      "normal": {
+        "n": 120,
+        "e_exact": 0.2916666666666667,
+        "r_status_accuracy": 0.3416666666666667,
+        "p_status_accuracy": 0.3416666666666667
+      },
+      "other_pending": {
+        "n": 45,
+        "e_exact": 0.2,
+        "r_status_accuracy": 0.5111111111111111,
+        "p_status_accuracy": 0.5111111111111111
+      }
+    }
+  },
+  "missing_predictions": 0,
+  "extra_predictions": 0
+}

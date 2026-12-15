@@ -1,0 +1,27 @@
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+.ruff_cache/
+.coverage
+htmlcov/
+.env
+data/
+runs/kaggle/
+*.gguf
+*.safetensors
+dist/
+build/
+
+# Local tool and agent state
+.claude/
+.hypothesis/
+
+# Run outputs: keep scores, predictions and run-state ids, drop weights, archives and tools
+runs/*
+!runs/eval/
+!runs/*_state.json
+private_notes/
+.env*
+!.env.example
+kaggle.json

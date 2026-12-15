@@ -1,0 +1,247 @@
+section,title,max_years,life_or_death,fine_only,min_years,source_url,notes
+64(1),Rape (punishment for rape),0,true,false,10,https://egazette.gov.in/WriteReadData/2023/250883.pdf,Rigorous imprisonment 10 years to life; no finite maximum
+64(2),"Rape in aggravated circumstances (police officer, public servant, armed forces, gang, repeated rape, etc.)",0,true,false,10,https://egazette.gov.in/WriteReadData/2023/250883.pdf,Rigorous imprisonment 10 years to life (remainder of natural life); no finite maximum
+65(1),Rape of a woman under sixteen years,0,true,false,20,https://egazette.gov.in/WriteReadData/2023/250883.pdf,Rigorous imprisonment 20 years to life; no finite maximum
+65(2),Rape of a woman under twelve years,0,true,false,20,https://egazette.gov.in/WriteReadData/2023/250883.pdf,"20 years to life, or death; no finite maximum"
+66,Rape causing death or persistent vegetative state of victim,0,true,false,20,https://egazette.gov.in/WriteReadData/2023/250883.pdf,"20 years to life, or death; no finite maximum"
+67,Sexual intercourse by husband with wife living separately,7,false,false,2,https://egazette.gov.in/WriteReadData/2023/250883.pdf,
+68,Sexual intercourse by person in authority,10,false,false,5,https://egazette.gov.in/WriteReadData/2023/250883.pdf,
+69,Sexual intercourse by deceitful means or false promise of marriage,10,false,false,,https://egazette.gov.in/WriteReadData/2023/250883.pdf,New offence in BNS
+70(1),Gang rape,0,true,false,20,https://egazette.gov.in/WriteReadData/2023/250883.pdf,20 years to life; no finite maximum
+70(2),Gang rape of a woman under eighteen years,0,true,false,,https://egazette.gov.in/WriteReadData/2023/250883.pdf,Imprisonment for life or death; no finite maximum
+71,Punishment for repeat offenders (rape offences),0,true,false,,https://egazette.gov.in/WriteReadData/2023/250883.pdf,Imprisonment for life or death; no finite maximum
+72(1),Disclosure of identity of victim of certain offences,2,false,false,,https://egazette.gov.in/WriteReadData/2023/250883.pdf,
+73,Printing or publishing court proceedings on sexual offences without permission,2,false,false,,https://egazette.gov.in/WriteReadData/2023/250883.pdf,
+74,Assault or criminal force to woman with intent to outrage her modesty,5,false,false,1,https://egazette.gov.in/WriteReadData/2023/250883.pdf,
+75(2),"Sexual harassment (unwelcome contact, demand for sexual favours, showing pornography)",3,false,false,,https://egazette.gov.in/WriteReadData/2023/250883.pdf,"Rigorous imprisonment up to 3 years, or fine, or both"
+75(3),Sexual harassment by sexually coloured remarks,1,false,false,,https://egazette.gov.in/WriteReadData/2023/250883.pdf,
+76,Assault or criminal force to woman with intent to disrobe,7,false,false,3,https://egazette.gov.in/WriteReadData/2023/250883.pdf,
+77,Voyeurism (first conviction),3,false,false,1,https://egazette.gov.in/WriteReadData/2023/250883.pdf,Uplift: second or subsequent conviction 3 to 7 years
+78,Stalking (first conviction),3,false,false,,https://egazette.gov.in/WriteReadData/2023/250883.pdf,Uplift: second or subsequent conviction up to 5 years
+79,"Word, gesture or act intended to insult modesty of a woman",3,false,false,,https://egazette.gov.in/WriteReadData/2023/250883.pdf,Simple imprisonment up to 3 years and fine
+80(2),Dowry death,0,true,false,7,https://egazette.gov.in/WriteReadData/2023/250883.pdf,Imprisonment 7 years to life; no finite maximum
+81,Cohabitation caused by man deceitfully inducing belief of lawful marriage,10,false,false,,https://egazette.gov.in/WriteReadData/2023/250883.pdf,
+82(1),Marrying again during lifetime of husband or wife (bigamy),7,false,false,,https://egazette.gov.in/WriteReadData/2023/250883.pdf,
+82(2),Bigamy with concealment of former marriage,10,false,false,,https://egazette.gov.in/WriteReadData/2023/250883.pdf,
+83,Marriage ceremony fraudulently gone through without lawful marriage,7,false,false,,https://egazette.gov.in/WriteReadData/2023/250883.pdf,
+84,Enticing or detaining a married woman with criminal intent,2,false,false,,https://egazette.gov.in/WriteReadData/2023/250883.pdf,
+85,Husband or relative of husband subjecting woman to cruelty,3,false,false,,https://egazette.gov.in/WriteReadData/2023/250883.pdf,
+87,"Kidnapping, abducting or inducing woman to compel marriage",10,false,false,,https://egazette.gov.in/WriteReadData/2023/250883.pdf,
+88,Causing miscarriage,3,false,false,,https://egazette.gov.in/WriteReadData/2023/250883.pdf,Uplift: 7 years if the woman is quick with child
+89,Causing miscarriage without woman's consent,10,true,false,,https://egazette.gov.in/WriteReadData/2023/250883.pdf,"Imprisonment for life, or up to 10 years"
+90(1),Death caused by act done with intent to cause miscarriage,10,false,false,,https://egazette.gov.in/WriteReadData/2023/250883.pdf,
+90(2),"Death caused by act intended to cause miscarriage, without woman's consent",10,true,false,,https://egazette.gov.in/WriteReadData/2023/250883.pdf,"Imprisonment for life, or up to 10 years"
+91,Act done with intent to prevent child being born alive or to cause its death after birth,10,false,false,,https://egazette.gov.in/WriteReadData/2023/250883.pdf,
+92,Causing death of quick unborn child by act amounting to culpable homicide,10,false,false,,https://egazette.gov.in/WriteReadData/2023/250883.pdf,
+93,Exposure and abandonment of child under twelve years,7,false,false,,https://egazette.gov.in/WriteReadData/2023/250883.pdf,
+94,Concealment of birth by secret disposal of dead body,2,false,false,,https://egazette.gov.in/WriteReadData/2023/250883.pdf,
+95,"Hiring, employing or engaging a child to commit an offence",10,false,false,3,https://egazette.gov.in/WriteReadData/2023/250883.pdf,New offence in BNS; also punished as the offence committed
+96,Procuration of child,10,false,false,,https://egazette.gov.in/WriteReadData/2023/250883.pdf,
+97,Kidnapping or abducting child under ten years with intent to steal from its person,7,false,false,,https://egazette.gov.in/WriteReadData/2023/250883.pdf,
+98,Selling child for purposes of prostitution,10,false,false,,https://egazette.gov.in/WriteReadData/2023/250883.pdf,
+99,Buying child for purposes of prostitution,14,false,false,7,https://egazette.gov.in/WriteReadData/2023/250883.pdf,
+103(1),Murder,0,true,false,,https://egazette.gov.in/WriteReadData/2023/250883.pdf,Death or imprisonment for life; no finite maximum
+103(2),Murder by group of five or more persons on discriminatory grounds (mob lynching),0,true,false,,https://egazette.gov.in/WriteReadData/2023/250883.pdf,Death or imprisonment for life; new offence in BNS
+104,Murder by life-convict,0,true,false,,https://egazette.gov.in/WriteReadData/2023/250883.pdf,Death or imprisonment for the remainder of natural life
+105,Culpable homicide not amounting to murder,10,true,false,,https://egazette.gov.in/WriteReadData/2023/250883.pdf,"Life or 5 to 10 years (death intended), else up to 10 years"
+106(1),Causing death by negligence,5,false,false,,https://egazette.gov.in/WriteReadData/2023/250883.pdf,2 years if done by a registered medical practitioner during a medical procedure
+106(2),Causing death by rash and negligent driving and escaping without reporting,10,false,false,,https://egazette.gov.in/WriteReadData/2023/250883.pdf,UNVERIFIED: UP Police copy of the MHA table says 106(2) was not brought into force on 1 July 2024; confirm current status before using
+107,Abetment of suicide of child or person of unsound mind,10,true,false,,https://egazette.gov.in/WriteReadData/2023/250883.pdf,"Death, life, or up to 10 years"
+108,Abetment of suicide,10,false,false,,https://egazette.gov.in/WriteReadData/2023/250883.pdf,
+109(1),Attempt to murder,10,true,false,,https://egazette.gov.in/WriteReadData/2023/250883.pdf,Uplift: imprisonment for life if hurt is caused
+109(2),Attempt to murder by life-convict if hurt is caused,0,true,false,,https://egazette.gov.in/WriteReadData/2023/250883.pdf,Death or imprisonment for the remainder of natural life
+110,Attempt to commit culpable homicide,3,false,false,,https://egazette.gov.in/WriteReadData/2023/250883.pdf,Uplift: 7 years if hurt is caused
+111(2)(a),Organised crime resulting in death,0,true,false,,https://egazette.gov.in/WriteReadData/2023/250883.pdf,Death or imprisonment for life; new offence in BNS
+111(2)(b),Organised crime (other cases),0,true,false,5,https://egazette.gov.in/WriteReadData/2023/250883.pdf,Imprisonment 5 years to life; no finite maximum; new offence in BNS
+112(2),Petty organised crime,7,false,false,1,https://egazette.gov.in/WriteReadData/2023/250883.pdf,New offence in BNS
+115(2),Voluntarily causing hurt,1,false,false,,https://egazette.gov.in/WriteReadData/2023/250883.pdf,
+117(2),Voluntarily causing grievous hurt,7,false,false,,https://egazette.gov.in/WriteReadData/2023/250883.pdf,
+117(3),Grievous hurt resulting in death or persistent vegetative state,0,true,false,10,https://egazette.gov.in/WriteReadData/2023/250883.pdf,Rigorous imprisonment 10 years to life; new offence in BNS
+117(4),Grievous hurt by group of five or more persons on discriminatory grounds,7,false,false,,https://egazette.gov.in/WriteReadData/2023/250883.pdf,New offence in BNS
+118(1),Voluntarily causing hurt by dangerous weapons or means,3,false,false,,https://egazette.gov.in/WriteReadData/2023/250883.pdf,
+118(2),Voluntarily causing grievous hurt by dangerous weapons or means,10,true,false,1,https://egazette.gov.in/WriteReadData/2023/250883.pdf,"Imprisonment for life, or 1 to 10 years"
+119(1),Voluntarily causing hurt to extort property or constrain to illegal act,10,false,false,,https://egazette.gov.in/WriteReadData/2023/250883.pdf,
+119(2),Voluntarily causing grievous hurt to extort property or constrain to illegal act,10,true,false,,https://egazette.gov.in/WriteReadData/2023/250883.pdf,"Imprisonment for life, or up to 10 years"
+120(1),Voluntarily causing hurt to extort confession or compel restoration of property,7,false,false,,https://egazette.gov.in/WriteReadData/2023/250883.pdf,
+120(2),Voluntarily causing grievous hurt to extort confession or compel restoration of property,10,false,false,,https://egazette.gov.in/WriteReadData/2023/250883.pdf,
+121(1),Voluntarily causing hurt to deter public servant from duty,5,false,false,,https://egazette.gov.in/WriteReadData/2023/250883.pdf,
+121(2),Voluntarily causing grievous hurt to deter public servant from duty,10,false,false,1,https://egazette.gov.in/WriteReadData/2023/250883.pdf,
+122(1),Voluntarily causing hurt on grave and sudden provocation,0.0833,false,false,,https://egazette.gov.in/WriteReadData/2023/250883.pdf,Imprisonment up to one month
+122(2),Voluntarily causing grievous hurt on grave and sudden provocation,5,false,false,,https://egazette.gov.in/WriteReadData/2023/250883.pdf,
+123,Causing hurt by poison etc. with intent to commit an offence,10,false,false,,https://egazette.gov.in/WriteReadData/2023/250883.pdf,
+124(1),Voluntarily causing grievous hurt by acid,0,true,false,10,https://egazette.gov.in/WriteReadData/2023/250883.pdf,Imprisonment 10 years to life; no finite maximum
+124(2),Throwing or attempting to throw acid,7,false,false,5,https://egazette.gov.in/WriteReadData/2023/250883.pdf,
+125,Act endangering life or personal safety of others,0.25,false,false,,https://egazette.gov.in/WriteReadData/2023/250883.pdf,Imprisonment up to 3 months; hurt caused 6 months (125(a)); grievous hurt 3 years (125(b))
+125(a),"Act endangering life or personal safety of others, hurt caused",0.5,false,false,,https://egazette.gov.in/WriteReadData/2023/250883.pdf,
+125(b),"Act endangering life or personal safety of others, grievous hurt caused",3,false,false,,https://egazette.gov.in/WriteReadData/2023/250883.pdf,
+126(2),Wrongful restraint,0.0833,false,false,,https://egazette.gov.in/WriteReadData/2023/250883.pdf,
+127(2),Wrongful confinement,1,false,false,,https://egazette.gov.in/WriteReadData/2023/250883.pdf,
+127(3),Wrongful confinement for three days or more,3,false,false,,https://egazette.gov.in/WriteReadData/2023/250883.pdf,
+127(4),Wrongful confinement for ten days or more,5,false,false,,https://egazette.gov.in/WriteReadData/2023/250883.pdf,
+127(5),Keeping person in confinement knowing a writ for liberation has been issued,2,false,false,,https://egazette.gov.in/WriteReadData/2023/250883.pdf,
+127(6),Wrongful confinement in secret,3,false,false,,https://egazette.gov.in/WriteReadData/2023/250883.pdf,
+127(7),Wrongful confinement to extort property or constrain to illegal act,3,false,false,,https://egazette.gov.in/WriteReadData/2023/250883.pdf,
+127(8),Wrongful confinement to extort confession or compel restoration of property,3,false,false,,https://egazette.gov.in/WriteReadData/2023/250883.pdf,
+131,Assault or criminal force otherwise than on grave provocation,0.25,false,false,,https://egazette.gov.in/WriteReadData/2023/250883.pdf,
+132,Assault or criminal force to deter public servant from discharge of duty,2,false,false,,https://egazette.gov.in/WriteReadData/2023/250883.pdf,
+133,Assault or criminal force with intent to dishonour a person,2,false,false,,https://egazette.gov.in/WriteReadData/2023/250883.pdf,
+134,Assault or criminal force in attempt to commit theft of property carried by a person,2,false,false,,https://egazette.gov.in/WriteReadData/2023/250883.pdf,
+135,Assault or criminal force in attempt wrongfully to confine a person,1,false,false,,https://egazette.gov.in/WriteReadData/2023/250883.pdf,
+136,Assault or criminal force on grave provocation,0.0833,false,false,,https://egazette.gov.in/WriteReadData/2023/250883.pdf,
+137(2),Kidnapping,7,false,false,,https://egazette.gov.in/WriteReadData/2023/250883.pdf,
+139(1),Kidnapping a child for purposes of begging,0,true,false,10,https://egazette.gov.in/WriteReadData/2023/250883.pdf,Rigorous imprisonment 10 years to life; no finite maximum
+139(2),Maiming a child for purposes of begging,0,true,false,20,https://egazette.gov.in/WriteReadData/2023/250883.pdf,Imprisonment 20 years to life; no finite maximum
+140(1),Kidnapping or abducting in order to murder,10,true,false,,https://egazette.gov.in/WriteReadData/2023/250883.pdf,"Imprisonment for life, or rigorous imprisonment up to 10 years"
+140(2),Kidnapping for ransom,0,true,false,,https://egazette.gov.in/WriteReadData/2023/250883.pdf,Death or imprisonment for life
+140(3),Kidnapping or abducting with intent secretly and wrongfully to confine a person,7,false,false,,https://egazette.gov.in/WriteReadData/2023/250883.pdf,
+140(4),"Kidnapping or abducting to subject person to grievous hurt, slavery or unnatural lust",10,false,false,,https://egazette.gov.in/WriteReadData/2023/250883.pdf,
+141,Importation of girl or boy from foreign country,10,false,false,,https://egazette.gov.in/WriteReadData/2023/250883.pdf,
+143(2),Trafficking of a person,10,false,false,7,https://egazette.gov.in/WriteReadData/2023/250883.pdf,
+143(3),Trafficking of more than one person,0,true,false,10,https://egazette.gov.in/WriteReadData/2023/250883.pdf,Rigorous imprisonment 10 years to life; no finite maximum
+143(4),Trafficking of a child,0,true,false,10,https://egazette.gov.in/WriteReadData/2023/250883.pdf,Rigorous imprisonment 10 years to life; no finite maximum
+144(1),Exploitation of a trafficked child,10,false,false,5,https://egazette.gov.in/WriteReadData/2023/250883.pdf,
+144(2),Exploitation of a trafficked person,7,false,false,3,https://egazette.gov.in/WriteReadData/2023/250883.pdf,
+146,Unlawful compulsory labour,1,false,false,,https://egazette.gov.in/WriteReadData/2023/250883.pdf,
+147,Waging war against the Government of India,0,true,false,,https://egazette.gov.in/WriteReadData/2023/250883.pdf,Death or imprisonment for life
+148,Conspiracy to commit offences punishable by section 147,10,true,false,,https://egazette.gov.in/WriteReadData/2023/250883.pdf,"Imprisonment for life, or up to 10 years"
+149,Collecting arms etc. with intention of waging war,10,true,false,,https://egazette.gov.in/WriteReadData/2023/250883.pdf,"Imprisonment for life, or up to 10 years"
+150,Concealing with intent to facilitate design to wage war,10,false,false,,https://egazette.gov.in/WriteReadData/2023/250883.pdf,
+151,"Assaulting President, Governor etc. with intent to compel exercise of lawful power",7,false,false,,https://egazette.gov.in/WriteReadData/2023/250883.pdf,
+189(2),Being a member of an unlawful assembly,0.5,false,false,,https://egazette.gov.in/WriteReadData/2023/250883.pdf,
+189(3),Joining unlawful assembly knowing it has been commanded to disperse,2,false,false,,https://egazette.gov.in/WriteReadData/2023/250883.pdf,
+189(4),Joining unlawful assembly armed with deadly weapon,2,false,false,,https://egazette.gov.in/WriteReadData/2023/250883.pdf,
+189(5),Joining or continuing assembly of five or more after command to disperse,0.5,false,false,,https://egazette.gov.in/WriteReadData/2023/250883.pdf,
+189(7),Harbouring persons hired for an unlawful assembly,0.5,false,false,,https://egazette.gov.in/WriteReadData/2023/250883.pdf,
+189(8),Being hired to take part in an unlawful assembly,0.5,false,false,,https://egazette.gov.in/WriteReadData/2023/250883.pdf,
+189(9),Going armed after being hired to take part in an unlawful assembly,2,false,false,,https://egazette.gov.in/WriteReadData/2023/250883.pdf,
+191(2),Rioting,2,false,false,,https://egazette.gov.in/WriteReadData/2023/250883.pdf,
+191(3),Rioting armed with deadly weapon,5,false,false,,https://egazette.gov.in/WriteReadData/2023/250883.pdf,
+192,Wantonly giving provocation with intent to cause riot,1,false,false,,https://egazette.gov.in/WriteReadData/2023/250883.pdf,"Imprisonment up to 1 year if riot is committed in consequence, else up to 6 months"
+194(2),Affray,0.0833,false,false,,https://egazette.gov.in/WriteReadData/2023/250883.pdf,
+195(1),Assaulting or obstructing public servant suppressing riot,3,false,false,,https://egazette.gov.in/WriteReadData/2023/250883.pdf,
+196(1),"Promoting enmity between groups on grounds of religion, race, place of birth etc.",3,false,false,,https://egazette.gov.in/WriteReadData/2023/250883.pdf,
+197(1),Imputations and assertions prejudicial to national integration,3,false,false,,https://egazette.gov.in/WriteReadData/2023/250883.pdf,
+198,Public servant disobeying law with intent to cause injury,1,false,false,,https://egazette.gov.in/WriteReadData/2023/250883.pdf,
+199,Public servant disobeying direction under law (e.g. unlawful requirement of attendance),2,false,false,0.5,https://egazette.gov.in/WriteReadData/2023/250883.pdf,
+201,Public servant framing incorrect document with intent to cause injury,3,false,false,,https://egazette.gov.in/WriteReadData/2023/250883.pdf,
+202,Public servant unlawfully engaging in trade,1,false,false,,https://egazette.gov.in/WriteReadData/2023/250883.pdf,
+203,Public servant unlawfully buying or bidding for property,2,false,false,,https://egazette.gov.in/WriteReadData/2023/250883.pdf,
+204,Personating a public servant,3,false,false,0.5,https://egazette.gov.in/WriteReadData/2023/250883.pdf,
+205,Wearing garb or carrying token used by public servant with fraudulent intent,0.25,false,false,,https://egazette.gov.in/WriteReadData/2023/250883.pdf,
+209,Non-appearance in response to a proclamation,3,false,false,,https://egazette.gov.in/WriteReadData/2023/250883.pdf,
+221,Obstructing public servant in discharge of public functions,0.25,false,false,,https://egazette.gov.in/WriteReadData/2023/250883.pdf,
+223,Disobedience to order duly promulgated by public servant,0.5,false,false,,https://egazette.gov.in/WriteReadData/2023/250883.pdf,"Uplift: 1 year if it causes danger to human life, health or safety or a riot"
+224,Threat of injury to public servant,2,false,false,,https://egazette.gov.in/WriteReadData/2023/250883.pdf,
+229(1),Giving false evidence in a judicial proceeding,7,false,false,,https://egazette.gov.in/WriteReadData/2023/250883.pdf,
+229(2),Giving false evidence in any other case,3,false,false,,https://egazette.gov.in/WriteReadData/2023/250883.pdf,
+232(1),Threatening a person to give false evidence,7,false,false,,https://egazette.gov.in/WriteReadData/2023/250883.pdf,
+241,Destruction of document or electronic record to prevent its production as evidence,3,false,false,,https://egazette.gov.in/WriteReadData/2023/250883.pdf,
+242,False personation for purpose of act or proceeding in a suit,3,false,false,,https://egazette.gov.in/WriteReadData/2023/250883.pdf,
+248(a),False charge of offence made with intent to injure,5,false,false,,https://egazette.gov.in/WriteReadData/2023/250883.pdf,
+248(b),"False charge of offence punishable with death, life or 10 years or more",10,false,false,,https://egazette.gov.in/WriteReadData/2023/250883.pdf,
+255,Public servant disobeying direction of law to save person from punishment,2,false,false,,https://egazette.gov.in/WriteReadData/2023/250883.pdf,
+256,Public servant framing incorrect record to save person from punishment,3,false,false,,https://egazette.gov.in/WriteReadData/2023/250883.pdf,
+257,Public servant in judicial proceeding acting contrary to law,7,false,false,,https://egazette.gov.in/WriteReadData/2023/250883.pdf,
+258,Commitment for trial or confinement contrary to law by person in authority,7,false,false,,https://egazette.gov.in/WriteReadData/2023/250883.pdf,
+261,Escape from confinement negligently suffered by public servant,2,false,false,,https://egazette.gov.in/WriteReadData/2023/250883.pdf,
+262,Resistance or obstruction to lawful apprehension of oneself,2,false,false,,https://egazette.gov.in/WriteReadData/2023/250883.pdf,
+269,Failure by person released on bail to appear in court,1,false,false,,https://egazette.gov.in/WriteReadData/2023/250883.pdf,
+271,Negligent act likely to spread infection of disease dangerous to life,0.5,false,false,,https://egazette.gov.in/WriteReadData/2023/250883.pdf,
+272,Malignant act likely to spread infection of disease dangerous to life,2,false,false,,https://egazette.gov.in/WriteReadData/2023/250883.pdf,
+274,Adulteration of food or drink intended for sale,0.5,false,false,,https://egazette.gov.in/WriteReadData/2023/250883.pdf,
+275,Sale of noxious food or drink,0.5,false,false,,https://egazette.gov.in/WriteReadData/2023/250883.pdf,
+276,Adulteration of drugs,1,false,false,,https://egazette.gov.in/WriteReadData/2023/250883.pdf,
+277,Sale of adulterated drugs,0.5,false,false,,https://egazette.gov.in/WriteReadData/2023/250883.pdf,
+281,Rash driving or riding on a public way,0.5,false,false,,https://egazette.gov.in/WriteReadData/2023/250883.pdf,Fine up to 1000 rupees as alternative
+282,Rash navigation of vessel,0.5,false,false,,https://egazette.gov.in/WriteReadData/2023/250883.pdf,
+286,Negligent conduct with respect to poisonous substance,0.5,false,false,,https://egazette.gov.in/WriteReadData/2023/250883.pdf,
+287,Negligent conduct with respect to fire or combustible matter,0.5,false,false,,https://egazette.gov.in/WriteReadData/2023/250883.pdf,
+289,Negligent conduct with respect to machinery,0.5,false,false,,https://egazette.gov.in/WriteReadData/2023/250883.pdf,
+292,Public nuisance in cases not otherwise provided for,0,false,true,,https://egazette.gov.in/WriteReadData/2023/250883.pdf,Fine only (up to 1000 rupees)
+294(2),Sale etc. of obscene books and objects (first conviction),2,false,false,,https://egazette.gov.in/WriteReadData/2023/250883.pdf,Uplift: second or subsequent conviction up to 5 years
+295,Sale etc. of obscene objects to a child (first conviction),3,false,false,,https://egazette.gov.in/WriteReadData/2023/250883.pdf,Uplift: second or subsequent conviction up to 7 years
+296,Obscene acts and songs in public,0.25,false,false,,https://egazette.gov.in/WriteReadData/2023/250883.pdf,
+298,Injuring or defiling place of worship with intent to insult religion,2,false,false,,https://egazette.gov.in/WriteReadData/2023/250883.pdf,
+299,Deliberate and malicious acts intended to outrage religious feelings,3,false,false,,https://egazette.gov.in/WriteReadData/2023/250883.pdf,
+300,Disturbing religious assembly,1,false,false,,https://egazette.gov.in/WriteReadData/2023/250883.pdf,
+301,Trespassing on burial places and wounding religious feelings,1,false,false,,https://egazette.gov.in/WriteReadData/2023/250883.pdf,
+302,Uttering words with deliberate intent to wound religious feelings,1,false,false,,https://egazette.gov.in/WriteReadData/2023/250883.pdf,
+303(2),Theft,3,false,false,,https://egazette.gov.in/WriteReadData/2023/250883.pdf,Uplift: repeat conviction 1 to 5 years; first conviction with value under 5000 rupees and restitution may be community service
+304(2),Snatching,3,false,false,,https://egazette.gov.in/WriteReadData/2023/250883.pdf,New offence in BNS
+305,"Theft in dwelling house, means of transport, place of worship or of government property",7,false,false,,https://egazette.gov.in/WriteReadData/2023/250883.pdf,
+306,Theft by clerk or servant of property in possession of master,7,false,false,,https://egazette.gov.in/WriteReadData/2023/250883.pdf,
+307,"Theft after preparation made for causing death, hurt or restraint",10,false,false,,https://egazette.gov.in/WriteReadData/2023/250883.pdf,
+308(2),Extortion,7,false,false,,https://egazette.gov.in/WriteReadData/2023/250883.pdf,
+308(3),Putting person in fear of injury in order to commit extortion,2,false,false,,https://egazette.gov.in/WriteReadData/2023/250883.pdf,
+308(4),Putting person in fear of death or grievous hurt in order to commit extortion,7,false,false,,https://egazette.gov.in/WriteReadData/2023/250883.pdf,
+308(5),Extortion by putting person in fear of death or grievous hurt,10,false,false,,https://egazette.gov.in/WriteReadData/2023/250883.pdf,
+308(6),Extortion by putting person in fear of accusation of serious offence,10,false,false,,https://egazette.gov.in/WriteReadData/2023/250883.pdf,
+308(7),Putting person in fear of accusation of offence in order to commit extortion,10,false,false,,https://egazette.gov.in/WriteReadData/2023/250883.pdf,
+309(4),Robbery,10,false,false,,https://egazette.gov.in/WriteReadData/2023/250883.pdf,Uplift: 14 years if committed on a highway between sunset and sunrise
+309(5),Attempt to commit robbery,7,false,false,,https://egazette.gov.in/WriteReadData/2023/250883.pdf,
+309(6),Voluntarily causing hurt in committing or attempting robbery,10,true,false,,https://egazette.gov.in/WriteReadData/2023/250883.pdf,"Imprisonment for life, or rigorous imprisonment up to 10 years"
+310(2),Dacoity,10,true,false,,https://egazette.gov.in/WriteReadData/2023/250883.pdf,"Imprisonment for life, or rigorous imprisonment up to 10 years"
+310(3),Dacoity with murder,0,true,false,10,https://egazette.gov.in/WriteReadData/2023/250883.pdf,"Death, life, or rigorous imprisonment not less than 10 years"
+310(4),Making preparation to commit dacoity,10,false,false,,https://egazette.gov.in/WriteReadData/2023/250883.pdf,
+310(5),Assembling for the purpose of committing dacoity,7,false,false,,https://egazette.gov.in/WriteReadData/2023/250883.pdf,
+310(6),Belonging to a gang of dacoits,10,true,false,,https://egazette.gov.in/WriteReadData/2023/250883.pdf,"Imprisonment for life, or rigorous imprisonment up to 10 years"
+313,Belonging to a gang of persons habitually committing theft or robbery,7,false,false,,https://egazette.gov.in/WriteReadData/2023/250883.pdf,
+314,Dishonest misappropriation of property,2,false,false,0.5,https://egazette.gov.in/WriteReadData/2023/250883.pdf,
+315,Dishonest misappropriation of property possessed by a deceased person at time of death,3,false,false,,https://egazette.gov.in/WriteReadData/2023/250883.pdf,Uplift: 7 years if offender was the deceased's clerk or servant
+316(2),Criminal breach of trust,5,false,false,,https://egazette.gov.in/WriteReadData/2023/250883.pdf,
+316(3),"Criminal breach of trust by carrier, wharfinger or warehouse-keeper",7,false,false,,https://egazette.gov.in/WriteReadData/2023/250883.pdf,
+316(4),Criminal breach of trust by clerk or servant,7,false,false,,https://egazette.gov.in/WriteReadData/2023/250883.pdf,
+316(5),"Criminal breach of trust by public servant, banker, merchant or agent",10,true,false,,https://egazette.gov.in/WriteReadData/2023/250883.pdf,"Imprisonment for life, or up to 10 years"
+317(2),Dishonestly receiving or retaining stolen property,3,false,false,,https://egazette.gov.in/WriteReadData/2023/250883.pdf,
+317(3),Dishonestly receiving property stolen in the commission of a dacoity,10,true,false,,https://egazette.gov.in/WriteReadData/2023/250883.pdf,"Imprisonment for life, or rigorous imprisonment up to 10 years"
+317(4),Habitually dealing in stolen property,10,true,false,,https://egazette.gov.in/WriteReadData/2023/250883.pdf,"Imprisonment for life, or up to 10 years"
+317(5),Assisting in concealment or disposal of stolen property,3,false,false,,https://egazette.gov.in/WriteReadData/2023/250883.pdf,
+318(2),Cheating,3,false,false,,https://egazette.gov.in/WriteReadData/2023/250883.pdf,
+318(3),Cheating with knowledge that wrongful loss may be caused to person whose interest offender is bound to protect,5,false,false,,https://egazette.gov.in/WriteReadData/2023/250883.pdf,
+318(4),Cheating and dishonestly inducing delivery of property,7,false,false,,https://egazette.gov.in/WriteReadData/2023/250883.pdf,
+319(2),Cheating by personation,5,false,false,,https://egazette.gov.in/WriteReadData/2023/250883.pdf,
+320,Dishonest or fraudulent removal or concealment of property to prevent distribution among creditors,2,false,false,0.5,https://egazette.gov.in/WriteReadData/2023/250883.pdf,
+321,Dishonestly or fraudulently preventing debt or demand from being available for creditors,2,false,false,,https://egazette.gov.in/WriteReadData/2023/250883.pdf,
+322,Dishonest or fraudulent execution of deed of transfer containing false statement of consideration,3,false,false,,https://egazette.gov.in/WriteReadData/2023/250883.pdf,
+323,Dishonest or fraudulent removal or concealment of property,3,false,false,,https://egazette.gov.in/WriteReadData/2023/250883.pdf,
+324(2),Mischief,0.5,false,false,,https://egazette.gov.in/WriteReadData/2023/250883.pdf,
+324(3),Mischief causing loss or damage to any property including government property,1,false,false,,https://egazette.gov.in/WriteReadData/2023/250883.pdf,IPC 427 mapped as the nearest counterpart; value thresholds differ
+324(4),Mischief causing loss or damage of 20000 rupees or more but under 1 lakh rupees,2,false,false,,https://egazette.gov.in/WriteReadData/2023/250883.pdf,IPC 427 mapped as the nearest counterpart; value thresholds differ
+324(5),Mischief causing loss or damage of 1 lakh rupees or more,5,false,false,,https://egazette.gov.in/WriteReadData/2023/250883.pdf,IPC 427 mapped as the nearest counterpart; value thresholds differ
+324(6),Mischief after preparation made for causing death or hurt,5,false,false,,https://egazette.gov.in/WriteReadData/2023/250883.pdf,
+325,Mischief by killing or maiming any animal,5,false,false,,https://egazette.gov.in/WriteReadData/2023/250883.pdf,
+329(3),Criminal trespass,0.25,false,false,,https://egazette.gov.in/WriteReadData/2023/250883.pdf,
+329(4),House-trespass,1,false,false,,https://egazette.gov.in/WriteReadData/2023/250883.pdf,
+331(1),Lurking house-trespass or house-breaking,2,false,false,,https://egazette.gov.in/WriteReadData/2023/250883.pdf,
+331(2),Lurking house-trespass or house-breaking after sunset and before sunrise,3,false,false,,https://egazette.gov.in/WriteReadData/2023/250883.pdf,
+331(3),Lurking house-trespass or house-breaking in order to commit an offence punishable with imprisonment,3,false,false,,https://egazette.gov.in/WriteReadData/2023/250883.pdf,Uplift: 10 years if the offence intended is theft
+331(4),Lurking house-trespass or house-breaking after sunset to commit an offence punishable with imprisonment,5,false,false,,https://egazette.gov.in/WriteReadData/2023/250883.pdf,Uplift: 14 years if the offence intended is theft
+331(5),"Lurking house-trespass or house-breaking after preparation for hurt, assault or wrongful restraint",10,false,false,,https://egazette.gov.in/WriteReadData/2023/250883.pdf,
+331(6),"Lurking house-trespass or house-breaking after sunset after preparation for hurt, assault or wrongful restraint",14,false,false,,https://egazette.gov.in/WriteReadData/2023/250883.pdf,
+331(7),Grievous hurt caused while committing lurking house-trespass or house-breaking,10,true,false,,https://egazette.gov.in/WriteReadData/2023/250883.pdf,"Imprisonment for life, or up to 10 years"
+331(8),All persons jointly concerned in house-breaking after sunset where death or grievous hurt is caused,10,true,false,,https://egazette.gov.in/WriteReadData/2023/250883.pdf,"Imprisonment for life, or up to 10 years"
+332(a),House-trespass in order to commit an offence punishable with death,10,true,false,,https://egazette.gov.in/WriteReadData/2023/250883.pdf,"Imprisonment for life, or rigorous imprisonment up to 10 years"
+332(b),House-trespass in order to commit an offence punishable with life imprisonment,10,false,false,,https://egazette.gov.in/WriteReadData/2023/250883.pdf,
+332(c),House-trespass in order to commit an offence punishable with imprisonment,2,false,false,,https://egazette.gov.in/WriteReadData/2023/250883.pdf,Uplift: 7 years if the offence intended is theft
+333,"House-trespass after preparation for hurt, assault or wrongful restraint",7,false,false,,https://egazette.gov.in/WriteReadData/2023/250883.pdf,
+334(1),Dishonestly breaking open receptacle containing property,2,false,false,,https://egazette.gov.in/WriteReadData/2023/250883.pdf,
+334(2),Dishonestly breaking open receptacle by clerk or servant,3,false,false,,https://egazette.gov.in/WriteReadData/2023/250883.pdf,
+336(2),Forgery,2,false,false,,https://egazette.gov.in/WriteReadData/2023/250883.pdf,
+336(3),Forgery for purpose of cheating,7,false,false,,https://egazette.gov.in/WriteReadData/2023/250883.pdf,
+336(4),Forgery for purpose of harming reputation,3,false,false,,https://egazette.gov.in/WriteReadData/2023/250883.pdf,
+337,Forgery of court record or identity document,7,false,false,,https://egazette.gov.in/WriteReadData/2023/250883.pdf,
+338,Forgery of valuable security or will,10,true,false,,https://egazette.gov.in/WriteReadData/2023/250883.pdf,"Imprisonment for life, or up to 10 years"
+339,Possessing a forged document or electronic record knowing it to be forged,7,true,false,,https://egazette.gov.in/WriteReadData/2023/250883.pdf,Uplift: imprisonment for life if the document is of the kind in section 338
+344,Falsification of accounts,7,false,false,,https://egazette.gov.in/WriteReadData/2023/250883.pdf,
+351(2),Criminal intimidation,2,false,false,,https://egazette.gov.in/WriteReadData/2023/250883.pdf,
+351(3),"Criminal intimidation by threat of death, grievous hurt, arson or imputing unchastity",7,false,false,,https://egazette.gov.in/WriteReadData/2023/250883.pdf,
+351(4),Criminal intimidation by anonymous communication,2,false,false,,https://egazette.gov.in/WriteReadData/2023/250883.pdf,Additional to the punishment under 351(1)
+352,Intentional insult with intent to provoke breach of the peace,2,false,false,,https://egazette.gov.in/WriteReadData/2023/250883.pdf,
+353(1),Statements conducing to public mischief,3,false,false,,https://egazette.gov.in/WriteReadData/2023/250883.pdf,
+353(2),"Statements creating or promoting enmity, hatred or ill-will between classes",3,false,false,,https://egazette.gov.in/WriteReadData/2023/250883.pdf,
+353(3),"Statements creating or promoting enmity, hatred or ill-will in a place of worship",5,false,false,,https://egazette.gov.in/WriteReadData/2023/250883.pdf,
+354,Act caused by inducing a person to believe he will be object of divine displeasure,1,false,false,,https://egazette.gov.in/WriteReadData/2023/250883.pdf,
+356(2),Defamation,2,false,false,,https://egazette.gov.in/WriteReadData/2023/250883.pdf,"Simple imprisonment up to 2 years, or fine, or both, or community service"
+356(3),Printing or engraving matter known to be defamatory,2,false,false,,https://egazette.gov.in/WriteReadData/2023/250883.pdf,
+356(4),Sale of printed or engraved defamatory matter,2,false,false,,https://egazette.gov.in/WriteReadData/2023/250883.pdf,
+357,Breach of contract to attend on and supply wants of helpless person,0.25,false,false,,https://egazette.gov.in/WriteReadData/2023/250883.pdf,
