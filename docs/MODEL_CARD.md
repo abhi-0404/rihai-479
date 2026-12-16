@@ -180,7 +180,7 @@ model-index:
 
 `abhi-0404/rihai-479-qwen3.5-4b`
 
-**Try it:** [Demo video, 2.5 min](https://huggingface.co/abhi-0404/rihai-479-qwen3.5-4b/resolve/main/demo/rihai479_demo.mp4) | [Browser demo (Space)](https://huggingface.co/spaces/abhi-0404/rihai-479) | [Kaggle notebook](https://www.kaggle.com/code/abhi040404/rihai-479-demo) (T4 run on 15 Dec, 50 development notes: Rihai-479 right on 50, untrained 4B right on 41) | [Verify every number](https://www.kaggle.com/code/abhi040404/rihai-479-verify-every-number) (Kaggle, CPU, 70 s: all 1,563 published numbers recomputed and checked)
+**Try it:** [Demo video, 2.5 min](https://huggingface.co/abhi-0404/rihai-479-qwen3.5-4b/resolve/main/demo/rihai479_demo.mp4) | [Browser demo (Space)](https://huggingface.co/spaces/abhi-0404/rihai-479) | [Kaggle notebook](https://www.kaggle.com/code/abhi040404/rihai-479-demo) (T4 run on 15 Dec, 50 development notes: Rihai-479 right on 50, untrained 4B right on 41) | [Verify every number](https://www.kaggle.com/code/abhi040404/rihai-479-verify-every-number) (Kaggle, CPU, 84 s: all 1,659 published numbers recomputed and checked)
 
 Rihai-479 reads one undertrial prisoner's case note (English, Hindi in Devanagari, or Hindi typed in
 Roman letters) and writes down the legal facts as strict JSON: which offences are charged, when

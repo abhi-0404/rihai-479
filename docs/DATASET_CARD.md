@@ -20,7 +20,7 @@ It is built for the model `abhi-0404/rihai-479-qwen3.5-4b` (docs/MODEL_CARD.md) 
 | This dataset on Kaggle | https://www.kaggle.com/datasets/abhi040404/rihaibench-479 |
 | Code, tests, scoring scripts | https://github.com/abhi-0404/rihai-479 |
 | Kaggle notebook (runs on a free T4) | https://www.kaggle.com/code/abhi040404/rihai-479-demo |
-| Verify every number (Kaggle, CPU, 70 s, recomputes all 1,563 published numbers) | https://www.kaggle.com/code/abhi040404/rihai-479-verify-every-number |
+| Verify every number (Kaggle, CPU, 84 s, recomputes all 1,659 published numbers) | https://www.kaggle.com/code/abhi040404/rihai-479-verify-every-number |
 | Live demo in the browser (rule engine, worked examples, no install) | https://huggingface.co/spaces/abhi-0404/rihai-479 |
 | Demo video (2.5 min) | https://huggingface.co/abhi-0404/rihai-479-qwen3.5-4b/resolve/main/demo/rihai479_demo.mp4 |
 
