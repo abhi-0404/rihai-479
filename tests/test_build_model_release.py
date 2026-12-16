@@ -182,7 +182,7 @@ def test_model_card_header_and_placeholders(tmp_path):
     for image in ("flow.png", "headline_core.png"):
         assert base + image in card
         assert (out / "assets" / image).is_file()
-    assert "Best result on RihaiBench-479 (state of the art among the baselines we ran)" in card
+    assert "How it compares with bigger models." in card
     assert "{{" not in card and "[[" not in card
     assert "model-index:" in head
     gguf = (out / "merge_and_gguf.md").read_text(encoding="utf-8")

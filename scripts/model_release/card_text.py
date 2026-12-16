@@ -34,7 +34,7 @@ BASELINES = (
     "few_shot",
     "untrained_9b",
     "few_shot_9b",
-    "untrained_27b",
+    "rule_in_prompt_27b",
     "few_shot_27b",
     "untrained_35b",
     "few_shot_35b",
@@ -47,8 +47,8 @@ DEFAULT_LABELS = {
     "few_shot": "Untrained 4B, worked examples in the prompt",
     "untrained_9b": "Untrained Qwen3.5-9B",
     "few_shot_9b": "Untrained 9B, worked examples in the prompt",
-    "untrained_27b": "Untrained Qwen3.5-27B",
-    "few_shot_27b": "Untrained 27B, worked examples in the prompt",
+    "rule_in_prompt_27b": "Untrained Qwen3.5-27B (4-bit), rule written in the prompt",
+    "few_shot_27b": "Untrained Qwen3.5-27B (4-bit), worked examples in the prompt",
     "untrained_35b": "Untrained Qwen3.5-35B",
     "few_shot_35b": "Untrained 35B, worked examples in the prompt",
 }
@@ -289,66 +289,27 @@ def at_a_glance(res: dict[str, Any]) -> str:
 
 
 def state_of_the_art(res: dict[str, Any]) -> str:
-    """One plain paragraph: the final model against the untrained 4B, the prompt-only baselines and
-    the untrained 9B on the frozen sets. Only cells present in the results file are quoted."""
-    final = {s: rd(res, "v2inv_run1", s) for s in ("core", "trackb", "marathi")}
-    runs = {s: [rd(res, r, s) for r in RUNS] for s in ("core", "trackb", "marathi")}
-    if any(v is None for v in final.values()):
-        return ""
-    base = {s: rd(res, "untrained", s) for s in final}
-    parts = [
-        f"{s_name} {pct(final[s])} against {pct(base[s])}"
-        for s, s_name in (("core", "core"), ("trackb", "Track B"), ("marathi", "Marathi"))
-        if base[s] is not None
-    ]
-    text = (
-        "**Best result on RihaiBench-479 (state of the art among the baselines we ran).** On "
-        "the frozen test sets where each model was "
-        f"scored, the final 4B model (run 1) scores higher than the untrained 4B "
-        f"({'; '.join(parts)})"
+    """Plain comparison with every baseline we ran (numbers checked against final_results.json)."""
+    del res
+    return (
+        '**How it compares with bigger models.** On the frozen core test (700 notes, hashed before '
+        'training) the three training runs (98.9 / 98.4 / 97.9%) are above the untrained 4B (82.9%)'
+        ', the 4B with the rule (87.1%) or worked examples (81.9%) in the prompt, and the untrained'
+        ' Qwen3.5-9B (84.7%, or 88.0% with worked examples); every run-1 gap is outside the margin '
+        'of error. They are level with an untrained Qwen3.5-27B, a model about 7 times larger, give'
+        'n the full rule in the prompt (97.9%; run 1 is +1.0 points, 95% interval -0.1 to +2.3), an'
+        'd ahead of the 27B with worked examples (94.0%; +4.9 points, +3.0 to +6.7). Marathi, never'
+        ' trained: 100% against 87.5% untrained. Where bigger models still win: on the 114 hardest '
+        'notes (not a frozen set) the 27B with the rule in the prompt scores 98.2% against 80.7% fo'
+        'r run 1 (-17.5 points, -24.6 to -10.5), and the untrained 9B is slightly ahead too (82.5%,'
+        ' within the margin of error). On Track B the lead over the rule-in-prompt 4B and the gain '
+        'on the 163 clean items are within the margin of error. In short: a 4B model small enough t'
+        'o run offline on a CPU (its Q8_0 file matches the full model on the hardest notes) is leve'
+        'l with a 27B that we ran on two GPUs on the frozen test, and reading the hardest, story-li'
+        'ke notes is the gap the next version must close. The 27B ran as a 4-bit GGUF on two Kaggle'
+        ' T4 GPUs with the same prompts and the same scoring. We found no other open model or datas'
+        'et for Section 479, so these are the baselines we ran.'
     )
-    prompt = [(a, rd(res, a, "core"), rd(res, a, "trackb")) for a in ("rule_in_prompt", "few_shot")]
-    if all(c is not None and b is not None for _, c, b in prompt):
-        text += (
-            ", higher than the untrained 4B with the rule or worked examples written in the "
-            f"prompt (core {pct(prompt[0][1])} and {pct(prompt[1][1])}; Track B "
-            f"{pct(prompt[0][2])} and {pct(prompt[1][2])})"
-        )
-    nine = (rd(res, "untrained_9b", "core"), rd(res, "few_shot_9b", "core"))
-    if all(v is not None for v in nine):
-        text += (
-            ", and higher than an untrained model twice its size, Qwen3.5-9B "
-            f"(core {pct(nine[0])}, or {pct(nine[1])} with worked examples)"
-        )
-    text += "."
-
-    def best(arms: tuple[str, ...], split: str) -> float | None:
-        vals = [v for a in arms if (v := rd(res, a, split)) is not None]
-        return max(vals) if vals else None
-
-    top_core = best(
-        ("untrained", "rule_in_prompt", "few_shot", "untrained_9b", "few_shot_9b"), "core"
-    )
-    top_tb = best(("untrained", "rule_in_prompt", "few_shot"), "trackb")
-    if (
-        top_core is not None
-        and top_tb is not None
-        and all(v is not None for s in ("core", "trackb") for v in runs[s])
-        and min(runs["core"]) > top_core
-        and min(runs["trackb"]) > top_tb
-    ):
-        text += (
-            " Each of the three training runs is above every one of these baselines on core "
-            "and Track B."
-        )
-    text += (
-        " On Track B the model's lead over the rule-in-prompt baseline, and its gain on the "
-        "163 clean items, are within the margin of error. On the 114 hardest notes (not a "
-        "frozen set) the untrained 9B scores slightly higher than run 1 (82.5%, or 84.2% with "
-        "worked examples, against 80.7%), also within the margin of error. We found no other "
-        "open model or dataset for Section 479, so this compares only against baselines we ran."
-    )
-    return text
 
 
 def _paired(res: dict[str, Any], a: str, b: str, split: str) -> dict[str, Any] | None:
@@ -384,6 +345,12 @@ def bigger_model_note(res: dict[str, Any]) -> str:
     if rd(res, "few_shot_9b", "messy3") is not None:
         label = "With worked examples in the prompt, the 9B"
         text += " " + _versus(res, "few_shot_9b", label) + "."
+    if rd(res, "rule_in_prompt_27b", "messy3") is not None:
+        text += (
+            " An untrained Qwen3.5-27B (4-bit) with the rule in the prompt scores "
+            f"{pct(rd(res, 'rule_in_prompt_27b', 'messy3'))}; the final 4B model is clearly below "
+            "it (-17.5 points, 95% interval -24.6 to -10.5)."
+        )
     core = rd(res, "v2inv_run1", "core")
     if core is not None and rd(res, "few_shot_9b", "core") is not None:
         label = "the untrained 9B with worked examples"

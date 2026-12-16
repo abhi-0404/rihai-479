@@ -33,6 +33,14 @@
         "label": "Untrained 9B, worked examples in the prompt",
         "folder": "qwen3.5-9b/few_shot"
       },
+      "rule_in_prompt_27b": {
+        "label": "Untrained 27B (4-bit), rule in the prompt",
+        "folder": "qwen3.5-27b-gguf-q4-k-m/rule_in_prompt"
+      },
+      "few_shot_27b": {
+        "label": "Untrained 27B (4-bit), worked examples in the prompt",
+        "folder": "qwen3.5-27b-gguf-q4-k-m/few_shot"
+      },
       "v2inv_run1": {
         "label": "Final model, run 1",
         "folder": "qwen3.5-4b__v2inv/zero_shot"
@@ -460,6 +468,90 @@
         "invented_sections": 2,
         "invented_section_rate": 0.0020181634712411706,
         "json_validity": 0.9871428571428571
+      },
+      "trackb": null,
+      "marathi": null,
+      "counterfactual": null
+    },
+    "rule_in_prompt_27b": {
+      "dev": null,
+      "messy": null,
+      "messy2": null,
+      "messy3": {
+        "n": 114,
+        "right_decision": 0.9824561403508771,
+        "right_decision_count": 112,
+        "model_own_answer_right": 0.7192982456140351,
+        "facts_all_exact": 0.8421052631578947,
+        "facts_micro_f1": 0.9638783269961977,
+        "eligible_now_recall": 0.9743589743589743,
+        "eligible_on_date_recall": 0.967741935483871,
+        "insufficient_info_recall": 1.0,
+        "insufficient_info_precision": 0.8333333333333334,
+        "missing_fact_recall": 1.0,
+        "missing_fact_gold_count": 12,
+        "invented_sections": 0,
+        "invented_section_rate": 0.0,
+        "json_validity": 1.0
+      },
+      "core": {
+        "n": 700,
+        "right_decision": 0.9785714285714285,
+        "right_decision_count": 685,
+        "model_own_answer_right": 0.71,
+        "facts_all_exact": 0.8485714285714285,
+        "facts_micro_f1": 0.9764760866178532,
+        "eligible_now_recall": 0.96,
+        "eligible_on_date_recall": 0.9948717948717949,
+        "insufficient_info_recall": 0.9428571428571428,
+        "insufficient_info_precision": 1.0,
+        "missing_fact_recall": 0.926829268292683,
+        "missing_fact_gold_count": 82,
+        "invented_sections": 0,
+        "invented_section_rate": 0.0,
+        "json_validity": 1.0
+      },
+      "trackb": null,
+      "marathi": null,
+      "counterfactual": null
+    },
+    "few_shot_27b": {
+      "dev": null,
+      "messy": null,
+      "messy2": null,
+      "messy3": {
+        "n": 114,
+        "right_decision": 0.9210526315789473,
+        "right_decision_count": 105,
+        "model_own_answer_right": 0.5,
+        "facts_all_exact": 0.8596491228070176,
+        "facts_micro_f1": 0.9713193116634801,
+        "eligible_now_recall": 0.9487179487179487,
+        "eligible_on_date_recall": 0.9354838709677419,
+        "insufficient_info_recall": 0.7,
+        "insufficient_info_precision": 0.7777777777777778,
+        "missing_fact_recall": 0.9166666666666666,
+        "missing_fact_gold_count": 12,
+        "invented_sections": 0,
+        "invented_section_rate": 0.0,
+        "json_validity": 0.9912280701754386
+      },
+      "core": {
+        "n": 700,
+        "right_decision": 0.94,
+        "right_decision_count": 658,
+        "model_own_answer_right": 0.5214285714285715,
+        "facts_all_exact": 0.8028571428571428,
+        "facts_micro_f1": 0.9630783611154385,
+        "eligible_now_recall": 0.9377777777777778,
+        "eligible_on_date_recall": 0.9487179487179487,
+        "insufficient_info_recall": 0.8428571428571429,
+        "insufficient_info_precision": 1.0,
+        "missing_fact_recall": 0.8658536585365854,
+        "missing_fact_gold_count": 82,
+        "invented_sections": 0,
+        "invented_section_rate": 0.0,
+        "json_validity": 0.9842857142857143
       },
       "trackb": null,
       "marathi": null,
@@ -1325,6 +1417,8 @@
       },
       "untrained_9b": null,
       "few_shot_9b": null,
+      "rule_in_prompt_27b": null,
+      "few_shot_27b": null,
       "v2inv_run1": {
         "n": 200,
         "right_decision": 0.93,
@@ -1436,6 +1530,8 @@
       },
       "untrained_9b": null,
       "few_shot_9b": null,
+      "rule_in_prompt_27b": null,
+      "few_shot_27b": null,
       "v2inv_run1": {
         "n": 163,
         "right_decision": 0.9141104294478528,
@@ -1728,6 +1824,8 @@
       "few_shot": null,
       "untrained_9b": null,
       "few_shot_9b": null,
+      "rule_in_prompt_27b": null,
+      "few_shot_27b": null,
       "v2inv_run1": {
         "n": 200,
         "right_decision": 1.0,
@@ -1805,6 +1903,8 @@
       "few_shot": null,
       "untrained_9b": null,
       "few_shot_9b": null,
+      "rule_in_prompt_27b": null,
+      "few_shot_27b": null,
       "v2inv_run1": {
         "n": 177,
         "right_decision": 1.0,
@@ -1880,6 +1980,8 @@
       "few_shot": null,
       "untrained_9b": null,
       "few_shot_9b": null,
+      "rule_in_prompt_27b": null,
+      "few_shot_27b": null,
       "v2inv_run1": {
         "groups": 200,
         "flipped": 1,
@@ -2293,6 +2395,46 @@
       }
     },
     {
+      "split": "messy3",
+      "a": "v2inv_run1",
+      "b": "rule_in_prompt_27b",
+      "comparison": "Final model, run 1 against untrained 27B (4-bit), rule in the prompt",
+      "protocol": "P",
+      "metric": "status accuracy",
+      "n": 114.0,
+      "acc_a": 0.8070175438596491,
+      "acc_b": 0.9824561403508771,
+      "diff": -0.17543859649122806,
+      "ci_low": -0.24561403508771928,
+      "ci_high": -0.10526315789473684,
+      "excludes_zero": true,
+      "mcnemar": {
+        "b": 0,
+        "c": 20,
+        "p_value": 1.9073486328125e-06
+      }
+    },
+    {
+      "split": "messy3",
+      "a": "v2inv_run1",
+      "b": "few_shot_27b",
+      "comparison": "Final model, run 1 against untrained 27B (4-bit), worked examples in the prompt",
+      "protocol": "P",
+      "metric": "status accuracy",
+      "n": 114.0,
+      "acc_a": 0.8070175438596491,
+      "acc_b": 0.9210526315789473,
+      "diff": -0.11403508771929824,
+      "ci_low": -0.20175438596491227,
+      "ci_high": -0.02631578947368421,
+      "excludes_zero": true,
+      "mcnemar": {
+        "b": 8,
+        "c": 21,
+        "p_value": 0.0241195447742939
+      }
+    },
+    {
       "split": "core",
       "a": "v2inv_run1",
       "b": "untrained",
@@ -2430,6 +2572,46 @@
         "b": 80,
         "c": 4,
         "p_value": 2.0972709481945113e-19
+      }
+    },
+    {
+      "split": "core",
+      "a": "v2inv_run1",
+      "b": "rule_in_prompt_27b",
+      "comparison": "Final model, run 1 against untrained 27B (4-bit), rule in the prompt",
+      "protocol": "P",
+      "metric": "status accuracy",
+      "n": 700.0,
+      "acc_a": 0.9885714285714285,
+      "acc_b": 0.9785714285714285,
+      "diff": 0.01,
+      "ci_low": -0.0014285714285714286,
+      "ci_high": 0.022857142857142857,
+      "excludes_zero": false,
+      "mcnemar": {
+        "b": 13,
+        "c": 6,
+        "p_value": 0.1670684814453125
+      }
+    },
+    {
+      "split": "core",
+      "a": "v2inv_run1",
+      "b": "few_shot_27b",
+      "comparison": "Final model, run 1 against untrained 27B (4-bit), worked examples in the prompt",
+      "protocol": "P",
+      "metric": "status accuracy",
+      "n": 700.0,
+      "acc_a": 0.9885714285714285,
+      "acc_b": 0.94,
+      "diff": 0.04857142857142857,
+      "ci_low": 0.03,
+      "ci_high": 0.06714285714285714,
+      "excludes_zero": true,
+      "mcnemar": {
+        "b": 40,
+        "c": 6,
+        "p_value": 3.1028037028590916e-07
       }
     },
     {
@@ -3064,6 +3246,18 @@
     "few_shot_9b/trackb",
     "few_shot_9b/marathi",
     "few_shot_9b/counterfactual",
+    "rule_in_prompt_27b/dev",
+    "rule_in_prompt_27b/messy",
+    "rule_in_prompt_27b/messy2",
+    "rule_in_prompt_27b/trackb",
+    "rule_in_prompt_27b/marathi",
+    "rule_in_prompt_27b/counterfactual",
+    "few_shot_27b/dev",
+    "few_shot_27b/messy",
+    "few_shot_27b/messy2",
+    "few_shot_27b/trackb",
+    "few_shot_27b/marathi",
+    "few_shot_27b/counterfactual",
     "v2inv_run2/counterfactual",
     "v2inv_run3/counterfactual",
     "gguf_q8/dev",

@@ -13,6 +13,8 @@ Every number below is read from `runs/eval/final_results.json`, written by `scri
 | Untrained 4B, worked examples in the prompt | 83.3% | not run | 86.7% | 72.8% |
 | Untrained 9B model | not run | not run | not run | 82.5% |
 | Untrained 9B, worked examples in the prompt | not run | not run | not run | 84.2% |
+| Untrained 27B (4-bit), rule in the prompt | not run | not run | not run | 98.2% |
+| Untrained 27B (4-bit), worked examples in the prompt | not run | not run | not run | 92.1% |
 | Final model run 1, Q8_0 GGUF (CPU) | not run | not run | not run | 80.7% |
 | Final model run 1, Q4_K_M GGUF (CPU) | not run | not run | not run | 74.6% |
 | Final model, run 1 | 98.3% | 94.2% | 93.3% | 80.7% |
@@ -30,6 +32,8 @@ Every number below is read from `runs/eval/final_results.json`, written by `scri
 | Untrained 4B, worked examples in the prompt | 81.9% | 86.0% | 85.9% | not run | not run | not run |
 | Untrained 9B model | 84.7% | not run | not run | not run | not run | not run |
 | Untrained 9B, worked examples in the prompt | 88.0% | not run | not run | not run | not run | not run |
+| Untrained 27B (4-bit), rule in the prompt | 97.9% | not run | not run | not run | not run | not run |
+| Untrained 27B (4-bit), worked examples in the prompt | 94.0% | not run | not run | not run | not run | not run |
 | Final model run 1, Q8_0 GGUF (CPU) | not run | not run | not run | not run | not run | not run |
 | Final model run 1, Q4_K_M GGUF (CPU) | not run | not run | not run | not run | not run | not run |
 | Final model, run 1 | 98.9% | 93.0% | 91.4% | 100.0% | 100.0% | 98.8% |
@@ -51,6 +55,8 @@ Marathi: 23 of 200 test notes share a 13-word stock sentence with the Marathi tr
 | Untrained 4B, worked examples in the prompt | not run | not run | not run |
 | Untrained 9B model | not run | not run | not run |
 | Untrained 9B, worked examples in the prompt | not run | not run | not run |
+| Untrained 27B (4-bit), rule in the prompt | not run | not run | not run |
+| Untrained 27B (4-bit), worked examples in the prompt | not run | not run | not run |
 | Final model, run 1 | 200 | 1 | 0.5% |
 | Final model, run 2 | not run | not run | not run |
 | Final model, run 3 | not run | not run | not run |
@@ -84,6 +90,8 @@ Each of the 200 base notes is rewritten with 5 different names; a note counts as
 | messy3 | Untrained 4B, worked examples in the prompt | 114 | 72.8% | 28.9% | 71.8% | 58.1% | 70.0% | 83.3% | 3 | 97.4% |
 | messy3 | Untrained 9B model | 114 | 82.5% | 42.1% | 87.2% | 74.2% | 60.0% | 58.3% | 8 | 100.0% |
 | messy3 | Untrained 9B, worked examples in the prompt | 114 | 84.2% | 57.9% | 84.6% | 77.4% | 80.0% | 83.3% | 1 | 100.0% |
+| messy3 | Untrained 27B (4-bit), rule in the prompt | 114 | 98.2% | 84.2% | 97.4% | 96.8% | 100.0% | 100.0% | 0 | 100.0% |
+| messy3 | Untrained 27B (4-bit), worked examples in the prompt | 114 | 92.1% | 86.0% | 94.9% | 93.5% | 70.0% | 91.7% | 0 | 99.1% |
 | messy3 | Final model, run 1 | 114 | 80.7% | 62.3% | 76.9% | 71.0% | 100.0% | 100.0% | 0 | 100.0% |
 | messy3 | Final model, run 2 | 114 | 82.5% | 63.2% | 76.9% | 77.4% | 100.0% | 100.0% | 0 | 100.0% |
 | messy3 | Final model, run 3 | 114 | 80.7% | 65.8% | 69.2% | 77.4% | 100.0% | 100.0% | 0 | 100.0% |
@@ -94,6 +102,8 @@ Each of the 200 base notes is rewritten with 5 different names; a note counts as
 | core | Untrained 4B, worked examples in the prompt | 700 | 81.9% | 45.0% | 77.8% | 81.0% | 61.4% | 75.6% | 1 | 97.7% |
 | core | Untrained 9B model | 700 | 84.7% | 64.6% | 81.3% | 85.1% | 78.6% | 78.0% | 21 | 99.6% |
 | core | Untrained 9B, worked examples in the prompt | 700 | 88.0% | 63.7% | 84.4% | 87.7% | 77.1% | 79.3% | 2 | 98.7% |
+| core | Untrained 27B (4-bit), rule in the prompt | 700 | 97.9% | 84.9% | 96.0% | 99.5% | 94.3% | 92.7% | 0 | 100.0% |
+| core | Untrained 27B (4-bit), worked examples in the prompt | 700 | 94.0% | 80.3% | 93.8% | 94.9% | 84.3% | 86.6% | 0 | 98.4% |
 | core | Final model, run 1 | 700 | 98.9% | 98.4% | 98.7% | 98.5% | 97.1% | 97.6% | 0 | 100.0% |
 | core | Final model, run 2 | 700 | 98.4% | 98.6% | 99.1% | 97.4% | 94.3% | 95.1% | 0 | 99.9% |
 | core | Final model, run 3 | 700 | 97.9% | 98.0% | 97.8% | 97.4% | 95.7% | 96.3% | 0 | 99.9% |
@@ -136,6 +146,8 @@ Found = share of notes of that kind where the decision was right. Missing facts 
 | messy3 | Final model, run 1 against untrained 4B, worked examples in the prompt | 114 | +7.9 points | -1.8 to +17.5 | 20 / 11 | 0.15 |
 | messy3 | Final model, run 1 against untrained 9B model | 114 | -1.8 points | -10.5 to +7.0 | 13 / 15 | 0.85 |
 | messy3 | Final model, run 1 against untrained 9B, worked examples in the prompt | 114 | -3.5 points | -11.4 to +4.4 | 8 / 12 | 0.5 |
+| messy3 | Final model, run 1 against untrained 27B (4-bit), rule in the prompt | 114 | -17.5 points | -24.6 to -10.5 | 0 / 20 | 1.9e-06 |
+| messy3 | Final model, run 1 against untrained 27B (4-bit), worked examples in the prompt | 114 | -11.4 points | -20.2 to -2.6 | 8 / 21 | 0.024 |
 | core | Final model, run 1 against untrained 4B | 700 | +16.0 points | +13.3 to +18.7 | 112 / 0 | 3.9e-34 |
 | core | Final model, run 2 against untrained 4B | 700 | +15.6 points | +12.9 to +18.3 | 109 / 0 | 3.1e-33 |
 | core | Final model, run 3 against untrained 4B | 700 | +15.0 points | +12.3 to +17.7 | 107 / 2 | 1.8e-29 |
@@ -143,6 +155,8 @@ Found = share of notes of that kind where the decision was right. Missing facts 
 | core | Final model, run 1 against untrained 4B, worked examples in the prompt | 700 | +17.0 points | +14.3 to +19.9 | 120 / 1 | 9.2e-35 |
 | core | Final model, run 1 against untrained 9B model | 700 | +14.1 points | +11.6 to +16.7 | 100 / 1 | 8e-29 |
 | core | Final model, run 1 against untrained 9B, worked examples in the prompt | 700 | +10.9 points | +8.6 to +13.4 | 80 / 4 | 2.1e-19 |
+| core | Final model, run 1 against untrained 27B (4-bit), rule in the prompt | 700 | +1.0 points | -0.1 to +2.3 | 13 / 6 | 0.17 |
+| core | Final model, run 1 against untrained 27B (4-bit), worked examples in the prompt | 700 | +4.9 points | +3.0 to +6.7 | 40 / 6 | 3.1e-07 |
 | trackb | Final model, run 1 against untrained 4B | 200 | +6.5 points | +1.0 to +12.0 | 23 / 10 | 0.035 |
 | trackb_clean | Final model, run 1 against untrained 4B | 163 | +4.9 points | -1.2 to +11.0 | 18 / 10 | 0.18 |
 | trackb | Final model, run 2 against untrained 4B | 200 | +8.5 points | +3.0 to +14.5 | 26 / 9 | 0.006 |
@@ -163,4 +177,4 @@ Found = share of notes of that kind where the decision was right. Missing facts 
 
 ## Not measured yet
 
-rule_in_prompt/messy, rule_in_prompt/marathi, rule_in_prompt/counterfactual, few_shot/messy, few_shot/marathi, few_shot/counterfactual, untrained_9b/dev, untrained_9b/messy, untrained_9b/messy2, untrained_9b/trackb, untrained_9b/marathi, untrained_9b/counterfactual, few_shot_9b/dev, few_shot_9b/messy, few_shot_9b/messy2, few_shot_9b/trackb, few_shot_9b/marathi, few_shot_9b/counterfactual, v2inv_run2/counterfactual, v2inv_run3/counterfactual, gguf_q8/dev, gguf_q8/messy, gguf_q8/messy2, gguf_q8/core, gguf_q8/trackb, gguf_q8/marathi, gguf_q8/counterfactual, gguf_q4/dev, gguf_q4/messy, gguf_q4/messy2, gguf_q4/core, gguf_q4/trackb, gguf_q4/marathi, gguf_q4/counterfactual
+rule_in_prompt/messy, rule_in_prompt/marathi, rule_in_prompt/counterfactual, few_shot/messy, few_shot/marathi, few_shot/counterfactual, untrained_9b/dev, untrained_9b/messy, untrained_9b/messy2, untrained_9b/trackb, untrained_9b/marathi, untrained_9b/counterfactual, few_shot_9b/dev, few_shot_9b/messy, few_shot_9b/messy2, few_shot_9b/trackb, few_shot_9b/marathi, few_shot_9b/counterfactual, rule_in_prompt_27b/dev, rule_in_prompt_27b/messy, rule_in_prompt_27b/messy2, rule_in_prompt_27b/trackb, rule_in_prompt_27b/marathi, rule_in_prompt_27b/counterfactual, few_shot_27b/dev, few_shot_27b/messy, few_shot_27b/messy2, few_shot_27b/trackb, few_shot_27b/marathi, few_shot_27b/counterfactual, v2inv_run2/counterfactual, v2inv_run3/counterfactual, gguf_q8/dev, gguf_q8/messy, gguf_q8/messy2, gguf_q8/core, gguf_q8/trackb, gguf_q8/marathi, gguf_q8/counterfactual, gguf_q4/dev, gguf_q4/messy, gguf_q4/messy2, gguf_q4/core, gguf_q4/trackb, gguf_q4/marathi, gguf_q4/counterfactual

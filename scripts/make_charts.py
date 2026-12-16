@@ -356,6 +356,7 @@ def chart_headline():
             ("Untrained 4B, worked examples in the prompt", "few_shot", CONTEXT),
             ("Untrained 4B, rule written in the prompt", "rule_in_prompt", CONTEXT),
             ("Untrained 9B (twice the size), worked examples", "few_shot_9b", CONTEXT),
+            ("Untrained 27B (7x the size, 4-bit), rule in the prompt", "rule_in_prompt_27b", CONTEXT),
             ("Rihai-479 (final 4B), run 1", "v2inv_run1", "#0f8a5f"),
             ("Rihai-479, run 2", "v2inv_run2", "#0f8a5f"),
             ("Rihai-479, run 3", "v2inv_run3", "#0f8a5f")]

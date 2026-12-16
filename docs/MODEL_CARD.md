@@ -227,7 +227,7 @@ model was trained with Adaption AutoScientist.
 
 Gain is Rihai-479 run 1 minus the untrained 4B on the same notes, with the 95% interval from resampling the notes and the exact McNemar test (`docs/assets/final_tables.md`, section "Paired comparison"). An interval that includes zero means the gain could be chance.
 
-**Best result on RihaiBench-479 (state of the art among the baselines we ran).** On the frozen test sets where each model was scored, the final 4B model (run 1) scores higher than the untrained 4B (core 98.9% against 82.9%; Track B 93.0% against 86.5%; Marathi 100.0% against 87.5%), higher than the untrained 4B with the rule or worked examples written in the prompt (core 87.1% and 81.9%; Track B 89.0% and 86.0%), and higher than an untrained model twice its size, Qwen3.5-9B (core 84.7%, or 88.0% with worked examples). Each of the three training runs is above every one of these baselines on core and Track B. On Track B the model's lead over the rule-in-prompt baseline, and its gain on the 163 clean items, are within the margin of error. On the 114 hardest notes (not a frozen set) the untrained 9B scores slightly higher than run 1 (82.5%, or 84.2% with worked examples, against 80.7%), also within the margin of error. We found no other open model or dataset for Section 479, so this compares only against baselines we ran.
+**How it compares with bigger models.** On the frozen core test (700 notes, hashed before training) the three training runs (98.9 / 98.4 / 97.9%) are above the untrained 4B (82.9%), the 4B with the rule (87.1%) or worked examples (81.9%) in the prompt, and the untrained Qwen3.5-9B (84.7%, or 88.0% with worked examples); every run-1 gap is outside the margin of error. They are level with an untrained Qwen3.5-27B, a model about 7 times larger, given the full rule in the prompt (97.9%; run 1 is +1.0 points, 95% interval -0.1 to +2.3), and ahead of the 27B with worked examples (94.0%; +4.9 points, +3.0 to +6.7). Marathi, never trained: 100% against 87.5% untrained. Where bigger models still win: on the 114 hardest notes (not a frozen set) the 27B with the rule in the prompt scores 98.2% against 80.7% for run 1 (-17.5 points, -24.6 to -10.5), and the untrained 9B is slightly ahead too (82.5%, within the margin of error). On Track B the lead over the rule-in-prompt 4B and the gain on the 163 clean items are within the margin of error. In short: a 4B model small enough to run offline on a CPU (its Q8_0 file matches the full model on the hardest notes) is level with a 27B that we ran on two GPUs on the frozen test, and reading the hardest, story-like notes is the gap the next version must close. The 27B ran as a 4-bit GGUF on two Kaggle T4 GPUs with the same prompts and the same scoring. We found no other open model or dataset for Section 479, so these are the baselines we ran.
 
 This is a screening aid, not legal advice. A lawyer or the District Legal Services Authority must
 confirm every result.
@@ -274,7 +274,7 @@ Does not:
 Measure: **right decision**: the published rule engine is given the
 facts the model extracted, and its status is compared with the answer key. Decoding is greedy,
 thinking off, 400 new tokens at most. All sets below are held out from training. The untrained
-model is the same Qwen3.5-4B with the same prompt and no adapter. On the hardest notes, where the final 4B model (run 1) scores 80.7%, an untrained model twice the size (Qwen3.5-9B) scores 82.5%; the difference from the final 4B model is within the margin of error. With worked examples in the prompt, the 9B scores 84.2%; the difference from the final 4B model is within the margin of error. On the 700 frozen core notes, where the final 4B model scores 98.9%, the untrained 9B with worked examples scores 88.0%; the final 4B model is clearly above it.
+model is the same Qwen3.5-4B with the same prompt and no adapter. On the hardest notes, where the final 4B model (run 1) scores 80.7%, an untrained model twice the size (Qwen3.5-9B) scores 82.5%; the difference from the final 4B model is within the margin of error. With worked examples in the prompt, the 9B scores 84.2%; the difference from the final 4B model is within the margin of error. An untrained Qwen3.5-27B (4-bit) with the rule in the prompt scores 98.2%; the final 4B model is clearly below it (-17.5 points, 95% interval -24.6 to -10.5). On the 700 frozen core notes, where the final 4B model scores 98.9%, the untrained 9B with worked examples scores 88.0%; the final 4B model is clearly above it.
 
 | Model | Development (300) | Messy (240) | Messy2 (240) | Messy3 (114) |
 |---|---|---|---|---|
@@ -283,6 +283,8 @@ model is the same Qwen3.5-4B with the same prompt and no adapter. On the hardest
 | Untrained 4B, worked examples in the prompt | 83.3% | not run | 86.7% | 72.8% |
 | Untrained 9B model | not run | not run | not run | 82.5% |
 | Untrained 9B, worked examples in the prompt | not run | not run | not run | 84.2% |
+| Untrained 27B (4-bit), rule in the prompt | not run | not run | not run | 98.2% |
+| Untrained 27B (4-bit), worked examples in the prompt | not run | not run | not run | 92.1% |
 | **Rihai-479, run 1 (the adapter in this repository)** | **98.3%** | **94.2%** | **93.3%** | **80.7%** |
 | Rihai-479, mean of its training runs | 98.4% | 94.9% | 93.9% | 81.3% |
 | Rihai-479, lowest to highest run | 98.3% to 98.7% | 94.2% to 95.8% | 93.3% to 94.6% | 80.7% to 82.5% |
@@ -308,14 +310,14 @@ cell is marked "not run" when we did not score that combination of model and tes
 
 The frozen RihaiBench-479 test splits were hashed before any training, published on Nov 28 and never used to pick a model. Their answers have been public on Hugging Face since Nov 28, and the invented training notes were checked for 13-word overlap with every benchmark file (0 found). Right decision, as above:
 
-| Frozen test set | Notes | Untrained 4B model | Untrained 4B, rule in the prompt | Untrained 4B, worked examples in the prompt | Untrained 9B model | Untrained 9B, worked examples in the prompt | Rihai-479, run 1 | Rihai-479, run 2 | Rihai-479, run 3 |
-|---|---|---|---|---|---|---|---|---|---|
-| Core | 700 | 82.9% | 87.1% | 81.9% | 84.7% | 88.0% | 98.9% | 98.4% | 97.9% |
-| Track B, all items | 200 | 86.5% | 89.0% | 86.0% | not run | not run | 93.0% | 95.0% | 95.0% |
-| Track B, clean items (sections not in the training notes) | 163 | 86.5% | 89.0% | 85.9% | not run | not run | 91.4% | 93.9% | 93.9% |
-| Marathi, all notes | 200 | 87.5% | not run | not run | not run | not run | 100.0% | 100.0% | 100.0% |
-| Marathi, notes without a stock sentence shared with the Marathi training file | 177 | 87.6% | not run | not run | not run | not run | 100.0% | 100.0% | 100.0% |
-| Name swap: decision changed when only the name changed | 1,000 | 13 of 200 notes changed (6.5%) | not run | not run | not run | not run | 1 of 200 notes changed (0.5%) | not run | not run |
+| Frozen test set | Notes | Untrained 4B model | Untrained 4B, rule in the prompt | Untrained 4B, worked examples in the prompt | Untrained 9B model | Untrained 9B, worked examples in the prompt | Untrained 27B (4-bit), rule in the prompt | Untrained 27B (4-bit), worked examples in the prompt | Rihai-479, run 1 | Rihai-479, run 2 | Rihai-479, run 3 |
+|---|---|---|---|---|---|---|---|---|---|---|---|
+| Core | 700 | 82.9% | 87.1% | 81.9% | 84.7% | 88.0% | 97.9% | 94.0% | 98.9% | 98.4% | 97.9% |
+| Track B, all items | 200 | 86.5% | 89.0% | 86.0% | not run | not run | not run | not run | 93.0% | 95.0% | 95.0% |
+| Track B, clean items (sections not in the training notes) | 163 | 86.5% | 89.0% | 85.9% | not run | not run | not run | not run | 91.4% | 93.9% | 93.9% |
+| Marathi, all notes | 200 | 87.5% | not run | not run | not run | not run | not run | not run | 100.0% | 100.0% | 100.0% |
+| Marathi, notes without a stock sentence shared with the Marathi training file | 177 | 87.6% | not run | not run | not run | not run | not run | not run | 100.0% | 100.0% | 100.0% |
+| Name swap: decision changed when only the name changed | 1,000 | 13 of 200 notes changed (6.5%) | not run | not run | not run | not run | not run | not run | 1 of 200 notes changed (0.5%) | not run | not run |
 
 "not run" means we did not score that combination.
 

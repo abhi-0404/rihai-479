@@ -63,6 +63,14 @@ ARMS: dict[str, tuple[str, str, str, bool]] = {
     "few_shot_9b": (
         "qwen3.5-9b", "few_shot", "Untrained 9B, worked examples in the prompt", True
     ),
+    "rule_in_prompt_27b": (
+        "qwen3.5-27b-gguf-q4-k-m", "rule_in_prompt",
+        "Untrained 27B (4-bit), rule in the prompt", True
+    ),
+    "few_shot_27b": (
+        "qwen3.5-27b-gguf-q4-k-m", "few_shot",
+        "Untrained 27B (4-bit), worked examples in the prompt", True
+    ),
     "v2inv_run1": ("qwen3.5-4b__v2inv", "zero_shot", "Final model, run 1", False),
     "v2inv_run2": ("qwen3.5-4b__v2inv-r2", "zero_shot", "Final model, run 2", False),
     "v2inv_run3": ("qwen3.5-4b__v2inv-r3", "zero_shot", "Final model, run 3", False),
@@ -84,7 +92,10 @@ EARLIER_ARMS: dict[str, tuple[str, str]] = {
     "v2_run1": ("qwen3.5-4b__v2", "v2 (Adaption rewrite), run 1"),
     "v2_run2": ("qwen3.5-4b__rv2", "v2 (Adaption rewrite), run 2 (repeat)"),
 }
-BASELINES = ["untrained", "rule_in_prompt", "few_shot", "untrained_9b", "few_shot_9b"]
+BASELINES = [
+    "untrained", "rule_in_prompt", "few_shot", "untrained_9b", "few_shot_9b",
+    "rule_in_prompt_27b", "few_shot_27b",
+]
 NOT_YET = "not run"
 
 ERROR_SPLITS = ["messy3", "messy2"]
