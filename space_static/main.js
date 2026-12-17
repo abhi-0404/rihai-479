@@ -78,7 +78,7 @@ async function loadPython() {
 // Pure display of compare_examples.json (built by scripts/build_space_compare.py). Every decision
 // in it was computed by the rule engine at build time; nothing is decided in this file.
 
-let cmp = null; // { data, shown: [notes], current: id }
+let cmp = null; // { data, shown: [notes], current: id, source: "frozen"|"fresh", frozen, fresh }
 let cmpLoading = false;
 
 function el(tag, cls, text) {
@@ -144,6 +144,14 @@ function renderTotals(set) {
   }
 }
 
+function renderFreshSummary() {
+  const box = $("cmp-totals");
+  box.textContent = "";
+  const line = el("p", "totals-line");
+  line.append(el("strong", null, cmp.data.summary));
+  box.append(line);
+}
+
 function badge(right, dateOk, status) {
   if (right && status !== "ELIGIBLE_ON_DATE") return el("span", "badge ok", "Right");
   if (right && dateOk) return el("span", "badge ok", "Right");
@@ -152,17 +160,19 @@ function badge(right, dateOk, status) {
 }
 
 function renderList() {
-  const set = $("cmp-set").value;
+  const fresh = cmp.source === "fresh";
+  const set = fresh ? "all" : $("cmp-set").value;
   const lang = $("cmp-lang").value;
   const onlyDiff = $("cmp-diff").checked;
   const shown = cmp.data.notes.filter((n) => cmpNoteMatches(n, set, lang, onlyDiff));
   cmp.shown = shown;
-  renderTotals(set);
+  if (fresh) renderFreshSummary();
+  else renderTotals(set);
   const list = $("cmp-list");
   list.textContent = "";
   const dis = shown.filter((n) => n.disagree).length;
   $("cmp-summary").textContent =
-    shown.length + " note" + (shown.length === 1 ? "" : "s") + " shown, " + dis + " where the two models reach a different decision.";
+    shown.length + " note" + (shown.length === 1 ? "" : "s") + " shown, " + dis + " where " + (fresh ? "the three models do not all reach the same decision." : "the two models reach a different decision.");
   for (const n of shown) {
     const li = el("li");
     const b = el("button", "cmp-item");
@@ -171,7 +181,8 @@ function renderList() {
     b.append(el("span", "cmp-id", n.id));
     b.append(el("span", "cmp-lang", n.lang));
     const marks = el("span", "cmp-marks");
-    marks.append(el("span", "mark " + (n.untrained.right ? "ok" : "bad"), "Untrained " + (n.untrained.right ? "right" : "wrong")));
+    marks.append(el("span", "mark " + (n.untrained.right ? "ok" : "bad"), (fresh ? "Untrained 4B " : "Untrained ") + (n.untrained.right ? "right" : "wrong")));
+    if (n.big) marks.append(el("span", "mark " + (n.big.right ? "ok" : "bad"), "27B " + (n.big.right ? "right" : "wrong")));
     marks.append(el("span", "mark " + (n.final.right ? "ok" : "bad"), "Rihai-479 " + (n.final.right ? "right" : "wrong")));
     b.append(marks);
     b.addEventListener("click", () => showCompare(n.id));
@@ -246,15 +257,18 @@ function showCompare(id) {
   const key = el("p", "cmp-key");
   key.append(el("strong", null, "Answer key: "));
   key.append(document.createTextNode(n.key.status_title + (n.key.eligible_from_text ? ", from " + n.key.eligible_from_text : "")));
-  if (!n.disagree) key.append(document.createTextNode(". The two models reach the same decision."));
-  else key.append(document.createTextNode(". The two models reach a different decision."));
+  const many = Boolean(n.big);
+  const who = many ? "three models" : "two models";
+  if (!n.disagree) key.append(document.createTextNode(". The " + who + " reach the same decision."));
+  else key.append(document.createTextNode(". The " + who + " do not all reach the same decision."));
   box.append(key);
 
-  const cols = el("div", "cmp-cols");
+  const cols = el("div", many ? "cmp-cols three" : "cmp-cols");
   cols.append(modelColumn(cmp.data.models.untrained, n.untrained, n.final, n.key));
+  if (many) cols.append(modelColumn(cmp.data.models.big, n.big, n.final, n.key));
   cols.append(modelColumn(cmp.data.models.final, n.final, n.untrained, n.key));
   box.append(cols);
-  box.append(el("p", "muted", "Highlighted facts are the ones the two models read differently. The decision always comes from the rule engine, using its own offence table for the maximum punishment."));
+  box.append(el("p", "muted", "Highlighted facts are the ones the models read differently (the 27B column is compared with Rihai-479). The decision always comes from the rule engine, using its own offence table for the maximum punishment."));
 }
 
 function fillSelect(sel, values) {
@@ -267,6 +281,53 @@ function fillSelect(sel, values) {
   }
 }
 
+const FROZEN_ABOUT_END = " notes, so it is not the score; the totals below are the score.";
+
+// Point the tab at one of the two data sets (cmp.frozen or cmp.fresh) and redraw.
+function applySource(source) {
+  cmp.source = source;
+  cmp.data = source === "fresh" ? cmp.fresh : cmp.frozen;
+  cmp.current = null;
+  const fresh = source === "fresh";
+  $("cmp-set-wrap").hidden = fresh;
+  const about = $("cmp-about");
+  about.textContent = "";
+  if (fresh) {
+    about.textContent =
+      "These notes were written by Adaption after training, so no model had seen them. This tab shows every note where at least one of the three models is wrong, plus a few where all three are right (" +
+      cmp.data.notes.length + " of " + cmp.data.totals.n + " notes), so it is not the score; the line above is the score.";
+  } else {
+    const count = el("span", null, String(cmp.data.notes.length));
+    count.id = "cmp-count";
+    about.append(
+      document.createTextNode("These are synthetic benchmark notes written for this project: no real person appears in them. This is a hand-picked sample of "),
+      count,
+      document.createTextNode(FROZEN_ABOUT_END)
+    );
+  }
+  const langs = [...new Set(cmp.data.notes.map((n) => n.lang))].sort();
+  fillSelect($("cmp-lang"), [["all", "All languages"], ...langs.map((l) => [l, l])]);
+  renderList();
+}
+
+async function switchSource(source) {
+  $("cmp-error").hidden = true;
+  try {
+    if (source === "fresh" && !cmp.fresh) {
+      const res = await fetch("compare_fresh.json");
+      if (!res.ok) throw new Error("could not fetch compare_fresh.json (HTTP " + res.status + ")");
+      cmp.fresh = await res.json();
+    }
+    applySource(source);
+  } catch (err) {
+    console.error(err);
+    $("cmp-source").value = cmp.source;
+    const box = $("cmp-error");
+    box.hidden = false;
+    box.textContent = "The comparison data could not be loaded: " + (err && err.message ? err.message : err);
+  }
+}
+
 async function initCompare() {
   if (cmp || cmpLoading) return;
   cmpLoading = true;
@@ -274,13 +335,11 @@ async function initCompare() {
     const res = await fetch("compare_examples.json");
     if (!res.ok) throw new Error("could not fetch compare_examples.json (HTTP " + res.status + ")");
     const data = await res.json();
-    cmp = { data, shown: [], current: null };
-    $("cmp-count").textContent = String(data.notes.length);
+    cmp = { data, frozen: data, fresh: null, shown: [], current: null, source: "frozen" };
     fillSelect($("cmp-set"), [["all", "All sets"], ...data.sets.map((s) => [s, s])]);
-    const langs = [...new Set(data.notes.map((n) => n.lang))].sort();
-    fillSelect($("cmp-lang"), [["all", "All languages"], ...langs.map((l) => [l, l])]);
     for (const id of ["cmp-set", "cmp-lang", "cmp-diff"]) $(id).addEventListener("change", renderList);
-    renderList();
+    $("cmp-source").addEventListener("change", () => switchSource($("cmp-source").value));
+    applySource("frozen");
   } catch (err) {
     console.error(err);
     const box = $("cmp-error");

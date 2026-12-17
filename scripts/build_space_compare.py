@@ -18,6 +18,13 @@ Selection (deterministic, no random numbers):
   * a small language-balanced sample where both are right.
 "Disagree" means the two models end with a different decision (status or date).
 
+A second file, space/compare_fresh.json, holds the "Fresh notes (made after training)" set: the 216
+notes in runs/tmp_bench/fresh.jsonl read by three models (untrained 4B, Rihai-479 run 1, untrained
+Qwen3.5-27B with the rule in the prompt). It keeps every note where at least one model is wrong plus a
+few where all three are right. Decisions come from score_item and are asserted equal to the
+scores/per_item.jsonl files (p_status, p_correct, p_date_ok); the one-line summary is computed from
+those files and asserted to be 71.3 / 91.2 / 99.5 percent.
+
 Run: uv run --offline python scripts/build_space_compare.py
 """
 
@@ -39,6 +46,7 @@ BENCH_DIR = ROOT / "runs" / "tmp_bench"
 EVAL_DIR = ROOT / "runs" / "eval"
 RESULTS = EVAL_DIR / "final_results.json"
 OUT = ROOT / "space" / "compare_examples.json"
+OUT_FRESH = ROOT / "space" / "compare_fresh.json"
 
 UNTRAINED = ("qwen3.5-4b", "zero_shot", "untrained")
 FINAL = ("qwen3.5-4b__v2inv", "zero_shot", "v2inv_run1")
@@ -215,6 +223,102 @@ def build() -> dict[str, Any]:
     }
 
 
+BIG = ("qwen3.5-27b-gguf-q4-k-m", "rule_in_prompt", "big27_rule")
+FRESH_BOTH_RIGHT = 8
+# Right-decision counts and percentages the one-line summary may show (checked at build time).
+FRESH_EXPECTED = {"untrained": (154, 71.3), "big": (197, 91.2), "final": (215, 99.5)}
+
+
+def _per_item(model: tuple[str, str, str], eval_dir: Path) -> dict[str, dict[str, Any]]:
+    folder, decoding, _name = model
+    path = eval_dir / folder / decoding / "fresh" / "scores" / "per_item.jsonl"
+    return {r["id"]: r for r in read_jsonl(path)}
+
+
+def build_fresh(engine=None, bench_dir: Path = BENCH_DIR, eval_dir: Path = EVAL_DIR) -> dict[str, Any]:
+    """The "Fresh notes (made after training)" set: every note where any of 3 models is wrong, plus a few right ones."""
+    engine = engine or default_engine()
+    bench = read_jsonl(bench_dir / "fresh.jsonl")
+    models = {"untrained": UNTRAINED, "final": FINAL, "big": BIG}
+    raw = {}
+    items = {}
+    for key, model in models.items():
+        folder, decoding, _name = model
+        path = eval_dir / folder / decoding / "fresh" / "predictions.jsonl"
+        raw[key] = {p["id"]: p.get("raw") for p in read_jsonl(path)}
+        items[key] = _per_item(model, eval_dir)
+    entries = []
+    for row in bench:
+        e = {k: model_entry(row, raw[k].get(row["id"]), engine) for k in models}
+        for k in models:  # the badge is the scorer's own p_correct, never recomputed here
+            it = items[k][row["id"]]
+            assert (e[k]["status"], e[k]["right"], e[k]["date_ok"]) == (
+                it["p_status"],
+                bool(it["p_correct"]),
+                bool(it["p_date_ok"]),
+            ), (k, row["id"])
+        entries.append((row, e))
+
+    n = len(bench)
+    totals: dict[str, Any] = {"n": n}
+    for k, (count, pct) in FRESH_EXPECTED.items():
+        right = sum(1 for it in items[k].values() if it["p_correct"])
+        assert len(items[k]) == n
+        got = round(100 * right / n, 1)
+        assert (right, got) == (count, pct), f"fresh summary mismatch for {k}: {right} ({got}%)"
+        totals[k + "_right"] = right
+        totals[k + "_pct"] = got
+    summary = (
+        f"{n} notes written by Adaption after training. Right decisions: untrained 4B "
+        f"{totals['untrained_pct']:.1f}%, untrained 27B with the rule {totals['big_pct']:.1f}%, "
+        f"Rihai-479 {totals['final_pct']:.1f}%."
+    )
+
+    wrong = [x for x in entries if not all(x[1][k]["right"] for k in models)]
+    right_all = [x for x in entries if all(x[1][k]["right"] for k in models)]
+    keyed = {x[0]["id"]: x for x in right_all}
+    picked = [keyed[r["id"]] for r in _round_robin([x[0] for x in right_all], FRESH_BOTH_RIGHT)]
+    chosen = sorted(wrong + picked, key=lambda x: x[0]["id"])
+    notes = []
+    for row, e in chosen:
+        decisions = {(e[k]["status"], e[k]["eligible_from"]) for k in models}
+        notes.append(
+            {
+                "id": row["id"],
+                "set": "fresh",
+                "lang": LANG_NAMES[row["lang"]],
+                "style": row.get("style"),
+                "note": row["text"],
+                "key": {
+                    "status": row["verdict"]["status"],
+                    "status_title": STATUS_TITLE[Status(row["verdict"]["status"])],
+                    "eligible_from": row["verdict"]["eligible_from"],
+                    "eligible_from_text": _date(row["verdict"]["eligible_from"]),
+                    "facts": gold_facts(row),
+                },
+                "untrained": e["untrained"],
+                "big": e["big"],
+                "final": e["final"],
+                "disagree": len(decisions) > 1,
+            }
+        )
+    return {
+        "about": (
+            "Synthetic notes written by Adaption after training, so no model had seen them. "
+            "Every note where at least one of the three models is wrong is shown, plus a few where "
+            "all three are right. The same rule engine turns each model's facts into a decision."
+        ),
+        "models": {
+            "untrained": "Untrained Qwen3.5-4B",
+            "big": "Untrained Qwen3.5-27B, rule in the prompt",
+            "final": "Rihai-479 (final model, run 1)",
+        },
+        "summary": summary,
+        "totals": totals,
+        "notes": notes,
+    }
+
+
 def main() -> None:
     data = build()
     text = json.dumps(data, ensure_ascii=False, separators=(",", ":")) + "\n"
@@ -225,6 +329,11 @@ def main() -> None:
     for split in SETS:
         sub = [x for x in data["notes"] if x["set"] == split]
         print(f"  {split}: {len(sub)} notes, {sum(1 for x in sub if x['disagree'])} disagree")
+    fresh = build_fresh()
+    ftext = json.dumps(fresh, ensure_ascii=False, separators=(",", ":")) + "\n"
+    OUT_FRESH.write_text(ftext, encoding="utf-8", newline="\n")
+    print(f"wrote {OUT_FRESH}: {len(fresh['notes'])} notes, {len(ftext.encode('utf-8'))} bytes")
+    print(fresh["summary"])
 
 
 if __name__ == "__main__":

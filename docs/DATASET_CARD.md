@@ -20,7 +20,7 @@ It is built for the model `abhi-0404/rihai-479-qwen3.5-4b` (docs/MODEL_CARD.md) 
 | This dataset on Kaggle | https://www.kaggle.com/datasets/abhi040404/rihaibench-479 |
 | Code, tests, scoring scripts | https://github.com/abhi-0404/rihai-479 |
 | Kaggle notebook (runs on a free T4) | https://www.kaggle.com/code/abhi040404/rihai-479-demo |
-| Verify every number (Kaggle, CPU, 84 s, recomputes all 1,659 published numbers) | https://www.kaggle.com/code/abhi040404/rihai-479-verify-every-number |
+| Verify every number (Kaggle, CPU, 84 s, recomputes all 1,659 main-result numbers) | https://www.kaggle.com/code/abhi040404/rihai-479-verify-every-number |
 | Live demo in the browser (rule engine, worked examples, no install) | https://huggingface.co/spaces/abhi-0404/rihai-479 |
 | Demo video (2.5 min) | https://huggingface.co/abhi-0404/rihai-479-qwen3.5-4b/resolve/main/demo/rihai479_demo.mp4 |
 
@@ -114,6 +114,7 @@ The size of the problem, from public sources:
 - **Invent a Dataset:** 4,500 hard, story-like notes with their facts as JSON (450 credits), audited by `scripts/audit_invent.py`, labelled by our rule engine (section "Invent a Dataset: the hard notes").
 - **AutoScientist:** every model was fine-tuned on the platform (Qwen3.5-4B, 2B and 9B; LoRA). The final model is run `742cd7a6` on the final training file with a pinned recipe (rank 32, learning rate 1e-4, 3 epochs); its two repeats are `a8edf55a` and `66d4e9bb`. AutoScientist was used as a controlled experiment tool: same recipe, different data, repeats, and held-out scoring outside the platform.
 - **Visualize:** found that the training data has no jail-register shorthand (u/s, DOA, JC, PS: 0 of 14,518 rows), while the final model misses notes written that way most often (17.2% against 9.4%; 30 of 174 notes against 17 of 180). This is the main gap for the next version of the data. A tested stopgap: writing these out in full before the model reads a note (no retraining) lifts the hardest notes in all three training runs (80.7% to 86.0%, 82.5% to 86.8%, 80.7% to 85.1%; 17 notes gained, 1 lost) and leaves core at 98.9%.
+- **Fresh test (after training):** On 17 Dec, after all training, Adaption Invent a Dataset wrote 400 new notes in real-world formats (jail register entries with u/s, DOA, JC and PS, remand-order snippets, legal-aid lawyer diaries, family messages; English, Hindi and Roman Hindi; 40 credits). We kept 216: every offence section is in our tables, no 13-gram overlap with any training or test file, and a second, blind reading of each note had to agree with the generator's facts (75 disagreements dropped, so the most ambiguous notes are not in this set). Labels come from our rule engine. Untrained 4B: 71.3% right; Rihai-479: 99.5%, 100.0% and 99.5% (runs 1 to 3), +28.2 points for run 1 (95% interval +22.2 to +34.3; 61 notes fixed, 0 broken; p = 9e-19). An untrained Qwen3.5-27B with the full rule in the prompt reaches 91.2%. Only 10 of the 216 are eligible now, so this set tests reading the facts more than the rare eligible-now case. File: `fresh/fresh.jsonl`.
 - **Our additions:** a deterministic round-trip filter that re-extracts the facts from every rewrite and drops any row whose facts changed, and exact rule-engine labels, so no label depends on a language model.
 
 ## Final training file

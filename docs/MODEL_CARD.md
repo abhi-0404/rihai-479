@@ -182,14 +182,15 @@ model-index:
 
 ![Wrong bail decisions on the 700 frozen test notes: untrained 17.1%, prompts and 9B 12.0-18.1%, untrained 27B with rule 2.1%, Rihai-479 1.1-2.1%](https://huggingface.co/abhi-0404/rihai-479-qwen3.5-4b/resolve/main/assets/headline_core.png)
 
-**Try it:** [Demo video, 2.5 min](https://huggingface.co/abhi-0404/rihai-479-qwen3.5-4b/resolve/main/demo/rihai479_demo.mp4) | [Browser demo (Space)](https://huggingface.co/spaces/abhi-0404/rihai-479) | [Kaggle notebook](https://www.kaggle.com/code/abhi040404/rihai-479-demo) (T4 run on 15 Dec, 50 development notes: Rihai-479 right on 50, untrained 4B right on 41) | [Verify every number](https://www.kaggle.com/code/abhi040404/rihai-479-verify-every-number) (Kaggle, CPU, 84 s: all 1,659 published numbers recomputed and checked)
+**Try it:** [Demo video, 2.5 min](https://huggingface.co/abhi-0404/rihai-479-qwen3.5-4b/resolve/main/demo/rihai479_demo.mp4) | [Browser demo (Space)](https://huggingface.co/spaces/abhi-0404/rihai-479) | [Kaggle notebook](https://www.kaggle.com/code/abhi040404/rihai-479-demo) (T4 run on 15 Dec, 50 development notes: Rihai-479 right on 50, untrained 4B right on 41) | [Verify every number](https://www.kaggle.com/code/abhi040404/rihai-479-verify-every-number) (Kaggle, CPU, 84 s: all 1,659 numbers in the main results recomputed and checked; the 17 Dec fresh test ships its raw answers and check commands)
 
 **At a glance**
-- Level with an untrained model about 7 times larger (Qwen3.5-27B, 4-bit, full rule in the prompt: 97.9%) on the same 700 frozen notes; on the 114 hardest notes the 27B still reads better (98.2% against 80.7%).
+- Level with an untrained model about 7 times larger (Qwen3.5-27B, 4-bit, full rule in the prompt: 97.9%) on the same 700 frozen notes, and ahead of it on 216 fresh real-world-format notes (99.5% against 91.2%); on the 114 hardest notes the 27B still reads better (98.2% against 80.7%).
 - Fairness: changing only the person's name changes the decision on 0.5% of notes (untrained 6.5%).
 - Marathi, never seen in training: 87.5% to 100% in all three runs.
+- Fresh notes written after training in real-world formats (216, jail register, remand orders): 71.3% untrained, 99.5% / 100.0% / 99.5% in the three runs, ahead of the untrained 27B with the rule (91.2%) (see "Fresh notes" below).
 - Adaption: Adaptive Data (Blueprint rewrite with a fact check, Invent a Dataset), AutoScientist (20+ controlled runs, final recipe repeated three times), Visualize (found the training data has no jail-register shorthand; see "How Visualize was used").
-- Checkable: a public Kaggle notebook recomputes all 1,659 published numbers on a CPU.
+- Checkable: a public Kaggle notebook recomputes all 1,659 numbers in the main results on a CPU; the 17 Dec fresh test ships its raw answers and check commands.
 
 Rihai-479 reads one undertrial prisoner's case note (English, Hindi in Devanagari, or Hindi typed in
 Roman letters) and writes down the legal facts as strict JSON: which offences are charged, when
@@ -235,7 +236,7 @@ model was trained with Adaption AutoScientist.
 
 Gain is Rihai-479 run 1 minus the untrained 4B on the same notes, with the 95% interval from resampling the notes and the exact McNemar test (`docs/assets/final_tables.md`, section "Paired comparison"). An interval that includes zero means the gain could be chance.
 
-**How it compares with bigger models.** On the 700 frozen core notes the trained 4B (98.9 / 98.4 / 97.9%, three runs) is level with an untrained Qwen3.5-27B, about 7 times larger, given the full rule in the prompt (97.9%), and above every other baseline we ran, including the untrained 9B (88.0% at best). On the 114 hardest notes the 27B still reads better (98.2% against 80.7%): the gap the next version must close. Full comparison with intervals in the results section below.
+**How it compares with bigger models.** On the 700 frozen core notes the trained 4B (98.9 / 98.4 / 97.9%, three runs) is level with an untrained Qwen3.5-27B, about 7 times larger, given the full rule in the prompt (97.9%), and above every other baseline we ran, including the untrained 9B (88.0% at best). On 216 fresh notes written after training in real-world formats (jail register, remand orders), the 4B is ahead of the same 27B in all three runs (99.5 / 100.0 / 99.5% against 91.2%; run 1 +8.3 points, 95% interval +4.6 to +12.0, p = 4e-5). On the 114 hardest notes the 27B still reads better (98.2% against 80.7%): the gap the next version must close. Full comparison with intervals in the results section below.
 
 This is a screening aid, not legal advice. A lawyer or the District Legal Services Authority must
 confirm every result.
@@ -420,6 +421,20 @@ written by a language model.
   (the four-language variant helped translated notes but hurt messy notes).
 - Final training file: 14,518 rows = 10,500 (8,759 rewritten plus 1,741 template) + 4,018 invented.
 
+**Credit ledger** (every call is logged in `runs/credits.csv`; credits as quoted by the platform before each call):
+
+| Step | Credits | Used in the final model? |
+|---|---|---|
+| Blueprint rewrite, two 500-row probes | 10 | No: tests of the Blueprint |
+| Blueprint rewrite, 10,500 rows (two Blueprint versions) | 210 | Yes: 8,759 rewrites kept after the fact check |
+| Narrative rewrite, 500-row probe and 5,000 rows | 55 | No: experiment |
+| Invent a Dataset, 200-row probe and 4,500 hard notes | 470 | Yes: 4,018 kept after the audit |
+| Invent a Dataset, 400 fresh test notes (17 Dec, after training) | 40 | No: test only (216 kept) |
+| Translate, 3,000 notes into Marathi | 30 | No: Marathi stays a never-trained test language |
+| Translate, 10,500 notes into four languages, plus the dev set | 432 | No: the four-language variant hurt messy notes |
+| AutoScientist, 25 training runs | 0 (no credit cost logged) | Yes: final run and its two repeats |
+| **Total** | **1,247** | |
+
 **AutoScientist (training).** Each run used Qwen3.5-4B with supervised fine-tuning (LoRA). Win rate is
 Adaption's own comparison against the base model, target 0.70.
 
@@ -438,6 +453,12 @@ The search found LoRA rank 32, alpha 64, learning rate 1e-4, 3 epochs; later run
 so the data was the only thing that changed. Experiments
 tried and not chosen: a narrative-style rewrite, a four-language model, a 2B and a 9B model, and two
 preference-training (DPO) runs.
+
+### Fresh notes
+
+**Fresh notes, made after training.** On 17 Dec, after all training, Adaption Invent a Dataset wrote 400 new notes in real-world formats (jail register entries with u/s, DOA, JC and PS, remand-order snippets, legal-aid lawyer diaries, family messages; English, Hindi and Roman Hindi; 40 credits). We kept 216: every offence section is in our tables, no 13-gram overlap with any training or test file, and a second, blind reading of each note had to agree with the generator's facts (75 disagreements dropped, so the most ambiguous notes are not in this set). Labels come from our rule engine. Untrained 4B: 71.3% right; Rihai-479: 99.5%, 100.0% and 99.5% (runs 1 to 3), +28.2 points for run 1 (95% interval +22.2 to +34.3; 61 notes fixed, 0 broken; p = 9e-19). An untrained Qwen3.5-27B, about 7 times larger, given the full rule in the prompt, reaches 91.2% on the same notes: Rihai-479 is ahead in all three runs (run 1 +8.3 points, 95% interval +4.6 to +12.0; 19 notes right only for Rihai-479, 1 only for the 27B; p = 4e-5). An untrained Qwen3.5-9B reaches 91.7% (90.3% with worked examples in the prompt); Rihai-479 run 1 is ahead by +7.9 points (95% interval +4.2 to +12.0; p = 8e-5). Safety: the untrained 4B showed 7 people charged with a life-or-death offence (excluded by law) as eligible; Rihai-479 did that 0 times in all three runs, and wrongly said "eligible now" once in 648 answers (run 3). The 216 notes, every model's raw answers and the commands to recompute these numbers: [rihaibench-479/fresh](https://huggingface.co/datasets/abhi-0404/rihaibench-479/tree/main/fresh). Only 10 of the 216 are eligible now, so this set tests reading the facts more than the rare eligible-now case.
+
+**Messy typing and scan errors.** We added typos, dropped or doubled letters, case changes, lost punctuation and line breaks to the 700 frozen core notes (about 5% of words changed; rebuild the exact notes with `scripts/make_noisy_bench.py`, seed 479). Dates, numbers and section numbers stay exact, so the right answers do not change; 14 notes where a date written in words was touched were left out, leaving 686. Right decisions with the noise: untrained 4B 80.2%, Rihai-479 96.4%, 95.9% and 95.2% (runs 1 to 3); on the same 686 notes without noise: 83.4% and 99.0%, 98.5%, 98.0%. The noise costs both models about 3 points, and the trained model keeps its lead (run 1 +16.2 points, 95% interval +13.3 to +19.1; p = 8e-28).
 
 ### How Visualize was used
 
@@ -535,7 +556,7 @@ uv run --offline rihai bench verify                            # frozen benchmar
 uv run --offline python scripts/build_invent_train.py          # label the invented notes with the rule engine
 uv run --offline python scripts/week2_runs.py launch v2inv     # AutoScientist run (pinned recipe; free)
 uv run --offline rihai kaggle export --adapter v2inv --model Qwen/Qwen3.5-4B --name 4b-v2inv
-uv run --offline python scripts/final_results.py               # every number in this card
+uv run --offline python scripts/final_results.py               # every number in the main results (the 17 Dec fresh, noise and abbreviation tests have their own files)
 uv run --offline python scripts/build_model_release.py         # builds this folder
 ```
 

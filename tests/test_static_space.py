@@ -267,6 +267,43 @@ def test_compare_builder_decisions_match_the_scorer():
     assert len(chosen) == script.CAP_FIXES["marathi"] + script.CAP_BOTH_RIGHT["marathi"]
 
 
+def test_fresh_compare_file_and_summary():
+    fresh = json.loads((STATIC / "compare_fresh.json").read_text(encoding="utf-8"))
+    assert (STATIC / "compare_fresh.json").read_bytes() == (ROOT / "space" / "compare_fresh.json").read_bytes()
+    assert fresh["summary"] == (
+        "216 notes written by Adaption after training. Right decisions: untrained 4B 71.3%, "
+        "untrained 27B with the rule 91.2%, Rihai-479 99.5%."
+    )
+    t = fresh["totals"]
+    assert (t["n"], t["untrained_right"], t["big_right"], t["final_right"]) == (216, 154, 197, 215)
+    assert (t["untrained_pct"], t["big_pct"], t["final_pct"]) == (71.3, 91.2, 99.5)
+    notes = fresh["notes"]
+    assert len({n["id"] for n in notes}) == len(notes)
+    wrong = [n for n in notes if not all(n[k]["right"] for k in ("untrained", "big", "final"))]
+    assert len(wrong) == 78 and 5 <= len(notes) - len(wrong) <= 12
+    assert sum(1 for n in notes if not n["untrained"]["right"]) == 216 - 154
+    assert sum(1 for n in notes if not n["big"]["right"]) == 216 - 197
+    assert sum(1 for n in notes if not n["final"]["right"]) == 216 - 215
+    for n in notes:
+        assert n["note"].strip() and n["key"]["status_title"]
+        for k in ("untrained", "big", "final"):
+            assert n[k]["right"] == (n[k]["status"] == n["key"]["status"])
+    html = (STATIC / "index.html").read_text(encoding="utf-8")
+    js = (STATIC / "main.js").read_text(encoding="utf-8")
+    assert 'id="cmp-source"' in html and "Fresh notes (made after training)" in html
+    assert 'fetch("compare_fresh.json")' in js
+    for path in (ROOT / "space" / "compare_fresh.json", STATIC / "main.js", STATIC / "style.css", STATIC / "index.html"):
+        text = path.read_text(encoding="utf-8")
+        assert "\u2014" not in text and "\u2013" not in text, path.name
+
+
+@needs_runs
+def test_fresh_builder_reproduces_the_committed_data():
+    script = _load_compare_script()
+    built = script.build_fresh()
+    assert built == json.loads((STATIC / "compare_fresh.json").read_text(encoding="utf-8"))
+
+
 def test_round_robin_balances_languages():
     script = _load_compare_script()
     rows = [{"id": f"{lang}-{i}", "lang": lang} for lang in ("hi", "en", "hi-Latn") for i in range(5)]

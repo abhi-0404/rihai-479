@@ -36,6 +36,18 @@ FACT_PERCENTS = {
     50.8,  # the same after the rewrite
     13.3,  # Visualize: 47 of 354 hardest test notes missed (runs/visualize/final_model_mistakes.csv)
     26.9,  # Visualize: jail welfare officer's list entries missed, 14 of 52
+    80.2,  # Noisy core (686 notes): untrained 4B
+    96.4,  # Noisy core: run 1
+    95.9,  # Noisy core: run 2
+    95.2,  # Noisy core: run 3
+    83.4,  # Same 686 notes without noise: untrained 4B
+    99.0,  # Same 686 notes without noise: run 1
+    98.5,  # Same 686 notes without noise: run 2
+    98.0,  # Same 686 notes without noise: run 3
+    91.7,  # Untrained 9B on the fresh notes, zero-shot, 198 of 216
+    90.3,  # Untrained 9B on the fresh notes, worked examples, 195 of 216
+    91.2,  # Untrained 27B with the rule on the fresh notes, 197 of 216
+    71.3,  # Fresh notes made after training (runs/tmp_bench/fresh.jsonl): untrained 4B, 154 of 216
     17.2,  # Visualize: notes with u/s, DOA, JC or PS missed, 30 of 174
     9.4,  # Visualize: the same notes without them, 17 of 180
 }

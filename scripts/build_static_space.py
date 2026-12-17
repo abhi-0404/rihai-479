@@ -3,7 +3,7 @@
 Copies space/app.py, space/plain_language.py (if present), space/examples.json and space/rihai_rules/
 (no __pycache__, no .pyc) into space_static/py/ and writes space_static/py/manifest.json, a sorted
 list of every file under py/ (including the hand-written web_bridge.py) so index.html can fetch them.
-Also copies space/compare_examples.json (data of the "Compare on test notes" tab, built by
+Also copies space/compare_examples.json and space/compare_fresh.json (data of the "Compare on test notes" tab, built by
 scripts/build_space_compare.py) next to index.html: the page fetches it, Python never loads it.
 
 Safe to run again: the copied files are replaced, web_bridge.py is never touched.
@@ -24,7 +24,7 @@ DEST = ROOT / "space_static" / "py"
 FILES = ["app.py", "plain_language.py", "examples.json"]
 TREES = ["rihai_rules"]
 # Plain data files for the page itself (copied next to index.html, not into py/, not in the manifest).
-PAGE_FILES = ["compare_examples.json"]
+PAGE_FILES = ["compare_examples.json", "compare_fresh.json"]
 # Never listed in the manifest (the manifest itself).
 SKIP_IN_MANIFEST = {"manifest.json"}
 

@@ -295,7 +295,9 @@ def state_of_the_art(res: dict[str, Any]) -> str:
         '**How it compares with bigger models.** On the 700 frozen core notes the trained 4B (98.9 '
         '/ 98.4 / 97.9%, three runs) is level with an untrained Qwen3.5-27B, about 7 times larger, '
         'given the full rule in the prompt (97.9%), and above every other baseline we ran, includin'
-        'g the untrained 9B (88.0% at best). On the 114 hardest notes the 27B still reads better (9'
+        'g the untrained 9B (88.0% at best).'
+        ' On 216 fresh notes written after training in real-world formats (jail register, remand orders), the 4B is ahead of the same 27B in all three runs (99.5 / 100.0 / 99.5% against 91.2%; run 1 +8.3 points, 95% interval +4.6 to +12.0, p = 4e-5).'
+        ' On the 114 hardest notes the 27B still reads better (9'
         '8.2% against 80.7%): the gap the next version must close. Full comparison with intervals i'
         'n the results section below.'
     )

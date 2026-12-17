@@ -77,13 +77,20 @@
       <p id="compare-help">Browse frozen test notes and see how the untrained Qwen3.5-4B and Rihai-479
       (the final model, run 1) each read them. Both are scored the same way: the facts the model
       read go to the same rule engine, and its decision is compared with the answer key.</p>
-      <p class="muted">These are synthetic benchmark notes written for this project: no real
+      <p class="muted" id="cmp-about">These are synthetic benchmark notes written for this project: no real
       person appears in them. This is a hand-picked sample of <span id="cmp-count">65</span> notes,
       so it is not the score; the totals below are the score.</p>
       <div id="cmp-totals" class="totals" aria-live="polite"></div>
       <div id="cmp-error" class="status error" role="alert" hidden></div>
+      <div class="cmp-source">
+        <label for="cmp-source">Which notes</label>
+        <select id="cmp-source">
+          <option value="frozen">Frozen test notes (untrained model against Rihai-479)</option>
+          <option value="fresh">Fresh notes (made after training)</option>
+        </select>
+      </div>
       <div class="cmp-filters">
-        <div>
+        <div id="cmp-set-wrap">
           <label for="cmp-set">Test set</label>
           <select id="cmp-set"></select>
         </div>

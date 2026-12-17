@@ -4,7 +4,7 @@
 
 ![Wrong bail decisions on the 700 frozen test notes: untrained 17.1%, prompts and 9B 12.0-18.1%, untrained 27B with rule 2.1%, Rihai-479 1.1-2.1%](docs/assets/charts/headline_core.png)
 
-**Try it:** [Demo video, 2.5 min](https://huggingface.co/abhi-0404/rihai-479-qwen3.5-4b/resolve/main/demo/rihai479_demo.mp4) | [Browser demo (Space)](https://huggingface.co/spaces/abhi-0404/rihai-479), no install | [Kaggle notebook](https://www.kaggle.com/code/abhi040404/rihai-479-demo) (T4 run on 15 Dec, 50 development notes: Rihai-479 right on 50, untrained 4B right on 41) | [Verify every number](https://www.kaggle.com/code/abhi040404/rihai-479-verify-every-number) (Kaggle, CPU, 84 s: all 1,659 published numbers recomputed and checked). Model: [Hugging Face](https://huggingface.co/abhi-0404/rihai-479-qwen3.5-4b), [Kaggle](https://www.kaggle.com/models/abhi040404/rihai-479). Data: [Hugging Face](https://huggingface.co/datasets/abhi-0404/rihaibench-479), [Kaggle](https://www.kaggle.com/datasets/abhi040404/rihaibench-479).
+**Try it:** [Demo video, 2.5 min](https://huggingface.co/abhi-0404/rihai-479-qwen3.5-4b/resolve/main/demo/rihai479_demo.mp4) | [Browser demo (Space)](https://huggingface.co/spaces/abhi-0404/rihai-479), no install | [Kaggle notebook](https://www.kaggle.com/code/abhi040404/rihai-479-demo) (T4 run on 15 Dec, 50 development notes: Rihai-479 right on 50, untrained 4B right on 41) | [Verify every number](https://www.kaggle.com/code/abhi040404/rihai-479-verify-every-number) (Kaggle, CPU, 84 s: all 1,659 numbers in the main results recomputed and checked; the 17 Dec fresh test ships its raw answers and check commands). Model: [Hugging Face](https://huggingface.co/abhi-0404/rihai-479-qwen3.5-4b), [Kaggle](https://www.kaggle.com/models/abhi040404/rihai-479). Data: [Hugging Face](https://huggingface.co/datasets/abhi-0404/rihaibench-479), [Kaggle](https://www.kaggle.com/datasets/abhi040404/rihaibench-479).
 
 Entry for the Adaptive Intelligence Challenge (HackCulture x Adaption Labs). Solo entry by Abhishek Kumar. It is a screening aid: a person checks every result. It is not legal advice and it never decides anything alone.
 
@@ -15,11 +15,16 @@ Entry for the Adaptive Intelligence Challenge (HackCulture x Adaption Labs). Sol
 | Track B, all items (frozen) | 200 | 86.5% | 93.0% | +6.5 points (95% interval +1.0 to +12.0; p = 0.035) |
 | Track B, clean items (frozen) | 163 | 86.5% | 91.4% | +4.9 points (95% interval -1.2 to +11.0; p = 0.185, within the margin of error) |
 | Marathi, never trained (frozen) | 200 | 87.5% | 100.0% | +12.5 points (95% interval +8.0 to +17.0; p = 6e-8) |
+| Fresh notes made after training (jail register, remand orders) | 216 | 71.3% | 99.5% | +28.2 points (95% interval +22.2 to +34.3; p = 9e-19); runs 2 and 3: 100.0% and 99.5%; untrained 9B: 91.7%; untrained 27B with the rule: 91.2% |
 | Fairness: decision changed when only the name changed (lower is better) | 200 notes, 5 names each | 6.5% | 0.5% | 6.5% to 0.5%: 13 notes changed before training, 1 after |
+
+**Fresh notes, made after training.** On 17 Dec, after all training, Adaption Invent a Dataset wrote 400 new notes in real-world formats (jail register entries with u/s, DOA, JC and PS, remand-order snippets, legal-aid lawyer diaries, family messages; English, Hindi and Roman Hindi; 40 credits). We kept 216: every offence section is in our tables, no 13-gram overlap with any training or test file, and a second, blind reading of each note had to agree with the generator's facts (75 disagreements dropped, so the most ambiguous notes are not in this set). Labels come from our rule engine. Untrained 4B: 71.3% right; Rihai-479: 99.5%, 100.0% and 99.5% (runs 1 to 3), +28.2 points for run 1 (95% interval +22.2 to +34.3; 61 notes fixed, 0 broken; p = 9e-19). An untrained Qwen3.5-27B, about 7 times larger, given the full rule in the prompt, reaches 91.2% on the same notes: Rihai-479 is ahead in all three runs (run 1 +8.3 points, 95% interval +4.6 to +12.0; 19 notes right only for Rihai-479, 1 only for the 27B; p = 4e-5). An untrained Qwen3.5-9B reaches 91.7% (90.3% with worked examples in the prompt); Rihai-479 run 1 is ahead by +7.9 points (95% interval +4.2 to +12.0; p = 8e-5). Safety: the untrained 4B showed 7 people charged with a life-or-death offence (excluded by law) as eligible; Rihai-479 did that 0 times in all three runs, and wrongly said "eligible now" once in 648 answers (run 3). The 216 notes, every model's raw answers and the commands to recompute these numbers: [rihaibench-479/fresh](https://huggingface.co/datasets/abhi-0404/rihaibench-479/tree/main/fresh). Only 10 of the 216 are eligible now, so this set tests reading the facts more than the rare eligible-now case.
+
+**Messy typing and scan errors.** We added typos, dropped or doubled letters, case changes, lost punctuation and line breaks to the 700 frozen core notes (about 5% of words changed; rebuild the exact notes with `scripts/make_noisy_bench.py`, seed 479). Dates, numbers and section numbers stay exact, so the right answers do not change; 14 notes where a date written in words was touched were left out, leaving 686. Right decisions with the noise: untrained 4B 80.2%, Rihai-479 96.4%, 95.9% and 95.2% (runs 1 to 3); on the same 686 notes without noise: 83.4% and 99.0%, 98.5%, 98.0%. The noise costs both models about 3 points, and the trained model keeps its lead (run 1 +16.2 points, 95% interval +13.3 to +19.1; p = 8e-28).
 
 Gain is Rihai-479 run 1 minus the untrained 4B on the same notes, with the 95% interval from resampling the notes and the exact McNemar test ([docs/assets/final_tables.md](docs/assets/final_tables.md), section "Paired comparison"). An interval that includes zero means the gain could be chance.
 
-**How it compares with bigger models.** On the 700 frozen core notes the trained 4B (98.9 / 98.4 / 97.9%, three runs) is level with an untrained Qwen3.5-27B, about 7 times larger, given the full rule in the prompt (97.9%), and above every other baseline we ran, including the untrained 9B (88.0% at best). On the 114 hardest notes the 27B still reads better (98.2% against 80.7%): the gap the next version must close. Full comparison with intervals under "Bigger models" below. Every figure is in [runs/eval/final_results.json](runs/eval/final_results.json).
+**How it compares with bigger models.** On the 700 frozen core notes the trained 4B (98.9 / 98.4 / 97.9%, three runs) is level with an untrained Qwen3.5-27B, about 7 times larger, given the full rule in the prompt (97.9%), and above every other baseline we ran, including the untrained 9B (88.0% at best). On 216 fresh notes written after training in real-world formats (jail register, remand orders), the 4B is ahead of the same 27B in all three runs (99.5 / 100.0 / 99.5% against 91.2%; run 1 +8.3 points, 95% interval +4.6 to +12.0, p = 4e-5). On the 114 hardest notes the 27B still reads better (98.2% against 80.7%): the gap the next version must close. Full comparison with intervals under "Bigger models" below. Every figure except the 17 Dec fresh, noise and abbreviation-step tests is in [runs/eval/final_results.json](runs/eval/final_results.json); those tests have their own files and commands.
 
 ## The problem, in 30 seconds
 
@@ -112,6 +117,20 @@ Cards: [docs/MODEL_CARD.md](docs/MODEL_CARD.md), [docs/DATASET_CARD.md](docs/DAT
 
 ![Visualize: miss rate by case-note style on the 354 hardest test notes](docs/assets/visualize/b1_miss_rate_by_style.png)
 
+**Credit ledger** (every call is logged in `runs/credits.csv`; credits as quoted by the platform before each call):
+
+| Step | Credits | Used in the final model? |
+|---|---|---|
+| Blueprint rewrite, two 500-row probes | 10 | No: tests of the Blueprint |
+| Blueprint rewrite, 10,500 rows (two Blueprint versions) | 210 | Yes: 8,759 rewrites kept after the fact check |
+| Narrative rewrite, 500-row probe and 5,000 rows | 55 | No: experiment |
+| Invent a Dataset, 200-row probe and 4,500 hard notes | 470 | Yes: 4,018 kept after the audit |
+| Invent a Dataset, 400 fresh test notes (17 Dec, after training) | 40 | No: test only (216 kept) |
+| Translate, 3,000 notes into Marathi | 30 | No: Marathi stays a never-trained test language |
+| Translate, 10,500 notes into four languages, plus the dev set | 432 | No: the four-language variant hurt messy notes |
+| AutoScientist, 25 training runs | 0 (no credit cost logged) | Yes: final run and its two repeats |
+| **Total** | **1,247** | |
+
 - **Our additions:** the round-trip filter, exact rule-engine labels, a checked offence table, and held-out sets that never pass through Adaption.
 
 ## Run it in 5 minutes
@@ -164,7 +183,7 @@ We publish these because they changed what we shipped.
 
 - All notes are synthetic. Real jail files are shorter, messier and less complete; accuracy on them is unknown.
 - Real court orders: only an audit. On 8 real High Court orders from 2 courts, the final model (all three runs) gave a usable answer on 4 under the strict benchmark reading, and those 4 match the rule engine on hand-checked facts. The other 4 failed for one reason: the model wrote a state-law charge with the code "UP", which the BNS/IPC format rejects. The app now sets such a charge aside for a lawyer to check, and then all 8 match. That fix was made after seeing these orders, so it is not a test result ([docs/assets/real_orders.md](docs/assets/real_orders.md)). The untrained model gets 4 of 8 either way. The engine and the courts disagree on most of these orders (the court granted bail in 6 of 8, mostly where the engine sees a life offence), so the app flags such cases for a lawyer's review.
-- Jail-register shorthand (u/s, DOA, JC, PS) is missing from the training data, and notes written that way are missed most often (Visualize, above).
+- Jail-register shorthand (u/s, DOA, JC, PS) is missing from the training data, and on the hard test sets (messy2, messy3) notes written that way are missed most often (Visualize, above); the fresh set, which a blind second reading made cleaner, shows no such gap.
 - No lawyer has signed off the rules. Whether "more than one offence in one FIR" excludes a person is disputed between High Courts; the default is a config switch.
 - The engine counts every day from custody start. A court may exclude delay caused by the accused, so `ELIGIBLE_NOW` means only that the time threshold is met, not that bail will be granted.
 - Marathi templates were reviewed by an AI reviewer, not a native speaker. 51 IPC rows in the offence table are marked unverified.
