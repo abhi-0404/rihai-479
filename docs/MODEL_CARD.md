@@ -184,6 +184,13 @@ model-index:
 
 **Try it:** [Demo video, 2.5 min](https://huggingface.co/abhi-0404/rihai-479-qwen3.5-4b/resolve/main/demo/rihai479_demo.mp4) | [Browser demo (Space)](https://huggingface.co/spaces/abhi-0404/rihai-479) | [Kaggle notebook](https://www.kaggle.com/code/abhi040404/rihai-479-demo) (T4 run on 15 Dec, 50 development notes: Rihai-479 right on 50, untrained 4B right on 41) | [Verify every number](https://www.kaggle.com/code/abhi040404/rihai-479-verify-every-number) (Kaggle, CPU, 84 s: all 1,659 published numbers recomputed and checked)
 
+**At a glance**
+- Level with an untrained model about 7 times larger (Qwen3.5-27B, 4-bit, full rule in the prompt: 97.9%) on the same 700 frozen notes; on the 114 hardest notes the 27B still reads better (98.2% against 80.7%).
+- Fairness: changing only the person's name changes the decision on 0.5% of notes (untrained 6.5%).
+- Marathi, never seen in training: 87.5% to 100% in all three runs.
+- Adaption: Adaptive Data (Blueprint rewrite with a fact check, Invent a Dataset), AutoScientist (20+ controlled runs, final recipe repeated three times), Visualize (found the training data has no jail-register shorthand; see "How Visualize was used").
+- Checkable: a public Kaggle notebook recomputes all 1,659 published numbers on a CPU.
+
 Rihai-479 reads one undertrial prisoner's case note (English, Hindi in Devanagari, or Hindi typed in
 Roman letters) and writes down the legal facts as strict JSON: which offences are charged, when
 custody began, whether the person was convicted before, whether another case is pending, and what
@@ -333,6 +340,8 @@ Marathi: 23 of 200 test notes share a 13-word stock sentence with the Marathi tr
 
 Full error analysis, with examples: `docs/assets/error_analysis.md` in the repository.
 
+**Which way the mistakes go.** On the 700 core notes the untrained model says "eligible now" wrongly on 16 notes and misses 40 people who are eligible now; the final model (run 1) does so on 1 and 3 notes (runs 2 and 3: 4 and 2, then 3 and 5). On the 114 hardest notes the final model never wrongly says "eligible now" (0 of 114, in all three runs); of its 22 wrong decisions there (run 1), 9 are people eligible now whom it does not flag (9 and 12 in runs 2 and 3), mostly by answering "not enough information" (7 of the 9 in run 1) ([docs/assets/error_direction.md](https://github.com/abhi-0404/rihai-479/blob/main/docs/assets/error_direction.md)).
+
 ### Other measured facts (final run 1 against untrained)
 
 | Set | Valid JSON (untrained / final run 1) | Invented law sections (untrained / final run 1) | Missing facts also listed (untrained / final run 1) |
@@ -429,6 +438,12 @@ The search found LoRA rank 32, alpha 64, learning rate 1e-4, 3 epochs; later run
 so the data was the only thing that changed. Experiments
 tried and not chosen: a narrative-style rewrite, a four-language model, a 2B and a 9B model, and two
 preference-training (DPO) runs.
+
+### How Visualize was used
+
+**Visualize.** We gave Visualize the final model's results on the 354 hardest test notes (messy2 and messy3; a miss means not right in all three training runs) and its 14,518-row training data. It showed where the model still fails: jail welfare officers' list entries miss most (14 of 52 notes, 26.9%; overall 47 of 354, 13.3%), and notes with the jail abbreviations u/s, DOA, JC or PS miss 17.2% against 9.4% without them (30 of 174 notes against 17 of 180). Asked about the training data, it found none of those abbreviations; we checked all 14,518 rows: zero. This points to a gap in the training data. What we did: we added a step that writes u/s, DOA, JC and PS out in full before the model reads a note, with no retraining ([rihai/eval/normalize.py](https://github.com/abhi-0404/rihai-479/blob/main/rihai/eval/normalize.py)). Tested on Kaggle with final run 1, right decisions on the hardest notes (messy3) rise from 80.7% to 86.0% (7 notes gained, 1 lost; paired 95% interval +0.9 to +10.5 points), messy2 from 93.3% to 94.6%, and the 700 core notes stay at 98.9% (none of them uses these abbreviations). Across both hard sets, 10 notes gained and 1 lost (exact test p 0.01). The step is not part of the release scores above, and the real fix is in the data: the next training set adds jail-register notes. Evidence: [docs/assets/visualize](https://github.com/abhi-0404/rihai-479/tree/main/docs/assets/visualize).
+
+![Visualize: miss rate by case-note style on the 354 hardest test notes](https://raw.githubusercontent.com/abhi-0404/rihai-479/main/docs/assets/visualize/b1_miss_rate_by_style.png)
 
 ## How to use
 

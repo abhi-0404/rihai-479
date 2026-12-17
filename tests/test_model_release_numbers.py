@@ -34,6 +34,10 @@ FACT_PERCENTS = {
     73.5,  # undertrials share of prisoners, NCRB Prison Statistics India 2023
     18.4,  # notes in a labelled-form layout before the Adaption rewrite (dataset card)
     50.8,  # the same after the rewrite
+    13.3,  # Visualize: 47 of 354 hardest test notes missed (runs/visualize/final_model_mistakes.csv)
+    26.9,  # Visualize: jail welfare officer's list entries missed, 14 of 52
+    17.2,  # Visualize: notes with u/s, DOA, JC or PS missed, 30 of 174
+    9.4,  # Visualize: the same notes without them, 17 of 180
 }
 
 PERCENT = re.compile(r"(\d+(?:\.\d+)?)%")
