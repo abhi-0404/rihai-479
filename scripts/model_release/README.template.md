@@ -34,6 +34,10 @@ datasets:
 
 **A 4B open model that reads messy jail case notes (English, Hindi, Hinglish; tested on Marathi too) and picks out the undertrials the law already says can be considered for bail. On our 700-note frozen test set, wrong bail decisions fall from 17.1% (untrained model) to 1.1% (final model, 98.9% right). Three separate training runs agree: 98.9 / 98.4 / 97.9%.**
 
+- **What is synthetic:** every training and test note (templates, notes rewritten or invented by a language model, agent-written for the messy sets). They look like jail records but are not real files; accuracy on real jail files is unknown.
+- **What is real:** 8 real High Court orders, an audit and not a score. The final model gave a usable answer on 4 of 8 under the strict reading, and the app's later fix (made after seeing these orders) gets all 8 ([the 8 orders](https://github.com/abhi-0404/rihai-479/blob/main/docs/assets/real_orders.md)). The court granted bail in 6 of the 8 and the rule engine disagrees with the courts on most of them, so a lawyer reviews every case.
+- **Known weakness:** on the 114 hardest notes the final model reads 81.3% right and an untrained 27B model given the full rule reads 98.2% (it reads these better). Version 1.1, retrained with jail-register notes, is in progress; the numbers on this page do not change.
+
 ![Rihai-479 results: wrong bail decisions 17.1% to 1.1% on 700 frozen test notes; fresh notes 71.3% to 99.5% (27B: 91.2%); level with a model 7 times larger, 98.9% vs 97.9%; typos and scan errors 80.2% to 96.4%; Marathi, never trained, 87.5% to 100%](https://huggingface.co/abhi-0404/rihai-479-qwen3.5-4b/resolve/main/assets/results_card.png)
 
 ![Wrong bail decisions on the 700 frozen test notes: untrained 17.1%, prompts and 9B 12.0-18.1%, untrained 27B with rule 2.1%, Rihai-479 1.1-2.1%](https://huggingface.co/abhi-0404/rihai-479-qwen3.5-4b/resolve/main/assets/headline_core.png)
@@ -106,6 +110,19 @@ superintendents to process the applications through the courts. Finding who has 
 or one-third of the maximum sentence that Section 479(1) names is slow work across many case
 files written in different languages. Section 479(1) is bail on a court order, with exceptions in
 479(2), so this tool shortlists people for a person to check; it releases no one.
+
+### What one legal-aid worker can do
+
+Every number below is already measured in this repository; the only new thing is plain arithmetic, shown in the row. The test notes are synthetic, so this shows how well the model reads notes, not how many people would be freed. The model runs offline, without a GPU.
+
+| What | Number | Where it comes from |
+|---|---|---|
+| Reading speed on a CPU machine, no GPU | median about 109 seconds per note (Q8_0 file, measured on a Kaggle CPU machine) | the "Offline use" line in [docs/MODEL_CARD.md](https://github.com/abhi-0404/rihai-479/blob/main/docs/MODEL_CARD.md) |
+| Notes one machine reads in an 8-hour day | about 264 notes (28,800 seconds divided by 109 seconds, one note at a time) | arithmetic on the row above |
+| People eligible now on the 700 core test notes, found by the final model | 222, 223 and 220 of 225 in its three runs (missed 3, 2 and 5); the untrained 4B found 185 and missed 40 | misses: [docs/assets/error_direction.md](https://github.com/abhi-0404/rihai-479/blob/main/docs/assets/error_direction.md); the 225 is the number of "eligible now" labels in [bench_frozen/core.jsonl](https://github.com/abhi-0404/rihai-479/blob/main/bench_frozen/core.jsonl) |
+| People eligible now on the 216 fresh notes, found by the final model | 10 of 10 in all three runs (missed 0); the untrained 4B found 8 and missed 2 | per-note scores in [runs/eval/qwen3.5-4b__v2inv/zero_shot/fresh/scores/per_item.jsonl](https://github.com/abhi-0404/rihai-479/blob/main/runs/eval/qwen3.5-4b__v2inv/zero_shot/fresh/scores/per_item.jsonl) (run folders `qwen3.5-4b`, `qwen3.5-4b__v2inv`, `-r2`, `-r3`); the 10 of 216 is stated in this page |
+| Eligible people the government says were identified nationally, 26 Nov 2024 | 951 identified, 334 released on bail | ETV Bharat report, linked in the GitHub README ("The problem, in 30 seconds") |
+| Machine time to read 951 notes at that speed | about 29 hours (951 times 109 seconds, 103,659 seconds) | arithmetic on the rows above |
 
 ## What it does, and what it does not do
 
