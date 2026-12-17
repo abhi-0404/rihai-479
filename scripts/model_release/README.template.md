@@ -38,12 +38,19 @@ datasets:
 
 **Try it:** [Demo video, 2.5 min](https://huggingface.co/abhi-0404/rihai-479-qwen3.5-4b/resolve/main/demo/rihai479_demo.mp4) | [Browser demo (Space)](https://huggingface.co/spaces/abhi-0404/rihai-479) | [Kaggle notebook](https://www.kaggle.com/code/abhi040404/rihai-479-demo) (T4 run on 15 Dec, 50 development notes: Rihai-479 right on 50, untrained 4B right on 41) | [Verify every number](https://www.kaggle.com/code/abhi040404/rihai-479-verify-every-number) (Kaggle, CPU, 84 s: all 1,659 numbers in the main results recomputed and checked; the 17 Dec fresh test ships its raw answers and check commands)
 
-**At a glance**
-- Level with an untrained model about 7 times larger (Qwen3.5-27B, 4-bit, full rule in the prompt: 97.9%) on the same 700 frozen notes, and ahead of it on 216 fresh real-world-format notes (99.5% against 91.2%); on the 114 hardest notes the 27B still reads better (98.2% against 80.7%).
+**Evidence at a glance** (share of right bail decisions on notes never used for training: the 700-note and Marathi sets were frozen and hashed before any training, and `rihai bench verify` checks them; the hardest notes were written after the freeze and kept out of training; the fresh notes were made after training)
+
+| Test | Notes | Untrained 4B | Rihai-479, three training runs | Larger untrained models |
+|---|---|---|---|---|
+| Frozen test set | 700 | 82.9% | 98.9% / 98.4% / 97.9% | 27B with the full rule: 97.9%; 9B: 88.0% |
+| Fresh notes in real jail formats (register entries, remand orders), made after training | 216 | 71.3% | 99.5% / 100.0% / 99.5% | 27B with the full rule: 91.2%; 9B: 91.7% |
+| Frozen test set with typos and scan errors | 686 | 80.2% | 96.4% / 95.9% / 95.2% | not run |
+| Marathi, never seen in training | 200 | 87.5% | 100.0% in all three | not run |
+| Hardest notes | 114 | 66.7% | 81.3% (mean of three) | 27B with the full rule: 98.2% (it reads these better) |
+
+- Safety: on the fresh notes the untrained 4B showed 7 people charged with a life-or-death offence (excluded by law) as eligible; Rihai-479 did that 0 times in all three runs. On the hardest notes it never wrongly says "eligible now" (0 of 114, all three runs).
 - Fairness: changing only the person's name changes the decision on 0.5% of notes (untrained 6.5%).
-- Marathi, never seen in training: 87.5% to 100% in all three runs.
-- Fresh notes written after training in real-world formats (216, jail register, remand orders): 71.3% untrained, 99.5% / 100.0% / 99.5% in the three runs, ahead of the untrained 27B with the rule (91.2%) (see "Fresh notes" below).
-- Adaption: Adaptive Data (Blueprint rewrite with a fact check, Invent a Dataset), AutoScientist (20+ controlled runs, final recipe repeated three times), Visualize (found the training data has no jail-register shorthand; see "How Visualize was used").
+- Adaption, 1,247 credits, every call logged: Adaptive Data (Blueprint rewrite with a fact check, Invent a Dataset), AutoScientist (20+ controlled runs, final recipe repeated three times), Visualize (found the training data has no jail-register shorthand u/s, DOA, JC; spelling it out lifted the hardest notes in all three runs, run 1 80.7% to 86.0%; see "How Visualize was used").
 - Checkable: a public Kaggle notebook recomputes all 1,659 numbers in the main results on a CPU; the 17 Dec fresh test ships its raw answers and check commands.
 
 Rihai-479 reads one undertrial prisoner's case note (English, Hindi in Devanagari, or Hindi typed in

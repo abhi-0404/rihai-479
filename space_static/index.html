@@ -20,7 +20,17 @@
   <div id="load-error" class="status error" role="alert" hidden></div>
 
   <div id="app" hidden>
-    <p class="headline-result"><strong>700 frozen test notes: wrong bail decisions 17.1% (untrained 4B) to 1.1% (Rihai-479).</strong> A person checks every result.</p>
+    <div class="headline-result">
+      <p><strong>Right bail decisions, untrained 4B against Rihai-479</strong> (notes never used for training):</p>
+      <ul class="scorecard">
+        <li><strong>700 frozen test notes:</strong> 82.9% to 98.9% (wrong decisions 17.1% to 1.1%). An untrained 27B, about 7 times larger, with the full rule: 97.9%.</li>
+        <li><strong>216 fresh notes in real jail formats, made after training:</strong> 71.3% to 99.5%. Untrained 27B with the full rule: 91.2%.</li>
+        <li><strong>Same notes with typos and scan errors (686 kept):</strong> 80.2% to 96.4%.</li>
+        <li><strong>Marathi, never seen in training:</strong> 87.5% to 100%.</li>
+        <li><strong>Hardest 114 notes:</strong> 66.7% to 81.3% (mean of three runs); here the 27B reads better (98.2%).</li>
+      </ul>
+      <p>A person checks every result. Details and check commands: <a href="https://huggingface.co/abhi-0404/rihai-479-qwen3.5-4b" target="_blank" rel="noopener">model card</a>.</p>
+    </div>
     <div class="tabs" role="tablist" aria-label="Sections">
       <button role="tab" id="tab-check" aria-controls="panel-check" aria-selected="true">Check the facts</button>
       <button role="tab" id="tab-examples" aria-controls="panel-examples" aria-selected="false" tabindex="-1">Worked examples</button>
