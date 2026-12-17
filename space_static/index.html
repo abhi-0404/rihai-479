@@ -33,6 +33,7 @@
     </div>
     <div class="tabs" role="tablist" aria-label="Sections">
       <button role="tab" id="tab-check" aria-controls="panel-check" aria-selected="true">Check the facts</button>
+      <button role="tab" id="tab-screen" aria-controls="panel-screen" aria-selected="false" tabindex="-1">Screen a list</button>
       <button role="tab" id="tab-examples" aria-controls="panel-examples" aria-selected="false" tabindex="-1">Worked examples</button>
       <button role="tab" id="tab-compare" aria-controls="panel-compare" aria-selected="false" tabindex="-1">Compare on test notes</button>
       <button role="tab" id="tab-model" aria-controls="panel-model" aria-selected="false" tabindex="-1">Read a note with the model</button>
@@ -72,6 +73,49 @@
 
       <h2>Try a sample case</h2>
       <div id="samples" class="chips"></div>
+    </section>
+
+    <section id="panel-screen" role="tabpanel" aria-labelledby="tab-screen" hidden>
+      <p class="disclaimer">Screening aid: a person checks every result. Runs in your browser; nothing is uploaded.</p>
+      <p>Paste a list with one person per row, or choose a .csv file. Each row goes through the same
+      rule engine as the "Check the facts" tab.</p>
+      <details class="format">
+        <summary>Which columns does the list need?</summary>
+        <p>The first line names the columns. Only <code>offences</code> is required; any other
+        column that is missing or empty counts as not known (empty reference date means today).</p>
+        <ul>
+          <li><code>person</code>: a label for the row (a name or a case number)</li>
+          <li><code>offences</code>: for example <code>BNS 351(2)</code>; for several offences put them in quotes and separate them with a semicolon</li>
+          <li><code>custody_start</code> and <code>reference_date</code>: day-month-year, for example 23-03-2026</li>
+          <li><code>first_time_offender</code> and <code>other_pending_cases</code>: yes, no, or empty if not known</li>
+        </ul>
+        <p>At most 500 rows are screened.</p>
+      </details>
+      <label for="screen-text">The list (CSV text)</label>
+      <textarea id="screen-text" rows="8" spellcheck="false" placeholder="person,offences,custody_start,reference_date,first_time_offender,other_pending_cases"></textarea>
+      <label for="screen-file">Or choose a .csv file (read in your browser, not uploaded)</label>
+      <input id="screen-file" type="file" accept=".csv,text/csv,text/plain">
+      <div class="buttons">
+        <button type="button" id="screen-run" class="primary">Screen the list</button>
+        <button type="button" id="screen-sample">Load sample list</button>
+        <button type="button" id="screen-download" disabled>Download results (CSV)</button>
+        <button type="button" id="screen-clear">Clear</button>
+      </div>
+      <div id="screen-error" class="status error" role="alert" hidden></div>
+      <div id="screen-out" aria-live="polite" hidden>
+        <h2 id="screen-heading" tabindex="-1">Results</h2>
+        <ul id="screen-counts" class="counts" aria-label="Rows per status"></ul>
+        <p id="screen-note" class="muted"></p>
+        <div class="table-wrap" role="region" aria-labelledby="screen-heading" tabindex="0">
+          <table class="screen-table">
+            <caption class="sr-only">Screening result for each row of the list</caption>
+            <thead>
+              <tr><th scope="col">Row</th><th scope="col">Person</th><th scope="col">Status</th><th scope="col">Eligible from</th><th scope="col">Reason</th></tr>
+            </thead>
+            <tbody id="screen-body"></tbody>
+          </table>
+        </div>
+      </div>
     </section>
 
     <section id="panel-examples" role="tabpanel" aria-labelledby="tab-examples" hidden>

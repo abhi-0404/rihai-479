@@ -4,7 +4,7 @@
 "use strict";
 
 const APP_DIR = "/home/pyodide/app";
-const TABS = ["check", "examples", "compare", "model"];
+const TABS = ["check", "screen", "examples", "compare", "model"];
 const $ = (id) => document.getElementById(id);
 
 let bridge = null; // the Python module web_bridge
@@ -350,6 +350,143 @@ async function initCompare() {
   }
 }
 
+// ------------------------------------------------------------------ screen a list tab
+// The CSV is parsed and every row is decided in Python (web_bridge.screen_list_json, which asks the
+// rule engine once per row). This file only reads the file locally, draws the table and writes the
+// download. Nothing leaves the browser.
+
+const SCREEN_MAX_BYTES = 2 * 1024 * 1024;
+const STATUS_CHIPS = {
+  ELIGIBLE_NOW: ["ok", "Eligible now"],
+  ELIGIBLE_ON_DATE: ["warn", "Eligible on a date"],
+  EXCLUDED_LIFE_OR_DEATH: ["bad", "Not covered: life or death offence"],
+  EXCLUDED_MULTIPLE_CASES: ["bad", "Not covered: other cases pending"],
+  INSUFFICIENT_INFO: ["neutral", "Not enough information"],
+  ERROR: ["bad err", "Row error"],
+};
+let screenResult = null; // last result from Python, used by the download button
+
+function screenError(message) {
+  const box = $("screen-error");
+  box.hidden = !message;
+  box.textContent = message || "";
+}
+
+function chip(status, title) {
+  const kind = (STATUS_CHIPS[status] || ["neutral"])[0];
+  return el("span", "badge " + kind, title || (STATUS_CHIPS[status] || [, status])[1]);
+}
+
+function renderScreen(res) {
+  screenError("");
+  screenResult = null;
+  $("screen-download").disabled = true;
+  $("screen-out").hidden = true;
+  if (res.error) {
+    screenError(res.error);
+    return;
+  }
+  screenResult = res;
+  const counts = $("screen-counts");
+  counts.textContent = "";
+  for (const status of Object.keys(STATUS_CHIPS)) {
+    const n = res.counts[status] || 0;
+    if (status === "ERROR" && !n) continue;
+    const li = el("li");
+    const c = chip(status);
+    c.textContent = STATUS_CHIPS[status][1] + ": " + n;
+    li.append(c);
+    counts.append(li);
+  }
+  const notes = [res.total + " row" + (res.total === 1 ? "" : "s") + " screened."];
+  if (res.truncated) notes.push("Only the first " + res.max_rows + " rows were screened; the rest were left out.");
+  if (res.missing_columns.length) notes.push("Columns not in the list (counted as not known): " + res.missing_columns.join(", ") + ".");
+  if (res.ignored_columns.length) notes.push("Columns not used: " + res.ignored_columns.join(", ") + ".");
+  $("screen-note").textContent = notes.join(" ");
+  const body = $("screen-body");
+  body.textContent = "";
+  for (const r of res.rows) {
+    const tr = el("tr");
+    tr.append(el("td", null, String(r.row)), el("td", null, r.person));
+    const st = el("td");
+    st.append(chip(r.status, r.title));
+    tr.append(st, el("td", null, r.eligible_from_text || ""), el("td", null, r.reason));
+    body.append(tr);
+  }
+  $("screen-out").hidden = false;
+  $("screen-download").disabled = false;
+}
+
+function runScreen() {
+  try {
+    renderScreen(JSON.parse(bridge.screen_list_json($("screen-text").value)));
+  } catch (err) {
+    console.error(err);
+    screenError("The list could not be screened: " + (err && err.message ? err.message : err));
+  }
+}
+
+function csvCell(value) {
+  let t = String(value == null ? "" : value);
+  if (/^[=+\-@\t\r]/.test(t)) t = "'" + t; // stop spreadsheets reading a label as a formula
+  return /[",\r\n]/.test(t) ? '"' + t.replace(/"/g, '""') + '"' : t;
+}
+
+function resultsCsv(res) {
+  const lines = [["row", "person", "status", "eligible_from", "reason"].join(",")];
+  for (const r of res.rows) {
+    lines.push([r.row, r.person, r.title, r.eligible_from, r.reason].map(csvCell).join(","));
+  }
+  return "\ufeff" + lines.join("\r\n") + "\r\n";
+}
+
+function downloadResults() {
+  if (!screenResult) return;
+  const blob = new Blob([resultsCsv(screenResult)], { type: "text/csv;charset=utf-8" });
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement("a");
+  a.href = url;
+  a.download = "rihai-479-screening-results.csv";
+  document.body.append(a);
+  a.click();
+  a.remove();
+  setTimeout(() => URL.revokeObjectURL(url), 1000);
+}
+
+function loadScreenFile(file) {
+  if (!file) return;
+  if (file.size > SCREEN_MAX_BYTES) {
+    screenError("That file is larger than 2 MB. Split the list into smaller files (500 rows are screened at a time).");
+    return;
+  }
+  const reader = new FileReader();
+  reader.onload = () => {
+    $("screen-text").value = String(reader.result || "");
+    runScreen();
+  };
+  reader.onerror = () => screenError("The file could not be read.");
+  reader.readAsText(file);
+}
+
+function initScreen() {
+  $("screen-run").addEventListener("click", runScreen);
+  $("screen-sample").addEventListener("click", () => {
+    $("screen-text").value = info.sample_list_csv;
+    runScreen();
+    $("screen-heading").focus();
+  });
+  $("screen-download").addEventListener("click", downloadResults);
+  $("screen-file").addEventListener("change", (e) => loadScreenFile(e.target.files[0]));
+  $("screen-clear").addEventListener("click", () => {
+    $("screen-text").value = "";
+    $("screen-file").value = "";
+    screenError("");
+    screenResult = null;
+    $("screen-out").hidden = true;
+    $("screen-download").disabled = true;
+  });
+}
+
 // ------------------------------------------------------------------ screens
 
 function radios(fieldsetId, name, choices, value) {
@@ -446,6 +583,8 @@ function buildScreens() {
     pick.append(o);
   }
   pick.addEventListener("change", runExample);
+
+  initScreen();
 
   $("model-run").addEventListener("click", runModelText);
   $("model-sample").addEventListener("click", () => {

@@ -3,8 +3,11 @@ manifest the page uses to fetch its files. No browser, no network."""
 
 from __future__ import annotations
 
+import csv
 import importlib.util
+import io
 import json
+import re
 import sys
 from pathlib import Path
 
@@ -310,3 +313,110 @@ def test_round_robin_balances_languages():
     picked = script._round_robin(rows, 6)
     assert [r["lang"] for r in picked] == ["hi", "hi-Latn", "en", "hi", "hi-Latn", "en"]
     assert len(script._round_robin(rows[:2], 10)) == 2
+
+
+# --------------------------------------------------------------------------- "Screen a list" tab
+
+SAMPLE_EXPECTED = [
+    ("Sample A", "ELIGIBLE_NOW"),
+    ("Sample B", "ELIGIBLE_NOW"),
+    ("Sample C", "ELIGIBLE_ON_DATE"),
+    ("Sample D", "EXCLUDED_LIFE_OR_DEATH"),
+    ("Sample E", "EXCLUDED_MULTIPLE_CASES"),
+    ("Sample F", "INSUFFICIENT_INFO"),
+    ("Sample G", "ERROR"),
+    ("Sample H", "ERROR"),
+]
+
+
+def test_screen_tab_is_second_and_has_tab_roles():
+    html = (STATIC / "index.html").read_text(encoding="utf-8")
+    js = (STATIC / "main.js").read_text(encoding="utf-8")
+    tabs = re.findall(r'<button role="tab" id="(tab-[a-z]+)"', html)
+    assert tabs[:2] == ["tab-check", "tab-screen"]
+    assert 'aria-controls="panel-screen"' in html
+    assert re.search(r'<section id="panel-screen" role="tabpanel" aria-labelledby="tab-screen" hidden>', html)
+    assert 'const TABS = ["check", "screen",' in js
+    for needed in ("screen-text", "screen-file", "screen-run", "screen-sample", "screen-download", "screen-body"):
+        assert f'id="{needed}"' in html, needed
+    assert "Download results (CSV)" in html and "Load sample list" in html
+    assert "Screening aid: a person checks every result. Runs in your browser; nothing is uploaded." in html
+    assert html.count('scope="col"') >= 5
+    assert "FileReader" in js and "new Blob" in js
+    # the scorecard block is untouched
+    assert 'class="scorecard"' in html and "700 frozen test notes" in html
+
+
+def test_sample_list_parses_and_every_row_has_the_expected_status(bridge):
+    res = bridge.screen_rows(bridge.SAMPLE_LIST_CSV)
+    assert res["error"] is None and res["total"] == 8 and not res["truncated"]
+    assert [(r["person"], r["status"]) for r in res["rows"]] == SAMPLE_EXPECTED
+    assert [r["row"] for r in res["rows"]] == list(range(2, 10))
+    assert sum(res["counts"].values()) == 8
+    assert res["counts"]["ELIGIBLE_NOW"] == 2 and res["counts"]["ERROR"] == 2
+    assert next(r for r in res["rows"] if r["person"] == "Sample C")["eligible_from"] == "2027-03-23"
+
+
+def test_screen_rows_use_the_same_engine_function_as_the_check_tab(bridge):
+    cases = csv.DictReader(io.StringIO(bridge.SAMPLE_LIST_CSV))
+    res = {r["person"]: r for r in bridge.screen_rows(bridge.SAMPLE_LIST_CSV)["rows"]}
+    for case in cases:
+        direct = bridge.app.check_facts(
+            case["offences"], case["custody_start"], case["reference_date"],
+            case["first_time_offender"], case["other_pending_cases"],
+        )
+        row = res[case["person"]]
+        if row["status"] == "ERROR":
+            continue
+        assert direct["status"] == row["status"]
+        assert direct["eligible_from"] == (row["eligible_from"] or None)
+
+
+def test_screen_bad_rows_give_clear_messages_and_do_not_stop_the_batch(bridge):
+    res = {r["person"]: r for r in bridge.screen_rows(bridge.SAMPLE_LIST_CSV)["rows"]}
+    assert "31-02-2026" in res["Sample H"]["reason"] and "day-month-year" in res["Sample H"]["reason"]
+    assert "BNS 999" in res["Sample G"]["reason"] and "not in the checked offence table" in res["Sample G"]["reason"]
+    text = (
+        "person,offences,custody_start,reference_date,first_time_offender,other_pending_cases\n"
+        "a,BNS 351(2),23-03-2026,22-03-2027,maybe,no\n"
+        "b,not a section,23-03-2026,22-03-2027,no,no\n"
+        "c,BNS 351(2),23-03-2027,22-03-2026,no,no\n"
+        "d,BNS 351(2),23-03-2026,22-03-2027,no,no\n"
+    )
+    rows = bridge.screen_rows(text)["rows"]
+    assert [r["status"] for r in rows] == ["ERROR", "ERROR", "ERROR", "ELIGIBLE_ON_DATE"]
+    assert "maybe" in rows[0]["reason"]
+    assert "offence" in rows[1]["reason"]
+
+
+def test_screen_headers_aliases_missing_columns_and_empty_input(bridge):
+    res = bridge.screen_rows("Name,Charges,Arrest date\nX,BNS 351(2),23-03-2026\n")
+    assert res["error"] is None and res["rows"][0]["person"] == "X"
+    assert res["rows"][0]["status"] == "INSUFFICIENT_INFO"
+    assert "first_time_offender" in res["missing_columns"]
+    assert "offences column" in bridge.screen_rows("person,custody_start\nx,01-01-2026\n")["error"]
+    assert bridge.screen_rows("  ")["error"]
+    assert bridge.screen_rows("person,offences\n")["error"]
+    bom = bridge.screen_rows("﻿person,offences\nX,BNS 103(1)\n")
+    assert bom["rows"][0]["status"] in {"EXCLUDED_LIFE_OR_DEATH", "INSUFFICIENT_INFO"}
+
+
+def test_screen_caps_the_list_at_500_rows(bridge):
+    header = "person,offences,custody_start,reference_date,first_time_offender,other_pending_cases\n"
+    line = "p,BNS 351(2),23-03-2026,22-03-2027,no,no\n"
+    res = bridge.screen_rows(header + line * 520)
+    assert res["total"] == 500 and len(res["rows"]) == 500 and res["truncated"] is True
+    assert bridge.SCREEN_MAX_ROWS == 500
+    assert json.loads(bridge.page_info_json())["screen_max_rows"] == 500
+
+
+def test_screen_list_json_and_page_info(bridge):
+    data = json.loads(bridge.screen_list_json(bridge.SAMPLE_LIST_CSV))
+    assert data["total"] == 8
+    assert json.loads(bridge.page_info_json())["sample_list_csv"] == bridge.SAMPLE_LIST_CSV
+
+
+def test_screen_files_have_no_long_dashes():
+    for path in (STATIC / "main.js", STATIC / "style.css", STATIC / "index.html", PY / "web_bridge.py"):
+        text = path.read_text(encoding="utf-8")
+        assert "—" not in text and "–" not in text, path.name

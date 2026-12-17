@@ -180,9 +180,11 @@ model-index:
 
 **A 4B open model that reads messy jail case notes (English, Hindi, Hinglish; tested on Marathi too) and picks out the undertrials the law already says can be considered for bail. On our 700-note frozen test set, wrong bail decisions fall from 17.1% (untrained model) to 1.1% (final model, 98.9% right). Three separate training runs agree: 98.9 / 98.4 / 97.9%.**
 
+![Rihai-479 results: wrong bail decisions 17.1% to 1.1% on 700 frozen test notes; fresh notes 71.3% to 99.5% (27B: 91.2%); level with a model 7 times larger, 98.9% vs 97.9%; typos and scan errors 80.2% to 96.4%; Marathi, never trained, 87.5% to 100%](https://huggingface.co/abhi-0404/rihai-479-qwen3.5-4b/resolve/main/assets/results_card.png)
+
 ![Wrong bail decisions on the 700 frozen test notes: untrained 17.1%, prompts and 9B 12.0-18.1%, untrained 27B with rule 2.1%, Rihai-479 1.1-2.1%](https://huggingface.co/abhi-0404/rihai-479-qwen3.5-4b/resolve/main/assets/headline_core.png)
 
-**Try it:** [Demo video, 2.5 min](https://huggingface.co/abhi-0404/rihai-479-qwen3.5-4b/resolve/main/demo/rihai479_demo.mp4) | [Browser demo (Space)](https://huggingface.co/spaces/abhi-0404/rihai-479) | [Kaggle notebook](https://www.kaggle.com/code/abhi040404/rihai-479-demo) (T4 run on 15 Dec, 50 development notes: Rihai-479 right on 50, untrained 4B right on 41) | [Verify every number](https://www.kaggle.com/code/abhi040404/rihai-479-verify-every-number) (Kaggle, CPU, 84 s: all 1,659 numbers in the main results recomputed and checked; the 17 Dec fresh test ships its raw answers and check commands)
+**Try it:** [Demo video, 2.5 min](https://huggingface.co/abhi-0404/rihai-479-qwen3.5-4b/resolve/main/demo/rihai479_demo.mp4) | [Browser demo (Space)](https://huggingface.co/spaces/abhi-0404/rihai-479): check one person, or screen a whole jail list (CSV) at once | [Kaggle notebook](https://www.kaggle.com/code/abhi040404/rihai-479-demo) (T4 run on 15 Dec, 50 development notes: Rihai-479 right on 50, untrained 4B right on 41) | [Verify every number](https://www.kaggle.com/code/abhi040404/rihai-479-verify-every-number) (Kaggle, CPU, 84 s: all 1,659 numbers in the main results recomputed and checked; the 17 Dec fresh test ships its raw answers and check commands)
 
 **Evidence at a glance** (share of right bail decisions on notes never used for training: the 700-note and Marathi sets were frozen and hashed before any training, and `rihai bench verify` checks them; the hardest notes were written after the freeze and kept out of training; the fresh notes were made after training)
 

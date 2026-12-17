@@ -89,7 +89,7 @@ RULE_FILES = (
 # Pictures the card shows. The card links them by absolute URL
 # (https://huggingface.co/abhi-0404/rihai-479-qwen3.5-4b/resolve/main/assets/<name>) so that they
 # render on Hugging Face and on Kaggle; they are copied into the release folder's assets/.
-CARD_IMAGES = ("flow.png", "headline_core.png")
+CARD_IMAGES = ("flow.png", "headline_core.png", "results_card.png")
 ASSET_COPIES = {
     "inference_example.py": "inference_example.py",
     "plain_language.py": "rihai_rules/plain_language.py",
