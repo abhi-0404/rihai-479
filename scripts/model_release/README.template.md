@@ -32,7 +32,9 @@ datasets:
 
 # Rihai-479 (Qwen3.5-4B, LoRA adapter and GGUF)
 
-`abhi-0404/rihai-479-qwen3.5-4b`
+**A 4B open model that reads messy jail case notes (English, Hindi, Hinglish; tested on Marathi too) and picks out the undertrials the law already says can be considered for bail. On our 700-note frozen test set, wrong bail decisions fall from 17.1% (untrained model) to 1.1% (final model, 98.9% right). Three separate training runs agree: 98.9 / 98.4 / 97.9%.**
+
+![Wrong bail decisions on the 700 frozen test notes: untrained 17.1%, prompts and 9B 12.0-18.1%, untrained 27B with rule 2.1%, Rihai-479 1.1-2.1%](https://huggingface.co/abhi-0404/rihai-479-qwen3.5-4b/resolve/main/assets/headline_core.png)
 
 **Try it:** [Demo video, 2.5 min](https://huggingface.co/abhi-0404/rihai-479-qwen3.5-4b/resolve/main/demo/rihai479_demo.mp4) | [Browser demo (Space)](https://huggingface.co/spaces/abhi-0404/rihai-479) | [Kaggle notebook](https://www.kaggle.com/code/abhi040404/rihai-479-demo) (T4 run on 15 Dec, 50 development notes: Rihai-479 right on 50, untrained 4B right on 41) | [Verify every number](https://www.kaggle.com/code/abhi040404/rihai-479-verify-every-number) (Kaggle, CPU, 84 s: all 1,659 published numbers recomputed and checked)
 
@@ -68,7 +70,6 @@ model was trained with Adaption AutoScientist.
 
 **In plain words.** [[PLAIN_WORDS]]
 
-![Wrong bail decisions on the 700 frozen test notes: untrained 17.1%, prompts 12.9-18.1%, Rihai-479 1.1-2.1%](https://huggingface.co/abhi-0404/rihai-479-qwen3.5-4b/resolve/main/assets/headline_core.png)
 
 [[AT_A_GLANCE]]
 

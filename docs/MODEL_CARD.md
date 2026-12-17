@@ -178,7 +178,9 @@ model-index:
 
 # Rihai-479 (Qwen3.5-4B, LoRA adapter and GGUF)
 
-`abhi-0404/rihai-479-qwen3.5-4b`
+**A 4B open model that reads messy jail case notes (English, Hindi, Hinglish; tested on Marathi too) and picks out the undertrials the law already says can be considered for bail. On our 700-note frozen test set, wrong bail decisions fall from 17.1% (untrained model) to 1.1% (final model, 98.9% right). Three separate training runs agree: 98.9 / 98.4 / 97.9%.**
+
+![Wrong bail decisions on the 700 frozen test notes: untrained 17.1%, prompts and 9B 12.0-18.1%, untrained 27B with rule 2.1%, Rihai-479 1.1-2.1%](https://huggingface.co/abhi-0404/rihai-479-qwen3.5-4b/resolve/main/assets/headline_core.png)
 
 **Try it:** [Demo video, 2.5 min](https://huggingface.co/abhi-0404/rihai-479-qwen3.5-4b/resolve/main/demo/rihai479_demo.mp4) | [Browser demo (Space)](https://huggingface.co/spaces/abhi-0404/rihai-479) | [Kaggle notebook](https://www.kaggle.com/code/abhi040404/rihai-479-demo) (T4 run on 15 Dec, 50 development notes: Rihai-479 right on 50, untrained 4B right on 41) | [Verify every number](https://www.kaggle.com/code/abhi040404/rihai-479-verify-every-number) (Kaggle, CPU, 84 s: all 1,659 published numbers recomputed and checked)
 
@@ -214,7 +216,6 @@ model was trained with Adaption AutoScientist.
 
 **In plain words.** On the 700 notes of the frozen core test set, held out from training, the untrained model made the wrong decision on 17.1% of notes; the final model (run 1) on 1.1%, so it was right on 98.9%. Three training runs on the same data scored 98.9%, 98.4% and 97.9%, and the untrained model with the rule written in its prompt got 87.1%. On 300 clean development notes the model was right on 98.3% (untrained: 83.3%), on 240 messy, realistic notes on 94.2% (80.0%), and on the 114 hardest notes on 80.7% (66.7%). A "right decision" means the rule engine, fed the facts the model read, reaches the same status as the answer key.
 
-![Wrong bail decisions on the 700 frozen test notes: untrained 17.1%, prompts 12.9-18.1%, Rihai-479 1.1-2.1%](https://huggingface.co/abhi-0404/rihai-479-qwen3.5-4b/resolve/main/assets/headline_core.png)
 
 | Test set | Notes | Untrained 4B | Rihai-479 (run 1) | Gain, 95% interval, exact test |
 |---|---|---|---|---|
@@ -227,7 +228,7 @@ model was trained with Adaption AutoScientist.
 
 Gain is Rihai-479 run 1 minus the untrained 4B on the same notes, with the 95% interval from resampling the notes and the exact McNemar test (`docs/assets/final_tables.md`, section "Paired comparison"). An interval that includes zero means the gain could be chance.
 
-**How it compares with bigger models.** On the frozen core test (700 notes, hashed before training) the three training runs (98.9 / 98.4 / 97.9%) are above the untrained 4B (82.9%), the 4B with the rule (87.1%) or worked examples (81.9%) in the prompt, and the untrained Qwen3.5-9B (84.7%, or 88.0% with worked examples); every run-1 gap is outside the margin of error. They are level with an untrained Qwen3.5-27B, a model about 7 times larger, given the full rule in the prompt (97.9%; run 1 is +1.0 points, 95% interval -0.1 to +2.3), and ahead of the 27B with worked examples (94.0%; +4.9 points, +3.0 to +6.7). Marathi, never trained: 100% against 87.5% untrained. Where bigger models still win: on the 114 hardest notes (not a frozen set) the 27B with the rule in the prompt scores 98.2% against 80.7% for run 1 (-17.5 points, -24.6 to -10.5), and the untrained 9B is slightly ahead too (82.5%, within the margin of error). On Track B the lead over the rule-in-prompt 4B and the gain on the 163 clean items are within the margin of error. In short: a 4B model small enough to run offline on a CPU (its Q8_0 file matches the full model on the hardest notes) is level with a 27B that we ran on two GPUs on the frozen test, and reading the hardest, story-like notes is the gap the next version must close. The 27B ran as a 4-bit GGUF on two Kaggle T4 GPUs with the same prompts and the same scoring. We found no other open model or dataset for Section 479, so these are the baselines we ran.
+**How it compares with bigger models.** On the 700 frozen core notes the trained 4B (98.9 / 98.4 / 97.9%, three runs) is level with an untrained Qwen3.5-27B, about 7 times larger, given the full rule in the prompt (97.9%), and above every other baseline we ran, including the untrained 9B (88.0% at best). On the 114 hardest notes the 27B still reads better (98.2% against 80.7%): the gap the next version must close. Full comparison with intervals in the results section below.
 
 This is a screening aid, not legal advice. A lawyer or the District Legal Services Authority must
 confirm every result.

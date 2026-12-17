@@ -289,26 +289,15 @@ def at_a_glance(res: dict[str, Any]) -> str:
 
 
 def state_of_the_art(res: dict[str, Any]) -> str:
-    """Plain comparison with every baseline we ran (numbers checked against final_results.json)."""
+    """Short comparison with every baseline we ran (numbers checked against final_results.json)."""
     del res
     return (
-        '**How it compares with bigger models.** On the frozen core test (700 notes, hashed before '
-        'training) the three training runs (98.9 / 98.4 / 97.9%) are above the untrained 4B (82.9%)'
-        ', the 4B with the rule (87.1%) or worked examples (81.9%) in the prompt, and the untrained'
-        ' Qwen3.5-9B (84.7%, or 88.0% with worked examples); every run-1 gap is outside the margin '
-        'of error. They are level with an untrained Qwen3.5-27B, a model about 7 times larger, give'
-        'n the full rule in the prompt (97.9%; run 1 is +1.0 points, 95% interval -0.1 to +2.3), an'
-        'd ahead of the 27B with worked examples (94.0%; +4.9 points, +3.0 to +6.7). Marathi, never'
-        ' trained: 100% against 87.5% untrained. Where bigger models still win: on the 114 hardest '
-        'notes (not a frozen set) the 27B with the rule in the prompt scores 98.2% against 80.7% fo'
-        'r run 1 (-17.5 points, -24.6 to -10.5), and the untrained 9B is slightly ahead too (82.5%,'
-        ' within the margin of error). On Track B the lead over the rule-in-prompt 4B and the gain '
-        'on the 163 clean items are within the margin of error. In short: a 4B model small enough t'
-        'o run offline on a CPU (its Q8_0 file matches the full model on the hardest notes) is leve'
-        'l with a 27B that we ran on two GPUs on the frozen test, and reading the hardest, story-li'
-        'ke notes is the gap the next version must close. The 27B ran as a 4-bit GGUF on two Kaggle'
-        ' T4 GPUs with the same prompts and the same scoring. We found no other open model or datas'
-        'et for Section 479, so these are the baselines we ran.'
+        '**How it compares with bigger models.** On the 700 frozen core notes the trained 4B (98.9 '
+        '/ 98.4 / 97.9%, three runs) is level with an untrained Qwen3.5-27B, about 7 times larger, '
+        'given the full rule in the prompt (97.9%), and above every other baseline we ran, includin'
+        'g the untrained 9B (88.0% at best). On the 114 hardest notes the 27B still reads better (9'
+        '8.2% against 80.7%): the gap the next version must close. Full comparison with intervals i'
+        'n the results section below.'
     )
 
 
