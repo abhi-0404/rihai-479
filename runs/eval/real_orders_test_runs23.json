@@ -1,0 +1,5212 @@
+{
+ "qwen3.5-4b": {
+  "name": "Untrained Qwen3.5-4B",
+  "right": 57,
+  "n": 97,
+  "n_orders": 25,
+  "strict_valid_json": 13,
+  "readable": 19,
+  "other_law_charge_set_aside": 6,
+  "per_field": {
+   "ipc_bns_sections": {
+    "right": 7,
+    "n": 25
+   },
+   "custody_start": {
+    "right": 18,
+    "n": 25
+   },
+   "first_time_offender": {
+    "right": 17,
+    "n": 25
+   },
+   "other_pending_cases": {
+    "right": 15,
+    "n": 22
+   }
+  },
+  "items": [
+   {
+    "id": "rot-01",
+    "readable": true,
+    "ipc_bns_sections": {
+     "gold": [],
+     "model": [
+      [
+       "BNS",
+       "21C,25,29"
+      ]
+     ],
+     "right": false
+    },
+    "custody_start": {
+     "gold": "2022-10-12",
+     "model": "2022-10-12",
+     "right": true
+    },
+    "first_time_offender": {
+     "gold": "not stated",
+     "model": "not stated",
+     "right": true
+    },
+    "other_pending_cases": {
+     "gold": "not stated",
+     "model": "not stated",
+     "right": true
+    }
+   },
+   {
+    "id": "rot-02",
+    "readable": true,
+    "ipc_bns_sections": {
+     "gold": [],
+     "model": [],
+     "right": true
+    },
+    "custody_start": {
+     "gold": "2022-11-19",
+     "model": "2022-11-19",
+     "right": true
+    },
+    "first_time_offender": {
+     "gold": "not stated",
+     "model": "not stated",
+     "right": true
+    },
+    "other_pending_cases": {
+     "gold": "not stated",
+     "model": "not stated",
+     "right": true
+    }
+   },
+   {
+    "id": "rot-03",
+    "readable": false,
+    "ipc_bns_sections": {
+     "gold": [],
+     "model": null,
+     "right": false
+    },
+    "custody_start": {
+     "gold": "2023-02-07",
+     "model": null,
+     "right": false
+    },
+    "first_time_offender": {
+     "gold": true,
+     "model": null,
+     "right": false
+    }
+   },
+   {
+    "id": "rot-04",
+    "readable": true,
+    "ipc_bns_sections": {
+     "gold": [
+      [
+       "IPC",
+       "120B"
+      ],
+      [
+       "IPC",
+       "121"
+      ],
+      [
+       "IPC",
+       "121A"
+      ],
+      [
+       "IPC",
+       "124A"
+      ]
+     ],
+     "model": [
+      [
+       "IPC",
+       "121/121A/120B/124AIPCREADWITHSECTIONS17/18/18B/19/20OFTHEUNLAWFULACTIVITIES(PREVENTION)ACT,1967"
+      ]
+     ],
+     "right": false
+    },
+    "custody_start": {
+     "gold": "2022-07-27",
+     "model": "2022-07-27",
+     "right": true
+    },
+    "first_time_offender": {
+     "gold": "not stated",
+     "model": "not stated",
+     "right": true
+    },
+    "other_pending_cases": {
+     "gold": "not stated",
+     "model": "not stated",
+     "right": true
+    }
+   },
+   {
+    "id": "rot-05",
+    "readable": true,
+    "ipc_bns_sections": {
+     "gold": [
+      [
+       "IPC",
+       "120B"
+      ],
+      [
+       "IPC",
+       "419"
+      ],
+      [
+       "IPC",
+       "420"
+      ],
+      [
+       "IPC",
+       "467"
+      ],
+      [
+       "IPC",
+       "468"
+      ],
+      [
+       "IPC",
+       "471"
+      ]
+     ],
+     "model": [
+      [
+       "IPC",
+       "120B"
+      ],
+      [
+       "IPC",
+       "419"
+      ],
+      [
+       "IPC",
+       "420"
+      ],
+      [
+       "IPC",
+       "467"
+      ],
+      [
+       "IPC",
+       "468"
+      ],
+      [
+       "IPC",
+       "471"
+      ]
+     ],
+     "right": true
+    },
+    "custody_start": {
+     "gold": "2024-02-09",
+     "model": "2024-02-09",
+     "right": true
+    },
+    "first_time_offender": {
+     "gold": "not stated",
+     "model": "not stated",
+     "right": true
+    },
+    "other_pending_cases": {
+     "gold": "not stated",
+     "model": "not stated",
+     "right": true
+    }
+   },
+   {
+    "id": "rot-06",
+    "readable": true,
+    "ipc_bns_sections": {
+     "gold": [
+      [
+       "IPC",
+       "120B"
+      ],
+      [
+       "IPC",
+       "274"
+      ],
+      [
+       "IPC",
+       "275"
+      ],
+      [
+       "IPC",
+       "276"
+      ],
+      [
+       "IPC",
+       "420"
+      ],
+      [
+       "IPC",
+       "468"
+      ],
+      [
+       "IPC",
+       "471"
+      ]
+     ],
+     "model": [
+      [
+       "IPC",
+       "274/275/276/420/468/471/120B/34"
+      ]
+     ],
+     "right": false
+    },
+    "custody_start": {
+     "gold": "2022-11-11",
+     "model": "2022-11-11",
+     "right": true
+    },
+    "first_time_offender": {
+     "gold": "not stated",
+     "model": "not stated",
+     "right": true
+    },
+    "other_pending_cases": {
+     "gold": "not stated",
+     "model": "not stated",
+     "right": true
+    }
+   },
+   {
+    "id": "rot-07",
+    "readable": true,
+    "ipc_bns_sections": {
+     "gold": [
+      [
+       "IPC",
+       "294"
+      ],
+      [
+       "IPC",
+       "420"
+      ],
+      [
+       "IPC",
+       "468"
+      ],
+      [
+       "IPC",
+       "471"
+      ],
+      [
+       "IPC",
+       "506"
+      ]
+     ],
+     "model": [
+      [
+       "IPC",
+       "294"
+      ],
+      [
+       "IPC",
+       "420"
+      ],
+      [
+       "IPC",
+       "468"
+      ],
+      [
+       "IPC",
+       "471"
+      ],
+      [
+       "IPC",
+       "506"
+      ]
+     ],
+     "right": true
+    },
+    "custody_start": {
+     "gold": "2017-11-13",
+     "model": "2017-11-13",
+     "right": true
+    },
+    "first_time_offender": {
+     "gold": "not stated",
+     "model": "not stated",
+     "right": true
+    }
+   },
+   {
+    "id": "rot-08",
+    "readable": false,
+    "ipc_bns_sections": {
+     "gold": [],
+     "model": null,
+     "right": false
+    },
+    "custody_start": {
+     "gold": "not stated",
+     "model": null,
+     "right": false
+    },
+    "first_time_offender": {
+     "gold": true,
+     "model": null,
+     "right": false
+    },
+    "other_pending_cases": {
+     "gold": false,
+     "model": null,
+     "right": false
+    }
+   },
+   {
+    "id": "rot-09",
+    "readable": true,
+    "ipc_bns_sections": {
+     "gold": [
+      [
+       "IPC",
+       "354A"
+      ],
+      [
+       "IPC",
+       "354B"
+      ]
+     ],
+     "model": [
+      [
+       "IPC",
+       "354A"
+      ],
+      [
+       "IPC",
+       "354B"
+      ]
+     ],
+     "right": true
+    },
+    "custody_start": {
+     "gold": "2023-03-21",
+     "model": "2023-03-21",
+     "right": true
+    },
+    "first_time_offender": {
+     "gold": true,
+     "model": true,
+     "right": true
+    },
+    "other_pending_cases": {
+     "gold": "not stated",
+     "model": "not stated",
+     "right": true
+    }
+   },
+   {
+    "id": "rot-10",
+    "readable": true,
+    "ipc_bns_sections": {
+     "gold": [],
+     "model": [
+      [
+       "BNS",
+       "8C,22CAND29OFTHENARCOTICDRUGSANDPSYCHOTROPICSUBSTANCESACT"
+      ]
+     ],
+     "right": false
+    },
+    "custody_start": {
+     "gold": "not stated",
+     "model": "2024-03-01",
+     "right": false
+    },
+    "first_time_offender": {
+     "gold": "not stated",
+     "model": "not stated",
+     "right": true
+    },
+    "other_pending_cases": {
+     "gold": "not stated",
+     "model": "not stated",
+     "right": true
+    }
+   },
+   {
+    "id": "rot-11",
+    "readable": false,
+    "ipc_bns_sections": {
+     "gold": [
+      [
+       "IPC",
+       "120B"
+      ],
+      [
+       "IPC",
+       "170"
+      ],
+      [
+       "IPC",
+       "384"
+      ],
+      [
+       "IPC",
+       "385"
+      ],
+      [
+       "IPC",
+       "388"
+      ],
+      [
+       "IPC",
+       "419"
+      ],
+      [
+       "IPC",
+       "420"
+      ],
+      [
+       "IPC",
+       "506"
+      ]
+     ],
+     "model": null,
+     "right": false
+    },
+    "custody_start": {
+     "gold": "2021-08-08",
+     "model": null,
+     "right": false
+    },
+    "first_time_offender": {
+     "gold": true,
+     "model": null,
+     "right": false
+    },
+    "other_pending_cases": {
+     "gold": true,
+     "model": null,
+     "right": false
+    }
+   },
+   {
+    "id": "rot-12",
+    "readable": true,
+    "ipc_bns_sections": {
+     "gold": [
+      [
+       "IPC",
+       "120B"
+      ],
+      [
+       "IPC",
+       "121"
+      ],
+      [
+       "IPC",
+       "121A"
+      ]
+     ],
+     "model": [
+      [
+       "IPC",
+       "120B,121,121A"
+      ],
+      [
+       "IPC",
+       "302,452"
+      ]
+     ],
+     "right": false
+    },
+    "custody_start": {
+     "gold": "2021-08-14",
+     "model": "2021-08-14",
+     "right": true
+    },
+    "first_time_offender": {
+     "gold": "not stated",
+     "model": false,
+     "right": false
+    },
+    "other_pending_cases": {
+     "gold": true,
+     "model": true,
+     "right": true
+    }
+   },
+   {
+    "id": "rot-13",
+    "readable": true,
+    "ipc_bns_sections": {
+     "gold": [],
+     "model": [
+      [
+       "BNS",
+       "18&20OFND&PSACT"
+      ]
+     ],
+     "right": false
+    },
+    "custody_start": {
+     "gold": "2025-09-18",
+     "model": "2025-09-18",
+     "right": true
+    },
+    "first_time_offender": {
+     "gold": "not stated",
+     "model": false,
+     "right": false
+    },
+    "other_pending_cases": {
+     "gold": "not stated",
+     "model": "not stated",
+     "right": true
+    }
+   },
+   {
+    "id": "rot-14",
+    "readable": false,
+    "ipc_bns_sections": {
+     "gold": [
+      [
+       "BNS",
+       "103(2)"
+      ],
+      [
+       "BNS",
+       "140(2)"
+      ],
+      [
+       "BNS",
+       "189(2)"
+      ],
+      [
+       "BNS",
+       "190"
+      ],
+      [
+       "BNS",
+       "191(2)"
+      ],
+      [
+       "BNS",
+       "191(3)"
+      ],
+      [
+       "BNS",
+       "61"
+      ]
+     ],
+     "model": null,
+     "right": false
+    },
+    "custody_start": {
+     "gold": "2025-08-27",
+     "model": null,
+     "right": false
+    },
+    "first_time_offender": {
+     "gold": true,
+     "model": null,
+     "right": false
+    },
+    "other_pending_cases": {
+     "gold": false,
+     "model": null,
+     "right": false
+    }
+   },
+   {
+    "id": "rot-15",
+    "readable": true,
+    "ipc_bns_sections": {
+     "gold": [
+      [
+       "IPC",
+       "307"
+      ],
+      [
+       "IPC",
+       "324"
+      ]
+     ],
+     "model": [
+      [
+       "BNS",
+       "25"
+      ],
+      [
+       "BNS",
+       "27"
+      ],
+      [
+       "BNS",
+       "54"
+      ],
+      [
+       "BNS",
+       "59"
+      ],
+      [
+       "IPC",
+       "307"
+      ],
+      [
+       "IPC",
+       "324"
+      ]
+     ],
+     "right": false
+    },
+    "custody_start": {
+     "gold": "2021-12-14",
+     "model": "2021-12-14",
+     "right": true
+    },
+    "first_time_offender": {
+     "gold": true,
+     "model": true,
+     "right": true
+    },
+    "other_pending_cases": {
+     "gold": "not stated",
+     "model": true,
+     "right": false
+    }
+   },
+   {
+    "id": "rot-16",
+    "readable": true,
+    "ipc_bns_sections": {
+     "gold": [
+      [
+       "IPC",
+       "120B"
+      ],
+      [
+       "IPC",
+       "417"
+      ],
+      [
+       "IPC",
+       "419"
+      ],
+      [
+       "IPC",
+       "467"
+      ],
+      [
+       "IPC",
+       "468"
+      ],
+      [
+       "IPC",
+       "471"
+      ]
+     ],
+     "model": [
+      [
+       "IPC",
+       "120B"
+      ],
+      [
+       "IPC",
+       "417"
+      ],
+      [
+       "IPC",
+       "419"
+      ],
+      [
+       "IPC",
+       "467"
+      ],
+      [
+       "IPC",
+       "468"
+      ],
+      [
+       "IPC",
+       "471"
+      ]
+     ],
+     "right": true
+    },
+    "custody_start": {
+     "gold": "not stated",
+     "model": "not stated",
+     "right": true
+    },
+    "first_time_offender": {
+     "gold": "not stated",
+     "model": "not stated",
+     "right": true
+    },
+    "other_pending_cases": {
+     "gold": "not stated",
+     "model": "not stated",
+     "right": true
+    }
+   },
+   {
+    "id": "rot-17",
+    "readable": true,
+    "ipc_bns_sections": {
+     "gold": [
+      [
+       "IPC",
+       "120B"
+      ],
+      [
+       "IPC",
+       "306"
+      ],
+      [
+       "IPC",
+       "387"
+      ],
+      [
+       "IPC",
+       "504"
+      ],
+      [
+       "IPC",
+       "506"
+      ]
+     ],
+     "model": [
+      [
+       "IPC",
+       "120B"
+      ],
+      [
+       "IPC",
+       "306"
+      ],
+      [
+       "IPC",
+       "387"
+      ],
+      [
+       "IPC",
+       "504"
+      ],
+      [
+       "IPC",
+       "506"
+      ]
+     ],
+     "right": true
+    },
+    "custody_start": {
+     "gold": "2020-12-01",
+     "model": "2020-12-01",
+     "right": true
+    },
+    "first_time_offender": {
+     "gold": true,
+     "model": true,
+     "right": true
+    },
+    "other_pending_cases": {
+     "gold": false,
+     "model": "not stated",
+     "right": false
+    }
+   },
+   {
+    "id": "rot-18",
+    "readable": true,
+    "ipc_bns_sections": {
+     "gold": [],
+     "model": [],
+     "right": true
+    },
+    "custody_start": {
+     "gold": "2023-08-26",
+     "model": "2023-08-26",
+     "right": true
+    },
+    "first_time_offender": {
+     "gold": "not stated",
+     "model": "not stated",
+     "right": true
+    },
+    "other_pending_cases": {
+     "gold": "not stated",
+     "model": "not stated",
+     "right": true
+    }
+   },
+   {
+    "id": "rot-19",
+    "readable": true,
+    "ipc_bns_sections": {
+     "gold": [
+      [
+       "IPC",
+       "120B"
+      ],
+      [
+       "IPC",
+       "384"
+      ],
+      [
+       "IPC",
+       "409"
+      ]
+     ],
+     "model": [
+      [
+       "BNS",
+       "11"
+      ],
+      [
+       "BNS",
+       "13(1)A"
+      ],
+      [
+       "BNS",
+       "13(2)"
+      ],
+      [
+       "IPC",
+       "120B"
+      ],
+      [
+       "IPC",
+       "384"
+      ],
+      [
+       "IPC",
+       "409"
+      ]
+     ],
+     "right": false
+    },
+    "custody_start": {
+     "gold": "2024-11-04",
+     "model": "2024-11-04",
+     "right": true
+    },
+    "first_time_offender": {
+     "gold": true,
+     "model": true,
+     "right": true
+    }
+   },
+   {
+    "id": "rot-20",
+    "readable": false,
+    "ipc_bns_sections": {
+     "gold": [
+      [
+       "IPC",
+       "153A"
+      ],
+      [
+       "IPC",
+       "354A"
+      ],
+      [
+       "IPC",
+       "504"
+      ],
+      [
+       "IPC",
+       "505"
+      ],
+      [
+       "IPC",
+       "509"
+      ]
+     ],
+     "model": null,
+     "right": false
+    },
+    "custody_start": {
+     "gold": "2023-10-20",
+     "model": null,
+     "right": false
+    },
+    "first_time_offender": {
+     "gold": "not stated",
+     "model": null,
+     "right": false
+    },
+    "other_pending_cases": {
+     "gold": true,
+     "model": null,
+     "right": false
+    }
+   },
+   {
+    "id": "rot-21",
+    "readable": true,
+    "ipc_bns_sections": {
+     "gold": [],
+     "model": [
+      [
+       "BNS",
+       "132(1)B&CREADWITH132(1)IOFCGSTACT,2017"
+      ]
+     ],
+     "right": false
+    },
+    "custody_start": {
+     "gold": "2021-01-12",
+     "model": "2021-01-12",
+     "right": true
+    },
+    "first_time_offender": {
+     "gold": "not stated",
+     "model": "not stated",
+     "right": true
+    },
+    "other_pending_cases": {
+     "gold": "not stated",
+     "model": "not stated",
+     "right": true
+    }
+   },
+   {
+    "id": "rot-22",
+    "readable": true,
+    "ipc_bns_sections": {
+     "gold": [
+      [
+       "IPC",
+       "120B"
+      ],
+      [
+       "IPC",
+       "121"
+      ],
+      [
+       "IPC",
+       "121A"
+      ],
+      [
+       "IPC",
+       "124A"
+      ]
+     ],
+     "model": [
+      [
+       "IPC",
+       "121/121A/120B/124AIPCREADWITHSECTIONS17/18/18B/19/20OFTHEUNLAWFULACTIVITIES(PREVENTION)ACT,1967"
+      ]
+     ],
+     "right": false
+    },
+    "custody_start": {
+     "gold": "2022-04-18",
+     "model": "2022-04-18",
+     "right": true
+    },
+    "first_time_offender": {
+     "gold": "not stated",
+     "model": "not stated",
+     "right": true
+    },
+    "other_pending_cases": {
+     "gold": "not stated",
+     "model": "not stated",
+     "right": true
+    }
+   },
+   {
+    "id": "rot-23",
+    "readable": false,
+    "ipc_bns_sections": {
+     "gold": [
+      [
+       "IPC",
+       "143"
+      ],
+      [
+       "IPC",
+       "147"
+      ],
+      [
+       "IPC",
+       "148"
+      ],
+      [
+       "IPC",
+       "149"
+      ],
+      [
+       "IPC",
+       "201"
+      ],
+      [
+       "IPC",
+       "302"
+      ],
+      [
+       "IPC",
+       "325"
+      ],
+      [
+       "IPC",
+       "326"
+      ]
+     ],
+     "model": null,
+     "right": false
+    },
+    "custody_start": {
+     "gold": "not stated",
+     "model": null,
+     "right": false
+    },
+    "first_time_offender": {
+     "gold": "not stated",
+     "model": null,
+     "right": false
+    },
+    "other_pending_cases": {
+     "gold": "not stated",
+     "model": null,
+     "right": false
+    }
+   },
+   {
+    "id": "rot-24",
+    "readable": true,
+    "ipc_bns_sections": {
+     "gold": [
+      [
+       "BNS",
+       "351(2)"
+      ],
+      [
+       "BNS",
+       "351(4)"
+      ],
+      [
+       "BNS",
+       "75"
+      ],
+      [
+       "BNS",
+       "78"
+      ],
+      [
+       "BNS",
+       "79"
+      ]
+     ],
+     "model": [
+      [
+       "BNS",
+       "75/78/79/351(2)/351(4)3(5)"
+      ]
+     ],
+     "right": false
+    },
+    "custody_start": {
+     "gold": "2025-03-06",
+     "model": "2025-03-06",
+     "right": true
+    },
+    "first_time_offender": {
+     "gold": "not stated",
+     "model": "not stated",
+     "right": true
+    },
+    "other_pending_cases": {
+     "gold": "not stated",
+     "model": "not stated",
+     "right": true
+    }
+   },
+   {
+    "id": "rot-25",
+    "readable": true,
+    "ipc_bns_sections": {
+     "gold": [
+      [
+       "IPC",
+       "381"
+      ],
+      [
+       "IPC",
+       "457"
+      ]
+     ],
+     "model": [
+      [
+       "BNS",
+       "SECTION3OFTHEOFFICIALSECRETSACT,1923"
+      ],
+      [
+       "IPC",
+       "SECTION381"
+      ],
+      [
+       "IPC",
+       "SECTION457"
+      ]
+     ],
+     "right": false
+    },
+    "custody_start": {
+     "gold": "not stated",
+     "model": "not stated",
+     "right": true
+    },
+    "first_time_offender": {
+     "gold": true,
+     "model": true,
+     "right": true
+    },
+    "other_pending_cases": {
+     "gold": "not stated",
+     "model": "not stated",
+     "right": true
+    }
+   }
+  ]
+ },
+ "qwen3.5-4b__v2inv": {
+  "name": "Final model (run 1)",
+  "right": 76,
+  "n": 97,
+  "n_orders": 25,
+  "strict_valid_json": 5,
+  "readable": 24,
+  "other_law_charge_set_aside": 19,
+  "per_field": {
+   "ipc_bns_sections": {
+    "right": 17,
+    "n": 25
+   },
+   "custody_start": {
+    "right": 24,
+    "n": 25
+   },
+   "first_time_offender": {
+    "right": 19,
+    "n": 25
+   },
+   "other_pending_cases": {
+    "right": 16,
+    "n": 22
+   }
+  },
+  "items": [
+   {
+    "id": "rot-01",
+    "readable": true,
+    "ipc_bns_sections": {
+     "gold": [],
+     "model": [],
+     "right": true
+    },
+    "custody_start": {
+     "gold": "2022-10-12",
+     "model": "2022-10-12",
+     "right": true
+    },
+    "first_time_offender": {
+     "gold": "not stated",
+     "model": "not stated",
+     "right": true
+    },
+    "other_pending_cases": {
+     "gold": "not stated",
+     "model": "not stated",
+     "right": true
+    }
+   },
+   {
+    "id": "rot-02",
+    "readable": true,
+    "ipc_bns_sections": {
+     "gold": [],
+     "model": [],
+     "right": true
+    },
+    "custody_start": {
+     "gold": "2022-11-19",
+     "model": "2022-11-19",
+     "right": true
+    },
+    "first_time_offender": {
+     "gold": "not stated",
+     "model": "not stated",
+     "right": true
+    },
+    "other_pending_cases": {
+     "gold": "not stated",
+     "model": "not stated",
+     "right": true
+    }
+   },
+   {
+    "id": "rot-03",
+    "readable": true,
+    "ipc_bns_sections": {
+     "gold": [],
+     "model": [
+      [
+       "IPC",
+       "120B"
+      ],
+      [
+       "IPC",
+       "170"
+      ],
+      [
+       "IPC",
+       "384"
+      ],
+      [
+       "IPC",
+       "386"
+      ],
+      [
+       "IPC",
+       "388"
+      ],
+      [
+       "IPC",
+       "419"
+      ],
+      [
+       "IPC",
+       "420"
+      ],
+      [
+       "IPC",
+       "506"
+      ]
+     ],
+     "right": false
+    },
+    "custody_start": {
+     "gold": "2023-02-07",
+     "model": "2023-02-07",
+     "right": true
+    },
+    "first_time_offender": {
+     "gold": true,
+     "model": "not stated",
+     "right": false
+    }
+   },
+   {
+    "id": "rot-04",
+    "readable": true,
+    "ipc_bns_sections": {
+     "gold": [
+      [
+       "IPC",
+       "120B"
+      ],
+      [
+       "IPC",
+       "121"
+      ],
+      [
+       "IPC",
+       "121A"
+      ],
+      [
+       "IPC",
+       "124A"
+      ]
+     ],
+     "model": [
+      [
+       "IPC",
+       "120B"
+      ],
+      [
+       "IPC",
+       "121"
+      ],
+      [
+       "IPC",
+       "121A"
+      ],
+      [
+       "IPC",
+       "124A"
+      ]
+     ],
+     "right": true
+    },
+    "custody_start": {
+     "gold": "2022-07-27",
+     "model": "2022-07-27",
+     "right": true
+    },
+    "first_time_offender": {
+     "gold": "not stated",
+     "model": "not stated",
+     "right": true
+    },
+    "other_pending_cases": {
+     "gold": "not stated",
+     "model": "not stated",
+     "right": true
+    }
+   },
+   {
+    "id": "rot-05",
+    "readable": true,
+    "ipc_bns_sections": {
+     "gold": [
+      [
+       "IPC",
+       "120B"
+      ],
+      [
+       "IPC",
+       "419"
+      ],
+      [
+       "IPC",
+       "420"
+      ],
+      [
+       "IPC",
+       "467"
+      ],
+      [
+       "IPC",
+       "468"
+      ],
+      [
+       "IPC",
+       "471"
+      ]
+     ],
+     "model": [
+      [
+       "IPC",
+       "120B"
+      ],
+      [
+       "IPC",
+       "419"
+      ],
+      [
+       "IPC",
+       "420"
+      ],
+      [
+       "IPC",
+       "467"
+      ],
+      [
+       "IPC",
+       "468"
+      ],
+      [
+       "IPC",
+       "471"
+      ]
+     ],
+     "right": true
+    },
+    "custody_start": {
+     "gold": "2024-02-09",
+     "model": "2024-02-09",
+     "right": true
+    },
+    "first_time_offender": {
+     "gold": "not stated",
+     "model": "not stated",
+     "right": true
+    },
+    "other_pending_cases": {
+     "gold": "not stated",
+     "model": "not stated",
+     "right": true
+    }
+   },
+   {
+    "id": "rot-06",
+    "readable": true,
+    "ipc_bns_sections": {
+     "gold": [
+      [
+       "IPC",
+       "120B"
+      ],
+      [
+       "IPC",
+       "274"
+      ],
+      [
+       "IPC",
+       "275"
+      ],
+      [
+       "IPC",
+       "276"
+      ],
+      [
+       "IPC",
+       "420"
+      ],
+      [
+       "IPC",
+       "468"
+      ],
+      [
+       "IPC",
+       "471"
+      ]
+     ],
+     "model": [
+      [
+       "IPC",
+       "120B"
+      ],
+      [
+       "IPC",
+       "274"
+      ],
+      [
+       "IPC",
+       "275"
+      ],
+      [
+       "IPC",
+       "276"
+      ],
+      [
+       "IPC",
+       "420"
+      ],
+      [
+       "IPC",
+       "468"
+      ],
+      [
+       "IPC",
+       "471"
+      ]
+     ],
+     "right": true
+    },
+    "custody_start": {
+     "gold": "2022-11-11",
+     "model": "2022-11-11",
+     "right": true
+    },
+    "first_time_offender": {
+     "gold": "not stated",
+     "model": "not stated",
+     "right": true
+    },
+    "other_pending_cases": {
+     "gold": "not stated",
+     "model": "not stated",
+     "right": true
+    }
+   },
+   {
+    "id": "rot-07",
+    "readable": true,
+    "ipc_bns_sections": {
+     "gold": [
+      [
+       "IPC",
+       "294"
+      ],
+      [
+       "IPC",
+       "420"
+      ],
+      [
+       "IPC",
+       "468"
+      ],
+      [
+       "IPC",
+       "471"
+      ],
+      [
+       "IPC",
+       "506"
+      ]
+     ],
+     "model": [
+      [
+       "IPC",
+       "420"
+      ]
+     ],
+     "right": false
+    },
+    "custody_start": {
+     "gold": "2017-11-13",
+     "model": "2017-11-13",
+     "right": true
+    },
+    "first_time_offender": {
+     "gold": "not stated",
+     "model": "not stated",
+     "right": true
+    }
+   },
+   {
+    "id": "rot-08",
+    "readable": true,
+    "ipc_bns_sections": {
+     "gold": [],
+     "model": [
+      [
+       "IPC",
+       "120B"
+      ],
+      [
+       "IPC",
+       "274"
+      ],
+      [
+       "IPC",
+       "275"
+      ],
+      [
+       "IPC",
+       "276"
+      ],
+      [
+       "IPC",
+       "420"
+      ],
+      [
+       "IPC",
+       "468"
+      ],
+      [
+       "IPC",
+       "471"
+      ]
+     ],
+     "right": false
+    },
+    "custody_start": {
+     "gold": "not stated",
+     "model": "not stated",
+     "right": true
+    },
+    "first_time_offender": {
+     "gold": true,
+     "model": true,
+     "right": true
+    },
+    "other_pending_cases": {
+     "gold": false,
+     "model": "not stated",
+     "right": false
+    }
+   },
+   {
+    "id": "rot-09",
+    "readable": true,
+    "ipc_bns_sections": {
+     "gold": [
+      [
+       "IPC",
+       "354A"
+      ],
+      [
+       "IPC",
+       "354B"
+      ]
+     ],
+     "model": [
+      [
+       "IPC",
+       "354A"
+      ],
+      [
+       "IPC",
+       "354B"
+      ]
+     ],
+     "right": true
+    },
+    "custody_start": {
+     "gold": "2023-03-21",
+     "model": "2023-03-21",
+     "right": true
+    },
+    "first_time_offender": {
+     "gold": true,
+     "model": true,
+     "right": true
+    },
+    "other_pending_cases": {
+     "gold": "not stated",
+     "model": "not stated",
+     "right": true
+    }
+   },
+   {
+    "id": "rot-10",
+    "readable": false,
+    "ipc_bns_sections": {
+     "gold": [],
+     "model": null,
+     "right": false
+    },
+    "custody_start": {
+     "gold": "not stated",
+     "model": null,
+     "right": false
+    },
+    "first_time_offender": {
+     "gold": "not stated",
+     "model": null,
+     "right": false
+    },
+    "other_pending_cases": {
+     "gold": "not stated",
+     "model": null,
+     "right": false
+    }
+   },
+   {
+    "id": "rot-11",
+    "readable": true,
+    "ipc_bns_sections": {
+     "gold": [
+      [
+       "IPC",
+       "120B"
+      ],
+      [
+       "IPC",
+       "170"
+      ],
+      [
+       "IPC",
+       "384"
+      ],
+      [
+       "IPC",
+       "385"
+      ],
+      [
+       "IPC",
+       "388"
+      ],
+      [
+       "IPC",
+       "419"
+      ],
+      [
+       "IPC",
+       "420"
+      ],
+      [
+       "IPC",
+       "506"
+      ]
+     ],
+     "model": [
+      [
+       "IPC",
+       "120B"
+      ],
+      [
+       "IPC",
+       "170"
+      ],
+      [
+       "IPC",
+       "384"
+      ],
+      [
+       "IPC",
+       "385"
+      ],
+      [
+       "IPC",
+       "386"
+      ],
+      [
+       "IPC",
+       "419"
+      ],
+      [
+       "IPC",
+       "420"
+      ],
+      [
+       "IPC",
+       "506"
+      ]
+     ],
+     "right": false
+    },
+    "custody_start": {
+     "gold": "2021-08-08",
+     "model": "2021-08-08",
+     "right": true
+    },
+    "first_time_offender": {
+     "gold": true,
+     "model": false,
+     "right": false
+    },
+    "other_pending_cases": {
+     "gold": true,
+     "model": "not stated",
+     "right": false
+    }
+   },
+   {
+    "id": "rot-12",
+    "readable": true,
+    "ipc_bns_sections": {
+     "gold": [
+      [
+       "IPC",
+       "120B"
+      ],
+      [
+       "IPC",
+       "121"
+      ],
+      [
+       "IPC",
+       "121A"
+      ]
+     ],
+     "model": [
+      [
+       "IPC",
+       "120B"
+      ],
+      [
+       "IPC",
+       "121"
+      ],
+      [
+       "IPC",
+       "121A"
+      ]
+     ],
+     "right": true
+    },
+    "custody_start": {
+     "gold": "2021-08-14",
+     "model": "2021-08-14",
+     "right": true
+    },
+    "first_time_offender": {
+     "gold": "not stated",
+     "model": false,
+     "right": false
+    },
+    "other_pending_cases": {
+     "gold": true,
+     "model": "not stated",
+     "right": false
+    }
+   },
+   {
+    "id": "rot-13",
+    "readable": true,
+    "ipc_bns_sections": {
+     "gold": [],
+     "model": [],
+     "right": true
+    },
+    "custody_start": {
+     "gold": "2025-09-18",
+     "model": "2025-09-18",
+     "right": true
+    },
+    "first_time_offender": {
+     "gold": "not stated",
+     "model": false,
+     "right": false
+    },
+    "other_pending_cases": {
+     "gold": "not stated",
+     "model": "not stated",
+     "right": true
+    }
+   },
+   {
+    "id": "rot-14",
+    "readable": true,
+    "ipc_bns_sections": {
+     "gold": [
+      [
+       "BNS",
+       "103(2)"
+      ],
+      [
+       "BNS",
+       "140(2)"
+      ],
+      [
+       "BNS",
+       "189(2)"
+      ],
+      [
+       "BNS",
+       "190"
+      ],
+      [
+       "BNS",
+       "191(2)"
+      ],
+      [
+       "BNS",
+       "191(3)"
+      ],
+      [
+       "BNS",
+       "61"
+      ]
+     ],
+     "model": [
+      [
+       "BNS",
+       "103(2)"
+      ],
+      [
+       "BNS",
+       "140(2)"
+      ],
+      [
+       "BNS",
+       "189(2)"
+      ],
+      [
+       "BNS",
+       "190"
+      ],
+      [
+       "BNS",
+       "191(2)"
+      ],
+      [
+       "BNS",
+       "191(3)"
+      ],
+      [
+       "BNS",
+       "61"
+      ]
+     ],
+     "right": true
+    },
+    "custody_start": {
+     "gold": "2025-08-27",
+     "model": "2025-08-27",
+     "right": true
+    },
+    "first_time_offender": {
+     "gold": true,
+     "model": true,
+     "right": true
+    },
+    "other_pending_cases": {
+     "gold": false,
+     "model": "not stated",
+     "right": false
+    }
+   },
+   {
+    "id": "rot-15",
+    "readable": true,
+    "ipc_bns_sections": {
+     "gold": [
+      [
+       "IPC",
+       "307"
+      ],
+      [
+       "IPC",
+       "324"
+      ]
+     ],
+     "model": [
+      [
+       "IPC",
+       "307"
+      ]
+     ],
+     "right": false
+    },
+    "custody_start": {
+     "gold": "2021-12-14",
+     "model": "2021-12-14",
+     "right": true
+    },
+    "first_time_offender": {
+     "gold": true,
+     "model": true,
+     "right": true
+    },
+    "other_pending_cases": {
+     "gold": "not stated",
+     "model": "not stated",
+     "right": true
+    }
+   },
+   {
+    "id": "rot-16",
+    "readable": true,
+    "ipc_bns_sections": {
+     "gold": [
+      [
+       "IPC",
+       "120B"
+      ],
+      [
+       "IPC",
+       "417"
+      ],
+      [
+       "IPC",
+       "419"
+      ],
+      [
+       "IPC",
+       "467"
+      ],
+      [
+       "IPC",
+       "468"
+      ],
+      [
+       "IPC",
+       "471"
+      ]
+     ],
+     "model": [
+      [
+       "IPC",
+       "120B"
+      ],
+      [
+       "IPC",
+       "417"
+      ],
+      [
+       "IPC",
+       "419"
+      ],
+      [
+       "IPC",
+       "467"
+      ],
+      [
+       "IPC",
+       "468"
+      ],
+      [
+       "IPC",
+       "471"
+      ]
+     ],
+     "right": true
+    },
+    "custody_start": {
+     "gold": "not stated",
+     "model": "not stated",
+     "right": true
+    },
+    "first_time_offender": {
+     "gold": "not stated",
+     "model": "not stated",
+     "right": true
+    },
+    "other_pending_cases": {
+     "gold": "not stated",
+     "model": "not stated",
+     "right": true
+    }
+   },
+   {
+    "id": "rot-17",
+    "readable": true,
+    "ipc_bns_sections": {
+     "gold": [
+      [
+       "IPC",
+       "120B"
+      ],
+      [
+       "IPC",
+       "306"
+      ],
+      [
+       "IPC",
+       "387"
+      ],
+      [
+       "IPC",
+       "504"
+      ],
+      [
+       "IPC",
+       "506"
+      ]
+     ],
+     "model": [
+      [
+       "IPC",
+       "120B"
+      ],
+      [
+       "IPC",
+       "306"
+      ],
+      [
+       "IPC",
+       "387"
+      ],
+      [
+       "IPC",
+       "504"
+      ],
+      [
+       "IPC",
+       "506"
+      ]
+     ],
+     "right": true
+    },
+    "custody_start": {
+     "gold": "2020-12-01",
+     "model": "2020-12-01",
+     "right": true
+    },
+    "first_time_offender": {
+     "gold": true,
+     "model": true,
+     "right": true
+    },
+    "other_pending_cases": {
+     "gold": false,
+     "model": "not stated",
+     "right": false
+    }
+   },
+   {
+    "id": "rot-18",
+    "readable": true,
+    "ipc_bns_sections": {
+     "gold": [],
+     "model": [],
+     "right": true
+    },
+    "custody_start": {
+     "gold": "2023-08-26",
+     "model": "2023-08-26",
+     "right": true
+    },
+    "first_time_offender": {
+     "gold": "not stated",
+     "model": "not stated",
+     "right": true
+    },
+    "other_pending_cases": {
+     "gold": "not stated",
+     "model": "not stated",
+     "right": true
+    }
+   },
+   {
+    "id": "rot-19",
+    "readable": true,
+    "ipc_bns_sections": {
+     "gold": [
+      [
+       "IPC",
+       "120B"
+      ],
+      [
+       "IPC",
+       "384"
+      ],
+      [
+       "IPC",
+       "409"
+      ]
+     ],
+     "model": [
+      [
+       "BNS",
+       "11"
+      ],
+      [
+       "IPC",
+       "120B"
+      ],
+      [
+       "IPC",
+       "384"
+      ],
+      [
+       "IPC",
+       "409"
+      ]
+     ],
+     "right": false
+    },
+    "custody_start": {
+     "gold": "2024-11-04",
+     "model": "2024-11-04",
+     "right": true
+    },
+    "first_time_offender": {
+     "gold": true,
+     "model": true,
+     "right": true
+    }
+   },
+   {
+    "id": "rot-20",
+    "readable": true,
+    "ipc_bns_sections": {
+     "gold": [
+      [
+       "IPC",
+       "153A"
+      ],
+      [
+       "IPC",
+       "354A"
+      ],
+      [
+       "IPC",
+       "504"
+      ],
+      [
+       "IPC",
+       "505"
+      ],
+      [
+       "IPC",
+       "509"
+      ]
+     ],
+     "model": [
+      [
+       "IPC",
+       "153A"
+      ],
+      [
+       "IPC",
+       "354A"
+      ],
+      [
+       "IPC",
+       "504"
+      ],
+      [
+       "IPC",
+       "505"
+      ],
+      [
+       "IPC",
+       "509"
+      ]
+     ],
+     "right": true
+    },
+    "custody_start": {
+     "gold": "2023-10-20",
+     "model": "2023-10-20",
+     "right": true
+    },
+    "first_time_offender": {
+     "gold": "not stated",
+     "model": false,
+     "right": false
+    },
+    "other_pending_cases": {
+     "gold": true,
+     "model": true,
+     "right": true
+    }
+   },
+   {
+    "id": "rot-21",
+    "readable": true,
+    "ipc_bns_sections": {
+     "gold": [],
+     "model": [],
+     "right": true
+    },
+    "custody_start": {
+     "gold": "2021-01-12",
+     "model": "2021-01-12",
+     "right": true
+    },
+    "first_time_offender": {
+     "gold": "not stated",
+     "model": "not stated",
+     "right": true
+    },
+    "other_pending_cases": {
+     "gold": "not stated",
+     "model": "not stated",
+     "right": true
+    }
+   },
+   {
+    "id": "rot-22",
+    "readable": true,
+    "ipc_bns_sections": {
+     "gold": [
+      [
+       "IPC",
+       "120B"
+      ],
+      [
+       "IPC",
+       "121"
+      ],
+      [
+       "IPC",
+       "121A"
+      ],
+      [
+       "IPC",
+       "124A"
+      ]
+     ],
+     "model": [
+      [
+       "IPC",
+       "121A"
+      ]
+     ],
+     "right": false
+    },
+    "custody_start": {
+     "gold": "2022-04-18",
+     "model": "2022-04-18",
+     "right": true
+    },
+    "first_time_offender": {
+     "gold": "not stated",
+     "model": "not stated",
+     "right": true
+    },
+    "other_pending_cases": {
+     "gold": "not stated",
+     "model": "not stated",
+     "right": true
+    }
+   },
+   {
+    "id": "rot-23",
+    "readable": true,
+    "ipc_bns_sections": {
+     "gold": [
+      [
+       "IPC",
+       "143"
+      ],
+      [
+       "IPC",
+       "147"
+      ],
+      [
+       "IPC",
+       "148"
+      ],
+      [
+       "IPC",
+       "149"
+      ],
+      [
+       "IPC",
+       "201"
+      ],
+      [
+       "IPC",
+       "302"
+      ],
+      [
+       "IPC",
+       "325"
+      ],
+      [
+       "IPC",
+       "326"
+      ]
+     ],
+     "model": [
+      [
+       "IPC",
+       "143"
+      ],
+      [
+       "IPC",
+       "147"
+      ],
+      [
+       "IPC",
+       "148"
+      ],
+      [
+       "IPC",
+       "149"
+      ],
+      [
+       "IPC",
+       "201"
+      ],
+      [
+       "IPC",
+       "302"
+      ],
+      [
+       "IPC",
+       "325"
+      ],
+      [
+       "IPC",
+       "326"
+      ]
+     ],
+     "right": true
+    },
+    "custody_start": {
+     "gold": "not stated",
+     "model": "not stated",
+     "right": true
+    },
+    "first_time_offender": {
+     "gold": "not stated",
+     "model": "not stated",
+     "right": true
+    },
+    "other_pending_cases": {
+     "gold": "not stated",
+     "model": "not stated",
+     "right": true
+    }
+   },
+   {
+    "id": "rot-24",
+    "readable": true,
+    "ipc_bns_sections": {
+     "gold": [
+      [
+       "BNS",
+       "351(2)"
+      ],
+      [
+       "BNS",
+       "351(4)"
+      ],
+      [
+       "BNS",
+       "75"
+      ],
+      [
+       "BNS",
+       "78"
+      ],
+      [
+       "BNS",
+       "79"
+      ]
+     ],
+     "model": [
+      [
+       "BNS",
+       "351(2)"
+      ],
+      [
+       "BNS",
+       "351(4)"
+      ],
+      [
+       "BNS",
+       "75"
+      ],
+      [
+       "BNS",
+       "78"
+      ],
+      [
+       "BNS",
+       "79"
+      ]
+     ],
+     "right": true
+    },
+    "custody_start": {
+     "gold": "2025-03-06",
+     "model": "2025-03-06",
+     "right": true
+    },
+    "first_time_offender": {
+     "gold": "not stated",
+     "model": "not stated",
+     "right": true
+    },
+    "other_pending_cases": {
+     "gold": "not stated",
+     "model": "not stated",
+     "right": true
+    }
+   },
+   {
+    "id": "rot-25",
+    "readable": true,
+    "ipc_bns_sections": {
+     "gold": [
+      [
+       "IPC",
+       "381"
+      ],
+      [
+       "IPC",
+       "457"
+      ]
+     ],
+     "model": [
+      [
+       "IPC",
+       "381"
+      ],
+      [
+       "IPC",
+       "457"
+      ]
+     ],
+     "right": true
+    },
+    "custody_start": {
+     "gold": "not stated",
+     "model": "not stated",
+     "right": true
+    },
+    "first_time_offender": {
+     "gold": true,
+     "model": true,
+     "right": true
+    },
+    "other_pending_cases": {
+     "gold": "not stated",
+     "model": "not stated",
+     "right": true
+    }
+   }
+  ]
+ },
+ "qwen3.5-4b__v2inv-r2": {
+  "name": "Final model (run 2)",
+  "right": 77,
+  "n": 97,
+  "n_orders": 25,
+  "strict_valid_json": 6,
+  "readable": 24,
+  "other_law_charge_set_aside": 18,
+  "per_field": {
+   "ipc_bns_sections": {
+    "right": 18,
+    "n": 25
+   },
+   "custody_start": {
+    "right": 24,
+    "n": 25
+   },
+   "first_time_offender": {
+    "right": 19,
+    "n": 25
+   },
+   "other_pending_cases": {
+    "right": 16,
+    "n": 22
+   }
+  },
+  "items": [
+   {
+    "id": "rot-01",
+    "readable": true,
+    "ipc_bns_sections": {
+     "gold": [],
+     "model": [],
+     "right": true
+    },
+    "custody_start": {
+     "gold": "2022-10-12",
+     "model": "2022-10-12",
+     "right": true
+    },
+    "first_time_offender": {
+     "gold": "not stated",
+     "model": "not stated",
+     "right": true
+    },
+    "other_pending_cases": {
+     "gold": "not stated",
+     "model": "not stated",
+     "right": true
+    }
+   },
+   {
+    "id": "rot-02",
+    "readable": true,
+    "ipc_bns_sections": {
+     "gold": [],
+     "model": [],
+     "right": true
+    },
+    "custody_start": {
+     "gold": "2022-11-19",
+     "model": "2022-11-19",
+     "right": true
+    },
+    "first_time_offender": {
+     "gold": "not stated",
+     "model": "not stated",
+     "right": true
+    },
+    "other_pending_cases": {
+     "gold": "not stated",
+     "model": "not stated",
+     "right": true
+    }
+   },
+   {
+    "id": "rot-03",
+    "readable": true,
+    "ipc_bns_sections": {
+     "gold": [],
+     "model": [
+      [
+       "IPC",
+       "120B"
+      ],
+      [
+       "IPC",
+       "170"
+      ],
+      [
+       "IPC",
+       "384"
+      ],
+      [
+       "IPC",
+       "386"
+      ],
+      [
+       "IPC",
+       "388"
+      ],
+      [
+       "IPC",
+       "419"
+      ],
+      [
+       "IPC",
+       "420"
+      ],
+      [
+       "IPC",
+       "506"
+      ]
+     ],
+     "right": false
+    },
+    "custody_start": {
+     "gold": "2023-02-07",
+     "model": "2023-02-07",
+     "right": true
+    },
+    "first_time_offender": {
+     "gold": true,
+     "model": "not stated",
+     "right": false
+    }
+   },
+   {
+    "id": "rot-04",
+    "readable": true,
+    "ipc_bns_sections": {
+     "gold": [
+      [
+       "IPC",
+       "120B"
+      ],
+      [
+       "IPC",
+       "121"
+      ],
+      [
+       "IPC",
+       "121A"
+      ],
+      [
+       "IPC",
+       "124A"
+      ]
+     ],
+     "model": [
+      [
+       "IPC",
+       "120B"
+      ],
+      [
+       "IPC",
+       "121"
+      ],
+      [
+       "IPC",
+       "121A"
+      ],
+      [
+       "IPC",
+       "124A"
+      ]
+     ],
+     "right": true
+    },
+    "custody_start": {
+     "gold": "2022-07-27",
+     "model": "2022-07-27",
+     "right": true
+    },
+    "first_time_offender": {
+     "gold": "not stated",
+     "model": "not stated",
+     "right": true
+    },
+    "other_pending_cases": {
+     "gold": "not stated",
+     "model": "not stated",
+     "right": true
+    }
+   },
+   {
+    "id": "rot-05",
+    "readable": true,
+    "ipc_bns_sections": {
+     "gold": [
+      [
+       "IPC",
+       "120B"
+      ],
+      [
+       "IPC",
+       "419"
+      ],
+      [
+       "IPC",
+       "420"
+      ],
+      [
+       "IPC",
+       "467"
+      ],
+      [
+       "IPC",
+       "468"
+      ],
+      [
+       "IPC",
+       "471"
+      ]
+     ],
+     "model": [
+      [
+       "IPC",
+       "120B"
+      ],
+      [
+       "IPC",
+       "419"
+      ],
+      [
+       "IPC",
+       "420"
+      ],
+      [
+       "IPC",
+       "467"
+      ],
+      [
+       "IPC",
+       "468"
+      ],
+      [
+       "IPC",
+       "471"
+      ]
+     ],
+     "right": true
+    },
+    "custody_start": {
+     "gold": "2024-02-09",
+     "model": "2024-02-09",
+     "right": true
+    },
+    "first_time_offender": {
+     "gold": "not stated",
+     "model": "not stated",
+     "right": true
+    },
+    "other_pending_cases": {
+     "gold": "not stated",
+     "model": "not stated",
+     "right": true
+    }
+   },
+   {
+    "id": "rot-06",
+    "readable": true,
+    "ipc_bns_sections": {
+     "gold": [
+      [
+       "IPC",
+       "120B"
+      ],
+      [
+       "IPC",
+       "274"
+      ],
+      [
+       "IPC",
+       "275"
+      ],
+      [
+       "IPC",
+       "276"
+      ],
+      [
+       "IPC",
+       "420"
+      ],
+      [
+       "IPC",
+       "468"
+      ],
+      [
+       "IPC",
+       "471"
+      ]
+     ],
+     "model": [
+      [
+       "IPC",
+       "120B"
+      ],
+      [
+       "IPC",
+       "274"
+      ],
+      [
+       "IPC",
+       "275"
+      ],
+      [
+       "IPC",
+       "276"
+      ],
+      [
+       "IPC",
+       "420"
+      ],
+      [
+       "IPC",
+       "468"
+      ],
+      [
+       "IPC",
+       "471"
+      ]
+     ],
+     "right": true
+    },
+    "custody_start": {
+     "gold": "2022-11-11",
+     "model": "2022-11-11",
+     "right": true
+    },
+    "first_time_offender": {
+     "gold": "not stated",
+     "model": "not stated",
+     "right": true
+    },
+    "other_pending_cases": {
+     "gold": "not stated",
+     "model": "not stated",
+     "right": true
+    }
+   },
+   {
+    "id": "rot-07",
+    "readable": true,
+    "ipc_bns_sections": {
+     "gold": [
+      [
+       "IPC",
+       "294"
+      ],
+      [
+       "IPC",
+       "420"
+      ],
+      [
+       "IPC",
+       "468"
+      ],
+      [
+       "IPC",
+       "471"
+      ],
+      [
+       "IPC",
+       "506"
+      ]
+     ],
+     "model": [
+      [
+       "IPC",
+       "420"
+      ]
+     ],
+     "right": false
+    },
+    "custody_start": {
+     "gold": "2017-11-13",
+     "model": "2017-11-13",
+     "right": true
+    },
+    "first_time_offender": {
+     "gold": "not stated",
+     "model": "not stated",
+     "right": true
+    }
+   },
+   {
+    "id": "rot-08",
+    "readable": true,
+    "ipc_bns_sections": {
+     "gold": [],
+     "model": [
+      [
+       "IPC",
+       "120B"
+      ],
+      [
+       "IPC",
+       "274"
+      ],
+      [
+       "IPC",
+       "275"
+      ],
+      [
+       "IPC",
+       "276"
+      ],
+      [
+       "IPC",
+       "420"
+      ],
+      [
+       "IPC",
+       "468"
+      ],
+      [
+       "IPC",
+       "471"
+      ]
+     ],
+     "right": false
+    },
+    "custody_start": {
+     "gold": "not stated",
+     "model": "not stated",
+     "right": true
+    },
+    "first_time_offender": {
+     "gold": true,
+     "model": true,
+     "right": true
+    },
+    "other_pending_cases": {
+     "gold": false,
+     "model": "not stated",
+     "right": false
+    }
+   },
+   {
+    "id": "rot-09",
+    "readable": true,
+    "ipc_bns_sections": {
+     "gold": [
+      [
+       "IPC",
+       "354A"
+      ],
+      [
+       "IPC",
+       "354B"
+      ]
+     ],
+     "model": [
+      [
+       "IPC",
+       "354A"
+      ],
+      [
+       "IPC",
+       "354B"
+      ]
+     ],
+     "right": true
+    },
+    "custody_start": {
+     "gold": "2023-03-21",
+     "model": "2023-03-21",
+     "right": true
+    },
+    "first_time_offender": {
+     "gold": true,
+     "model": true,
+     "right": true
+    },
+    "other_pending_cases": {
+     "gold": "not stated",
+     "model": "not stated",
+     "right": true
+    }
+   },
+   {
+    "id": "rot-10",
+    "readable": false,
+    "ipc_bns_sections": {
+     "gold": [],
+     "model": null,
+     "right": false
+    },
+    "custody_start": {
+     "gold": "not stated",
+     "model": null,
+     "right": false
+    },
+    "first_time_offender": {
+     "gold": "not stated",
+     "model": null,
+     "right": false
+    },
+    "other_pending_cases": {
+     "gold": "not stated",
+     "model": null,
+     "right": false
+    }
+   },
+   {
+    "id": "rot-11",
+    "readable": true,
+    "ipc_bns_sections": {
+     "gold": [
+      [
+       "IPC",
+       "120B"
+      ],
+      [
+       "IPC",
+       "170"
+      ],
+      [
+       "IPC",
+       "384"
+      ],
+      [
+       "IPC",
+       "385"
+      ],
+      [
+       "IPC",
+       "388"
+      ],
+      [
+       "IPC",
+       "419"
+      ],
+      [
+       "IPC",
+       "420"
+      ],
+      [
+       "IPC",
+       "506"
+      ]
+     ],
+     "model": [
+      [
+       "IPC",
+       "120B"
+      ],
+      [
+       "IPC",
+       "170"
+      ],
+      [
+       "IPC",
+       "384"
+      ],
+      [
+       "IPC",
+       "385"
+      ],
+      [
+       "IPC",
+       "386"
+      ],
+      [
+       "IPC",
+       "419"
+      ],
+      [
+       "IPC",
+       "420"
+      ],
+      [
+       "IPC",
+       "506"
+      ]
+     ],
+     "right": false
+    },
+    "custody_start": {
+     "gold": "2021-08-08",
+     "model": "2021-08-08",
+     "right": true
+    },
+    "first_time_offender": {
+     "gold": true,
+     "model": false,
+     "right": false
+    },
+    "other_pending_cases": {
+     "gold": true,
+     "model": "not stated",
+     "right": false
+    }
+   },
+   {
+    "id": "rot-12",
+    "readable": true,
+    "ipc_bns_sections": {
+     "gold": [
+      [
+       "IPC",
+       "120B"
+      ],
+      [
+       "IPC",
+       "121"
+      ],
+      [
+       "IPC",
+       "121A"
+      ]
+     ],
+     "model": [
+      [
+       "IPC",
+       "120B"
+      ],
+      [
+       "IPC",
+       "121"
+      ],
+      [
+       "IPC",
+       "121A"
+      ]
+     ],
+     "right": true
+    },
+    "custody_start": {
+     "gold": "2021-08-14",
+     "model": "2021-08-14",
+     "right": true
+    },
+    "first_time_offender": {
+     "gold": "not stated",
+     "model": false,
+     "right": false
+    },
+    "other_pending_cases": {
+     "gold": true,
+     "model": "not stated",
+     "right": false
+    }
+   },
+   {
+    "id": "rot-13",
+    "readable": true,
+    "ipc_bns_sections": {
+     "gold": [],
+     "model": [],
+     "right": true
+    },
+    "custody_start": {
+     "gold": "2025-09-18",
+     "model": "2025-09-18",
+     "right": true
+    },
+    "first_time_offender": {
+     "gold": "not stated",
+     "model": false,
+     "right": false
+    },
+    "other_pending_cases": {
+     "gold": "not stated",
+     "model": "not stated",
+     "right": true
+    }
+   },
+   {
+    "id": "rot-14",
+    "readable": true,
+    "ipc_bns_sections": {
+     "gold": [
+      [
+       "BNS",
+       "103(2)"
+      ],
+      [
+       "BNS",
+       "140(2)"
+      ],
+      [
+       "BNS",
+       "189(2)"
+      ],
+      [
+       "BNS",
+       "190"
+      ],
+      [
+       "BNS",
+       "191(2)"
+      ],
+      [
+       "BNS",
+       "191(3)"
+      ],
+      [
+       "BNS",
+       "61"
+      ]
+     ],
+     "model": [
+      [
+       "BNS",
+       "103(2)"
+      ],
+      [
+       "BNS",
+       "140(2)"
+      ],
+      [
+       "BNS",
+       "189(2)"
+      ],
+      [
+       "BNS",
+       "190"
+      ],
+      [
+       "BNS",
+       "191(2)"
+      ],
+      [
+       "BNS",
+       "191(3)"
+      ],
+      [
+       "BNS",
+       "61"
+      ]
+     ],
+     "right": true
+    },
+    "custody_start": {
+     "gold": "2025-08-27",
+     "model": "2025-08-27",
+     "right": true
+    },
+    "first_time_offender": {
+     "gold": true,
+     "model": true,
+     "right": true
+    },
+    "other_pending_cases": {
+     "gold": false,
+     "model": "not stated",
+     "right": false
+    }
+   },
+   {
+    "id": "rot-15",
+    "readable": true,
+    "ipc_bns_sections": {
+     "gold": [
+      [
+       "IPC",
+       "307"
+      ],
+      [
+       "IPC",
+       "324"
+      ]
+     ],
+     "model": [
+      [
+       "IPC",
+       "307"
+      ]
+     ],
+     "right": false
+    },
+    "custody_start": {
+     "gold": "2021-12-14",
+     "model": "2021-12-14",
+     "right": true
+    },
+    "first_time_offender": {
+     "gold": true,
+     "model": true,
+     "right": true
+    },
+    "other_pending_cases": {
+     "gold": "not stated",
+     "model": "not stated",
+     "right": true
+    }
+   },
+   {
+    "id": "rot-16",
+    "readable": true,
+    "ipc_bns_sections": {
+     "gold": [
+      [
+       "IPC",
+       "120B"
+      ],
+      [
+       "IPC",
+       "417"
+      ],
+      [
+       "IPC",
+       "419"
+      ],
+      [
+       "IPC",
+       "467"
+      ],
+      [
+       "IPC",
+       "468"
+      ],
+      [
+       "IPC",
+       "471"
+      ]
+     ],
+     "model": [
+      [
+       "IPC",
+       "120B"
+      ],
+      [
+       "IPC",
+       "417"
+      ],
+      [
+       "IPC",
+       "419"
+      ],
+      [
+       "IPC",
+       "467"
+      ],
+      [
+       "IPC",
+       "468"
+      ],
+      [
+       "IPC",
+       "471"
+      ]
+     ],
+     "right": true
+    },
+    "custody_start": {
+     "gold": "not stated",
+     "model": "not stated",
+     "right": true
+    },
+    "first_time_offender": {
+     "gold": "not stated",
+     "model": "not stated",
+     "right": true
+    },
+    "other_pending_cases": {
+     "gold": "not stated",
+     "model": "not stated",
+     "right": true
+    }
+   },
+   {
+    "id": "rot-17",
+    "readable": true,
+    "ipc_bns_sections": {
+     "gold": [
+      [
+       "IPC",
+       "120B"
+      ],
+      [
+       "IPC",
+       "306"
+      ],
+      [
+       "IPC",
+       "387"
+      ],
+      [
+       "IPC",
+       "504"
+      ],
+      [
+       "IPC",
+       "506"
+      ]
+     ],
+     "model": [
+      [
+       "IPC",
+       "120B"
+      ],
+      [
+       "IPC",
+       "306"
+      ],
+      [
+       "IPC",
+       "387"
+      ],
+      [
+       "IPC",
+       "504"
+      ],
+      [
+       "IPC",
+       "506"
+      ]
+     ],
+     "right": true
+    },
+    "custody_start": {
+     "gold": "2020-12-01",
+     "model": "2020-12-01",
+     "right": true
+    },
+    "first_time_offender": {
+     "gold": true,
+     "model": true,
+     "right": true
+    },
+    "other_pending_cases": {
+     "gold": false,
+     "model": "not stated",
+     "right": false
+    }
+   },
+   {
+    "id": "rot-18",
+    "readable": true,
+    "ipc_bns_sections": {
+     "gold": [],
+     "model": [],
+     "right": true
+    },
+    "custody_start": {
+     "gold": "2023-08-26",
+     "model": "2023-08-26",
+     "right": true
+    },
+    "first_time_offender": {
+     "gold": "not stated",
+     "model": "not stated",
+     "right": true
+    },
+    "other_pending_cases": {
+     "gold": "not stated",
+     "model": "not stated",
+     "right": true
+    }
+   },
+   {
+    "id": "rot-19",
+    "readable": true,
+    "ipc_bns_sections": {
+     "gold": [
+      [
+       "IPC",
+       "120B"
+      ],
+      [
+       "IPC",
+       "384"
+      ],
+      [
+       "IPC",
+       "409"
+      ]
+     ],
+     "model": [
+      [
+       "BNS",
+       "11"
+      ],
+      [
+       "IPC",
+       "120B"
+      ],
+      [
+       "IPC",
+       "384"
+      ],
+      [
+       "IPC",
+       "409"
+      ]
+     ],
+     "right": false
+    },
+    "custody_start": {
+     "gold": "2024-11-04",
+     "model": "2024-11-04",
+     "right": true
+    },
+    "first_time_offender": {
+     "gold": true,
+     "model": true,
+     "right": true
+    }
+   },
+   {
+    "id": "rot-20",
+    "readable": true,
+    "ipc_bns_sections": {
+     "gold": [
+      [
+       "IPC",
+       "153A"
+      ],
+      [
+       "IPC",
+       "354A"
+      ],
+      [
+       "IPC",
+       "504"
+      ],
+      [
+       "IPC",
+       "505"
+      ],
+      [
+       "IPC",
+       "509"
+      ]
+     ],
+     "model": [
+      [
+       "IPC",
+       "153A"
+      ],
+      [
+       "IPC",
+       "354A"
+      ],
+      [
+       "IPC",
+       "504"
+      ],
+      [
+       "IPC",
+       "505"
+      ],
+      [
+       "IPC",
+       "509"
+      ]
+     ],
+     "right": true
+    },
+    "custody_start": {
+     "gold": "2023-10-20",
+     "model": "2023-10-20",
+     "right": true
+    },
+    "first_time_offender": {
+     "gold": "not stated",
+     "model": false,
+     "right": false
+    },
+    "other_pending_cases": {
+     "gold": true,
+     "model": true,
+     "right": true
+    }
+   },
+   {
+    "id": "rot-21",
+    "readable": true,
+    "ipc_bns_sections": {
+     "gold": [],
+     "model": [],
+     "right": true
+    },
+    "custody_start": {
+     "gold": "2021-01-12",
+     "model": "2021-01-12",
+     "right": true
+    },
+    "first_time_offender": {
+     "gold": "not stated",
+     "model": "not stated",
+     "right": true
+    },
+    "other_pending_cases": {
+     "gold": "not stated",
+     "model": "not stated",
+     "right": true
+    }
+   },
+   {
+    "id": "rot-22",
+    "readable": true,
+    "ipc_bns_sections": {
+     "gold": [
+      [
+       "IPC",
+       "120B"
+      ],
+      [
+       "IPC",
+       "121"
+      ],
+      [
+       "IPC",
+       "121A"
+      ],
+      [
+       "IPC",
+       "124A"
+      ]
+     ],
+     "model": [
+      [
+       "IPC",
+       "120B"
+      ],
+      [
+       "IPC",
+       "121"
+      ],
+      [
+       "IPC",
+       "121A"
+      ],
+      [
+       "IPC",
+       "124A"
+      ]
+     ],
+     "right": true
+    },
+    "custody_start": {
+     "gold": "2022-04-18",
+     "model": "2022-04-18",
+     "right": true
+    },
+    "first_time_offender": {
+     "gold": "not stated",
+     "model": "not stated",
+     "right": true
+    },
+    "other_pending_cases": {
+     "gold": "not stated",
+     "model": "not stated",
+     "right": true
+    }
+   },
+   {
+    "id": "rot-23",
+    "readable": true,
+    "ipc_bns_sections": {
+     "gold": [
+      [
+       "IPC",
+       "143"
+      ],
+      [
+       "IPC",
+       "147"
+      ],
+      [
+       "IPC",
+       "148"
+      ],
+      [
+       "IPC",
+       "149"
+      ],
+      [
+       "IPC",
+       "201"
+      ],
+      [
+       "IPC",
+       "302"
+      ],
+      [
+       "IPC",
+       "325"
+      ],
+      [
+       "IPC",
+       "326"
+      ]
+     ],
+     "model": [
+      [
+       "IPC",
+       "143"
+      ],
+      [
+       "IPC",
+       "147"
+      ],
+      [
+       "IPC",
+       "148"
+      ],
+      [
+       "IPC",
+       "149"
+      ],
+      [
+       "IPC",
+       "201"
+      ],
+      [
+       "IPC",
+       "302"
+      ],
+      [
+       "IPC",
+       "325"
+      ],
+      [
+       "IPC",
+       "326"
+      ]
+     ],
+     "right": true
+    },
+    "custody_start": {
+     "gold": "not stated",
+     "model": "not stated",
+     "right": true
+    },
+    "first_time_offender": {
+     "gold": "not stated",
+     "model": "not stated",
+     "right": true
+    },
+    "other_pending_cases": {
+     "gold": "not stated",
+     "model": "not stated",
+     "right": true
+    }
+   },
+   {
+    "id": "rot-24",
+    "readable": true,
+    "ipc_bns_sections": {
+     "gold": [
+      [
+       "BNS",
+       "351(2)"
+      ],
+      [
+       "BNS",
+       "351(4)"
+      ],
+      [
+       "BNS",
+       "75"
+      ],
+      [
+       "BNS",
+       "78"
+      ],
+      [
+       "BNS",
+       "79"
+      ]
+     ],
+     "model": [
+      [
+       "BNS",
+       "351(2)"
+      ],
+      [
+       "BNS",
+       "351(4)"
+      ],
+      [
+       "BNS",
+       "75"
+      ],
+      [
+       "BNS",
+       "78"
+      ],
+      [
+       "BNS",
+       "79"
+      ]
+     ],
+     "right": true
+    },
+    "custody_start": {
+     "gold": "2025-03-06",
+     "model": "2025-03-06",
+     "right": true
+    },
+    "first_time_offender": {
+     "gold": "not stated",
+     "model": "not stated",
+     "right": true
+    },
+    "other_pending_cases": {
+     "gold": "not stated",
+     "model": "not stated",
+     "right": true
+    }
+   },
+   {
+    "id": "rot-25",
+    "readable": true,
+    "ipc_bns_sections": {
+     "gold": [
+      [
+       "IPC",
+       "381"
+      ],
+      [
+       "IPC",
+       "457"
+      ]
+     ],
+     "model": [
+      [
+       "IPC",
+       "381"
+      ],
+      [
+       "IPC",
+       "457"
+      ]
+     ],
+     "right": true
+    },
+    "custody_start": {
+     "gold": "not stated",
+     "model": "not stated",
+     "right": true
+    },
+    "first_time_offender": {
+     "gold": true,
+     "model": true,
+     "right": true
+    },
+    "other_pending_cases": {
+     "gold": "not stated",
+     "model": "not stated",
+     "right": true
+    }
+   }
+  ]
+ },
+ "qwen3.5-4b__v2inv-r3": {
+  "name": "Final model (run 3)",
+  "right": 79,
+  "n": 97,
+  "n_orders": 25,
+  "strict_valid_json": 4,
+  "readable": 24,
+  "other_law_charge_set_aside": 20,
+  "per_field": {
+   "ipc_bns_sections": {
+    "right": 18,
+    "n": 25
+   },
+   "custody_start": {
+    "right": 24,
+    "n": 25
+   },
+   "first_time_offender": {
+    "right": 21,
+    "n": 25
+   },
+   "other_pending_cases": {
+    "right": 16,
+    "n": 22
+   }
+  },
+  "items": [
+   {
+    "id": "rot-01",
+    "readable": true,
+    "ipc_bns_sections": {
+     "gold": [],
+     "model": [],
+     "right": true
+    },
+    "custody_start": {
+     "gold": "2022-10-12",
+     "model": "2022-10-12",
+     "right": true
+    },
+    "first_time_offender": {
+     "gold": "not stated",
+     "model": "not stated",
+     "right": true
+    },
+    "other_pending_cases": {
+     "gold": "not stated",
+     "model": "not stated",
+     "right": true
+    }
+   },
+   {
+    "id": "rot-02",
+    "readable": true,
+    "ipc_bns_sections": {
+     "gold": [],
+     "model": [],
+     "right": true
+    },
+    "custody_start": {
+     "gold": "2022-11-19",
+     "model": "2022-11-19",
+     "right": true
+    },
+    "first_time_offender": {
+     "gold": "not stated",
+     "model": "not stated",
+     "right": true
+    },
+    "other_pending_cases": {
+     "gold": "not stated",
+     "model": "not stated",
+     "right": true
+    }
+   },
+   {
+    "id": "rot-03",
+    "readable": true,
+    "ipc_bns_sections": {
+     "gold": [],
+     "model": [
+      [
+       "IPC",
+       "120B"
+      ],
+      [
+       "IPC",
+       "170"
+      ],
+      [
+       "IPC",
+       "384"
+      ],
+      [
+       "IPC",
+       "386"
+      ],
+      [
+       "IPC",
+       "388"
+      ],
+      [
+       "IPC",
+       "419"
+      ],
+      [
+       "IPC",
+       "420"
+      ],
+      [
+       "IPC",
+       "506"
+      ]
+     ],
+     "right": false
+    },
+    "custody_start": {
+     "gold": "2023-02-07",
+     "model": "2023-02-07",
+     "right": true
+    },
+    "first_time_offender": {
+     "gold": true,
+     "model": true,
+     "right": true
+    }
+   },
+   {
+    "id": "rot-04",
+    "readable": true,
+    "ipc_bns_sections": {
+     "gold": [
+      [
+       "IPC",
+       "120B"
+      ],
+      [
+       "IPC",
+       "121"
+      ],
+      [
+       "IPC",
+       "121A"
+      ],
+      [
+       "IPC",
+       "124A"
+      ]
+     ],
+     "model": [
+      [
+       "IPC",
+       "120B"
+      ],
+      [
+       "IPC",
+       "121"
+      ],
+      [
+       "IPC",
+       "121A"
+      ],
+      [
+       "IPC",
+       "124A"
+      ]
+     ],
+     "right": true
+    },
+    "custody_start": {
+     "gold": "2022-07-27",
+     "model": "2022-07-27",
+     "right": true
+    },
+    "first_time_offender": {
+     "gold": "not stated",
+     "model": "not stated",
+     "right": true
+    },
+    "other_pending_cases": {
+     "gold": "not stated",
+     "model": "not stated",
+     "right": true
+    }
+   },
+   {
+    "id": "rot-05",
+    "readable": true,
+    "ipc_bns_sections": {
+     "gold": [
+      [
+       "IPC",
+       "120B"
+      ],
+      [
+       "IPC",
+       "419"
+      ],
+      [
+       "IPC",
+       "420"
+      ],
+      [
+       "IPC",
+       "467"
+      ],
+      [
+       "IPC",
+       "468"
+      ],
+      [
+       "IPC",
+       "471"
+      ]
+     ],
+     "model": [
+      [
+       "IPC",
+       "120B"
+      ],
+      [
+       "IPC",
+       "419"
+      ],
+      [
+       "IPC",
+       "420"
+      ],
+      [
+       "IPC",
+       "467"
+      ],
+      [
+       "IPC",
+       "468"
+      ],
+      [
+       "IPC",
+       "471"
+      ]
+     ],
+     "right": true
+    },
+    "custody_start": {
+     "gold": "2024-02-09",
+     "model": "2024-02-09",
+     "right": true
+    },
+    "first_time_offender": {
+     "gold": "not stated",
+     "model": "not stated",
+     "right": true
+    },
+    "other_pending_cases": {
+     "gold": "not stated",
+     "model": "not stated",
+     "right": true
+    }
+   },
+   {
+    "id": "rot-06",
+    "readable": true,
+    "ipc_bns_sections": {
+     "gold": [
+      [
+       "IPC",
+       "120B"
+      ],
+      [
+       "IPC",
+       "274"
+      ],
+      [
+       "IPC",
+       "275"
+      ],
+      [
+       "IPC",
+       "276"
+      ],
+      [
+       "IPC",
+       "420"
+      ],
+      [
+       "IPC",
+       "468"
+      ],
+      [
+       "IPC",
+       "471"
+      ]
+     ],
+     "model": [
+      [
+       "IPC",
+       "120B"
+      ],
+      [
+       "IPC",
+       "274"
+      ],
+      [
+       "IPC",
+       "275"
+      ],
+      [
+       "IPC",
+       "276"
+      ],
+      [
+       "IPC",
+       "420"
+      ],
+      [
+       "IPC",
+       "468"
+      ],
+      [
+       "IPC",
+       "471"
+      ]
+     ],
+     "right": true
+    },
+    "custody_start": {
+     "gold": "2022-11-11",
+     "model": "2022-11-11",
+     "right": true
+    },
+    "first_time_offender": {
+     "gold": "not stated",
+     "model": "not stated",
+     "right": true
+    },
+    "other_pending_cases": {
+     "gold": "not stated",
+     "model": "not stated",
+     "right": true
+    }
+   },
+   {
+    "id": "rot-07",
+    "readable": true,
+    "ipc_bns_sections": {
+     "gold": [
+      [
+       "IPC",
+       "294"
+      ],
+      [
+       "IPC",
+       "420"
+      ],
+      [
+       "IPC",
+       "468"
+      ],
+      [
+       "IPC",
+       "471"
+      ],
+      [
+       "IPC",
+       "506"
+      ]
+     ],
+     "model": [
+      [
+       "IPC",
+       "420"
+      ]
+     ],
+     "right": false
+    },
+    "custody_start": {
+     "gold": "2017-11-13",
+     "model": "2017-11-13",
+     "right": true
+    },
+    "first_time_offender": {
+     "gold": "not stated",
+     "model": "not stated",
+     "right": true
+    }
+   },
+   {
+    "id": "rot-08",
+    "readable": true,
+    "ipc_bns_sections": {
+     "gold": [],
+     "model": [
+      [
+       "IPC",
+       "120B"
+      ],
+      [
+       "IPC",
+       "274"
+      ],
+      [
+       "IPC",
+       "275"
+      ],
+      [
+       "IPC",
+       "276"
+      ],
+      [
+       "IPC",
+       "420"
+      ],
+      [
+       "IPC",
+       "468"
+      ],
+      [
+       "IPC",
+       "471"
+      ]
+     ],
+     "right": false
+    },
+    "custody_start": {
+     "gold": "not stated",
+     "model": "not stated",
+     "right": true
+    },
+    "first_time_offender": {
+     "gold": true,
+     "model": true,
+     "right": true
+    },
+    "other_pending_cases": {
+     "gold": false,
+     "model": "not stated",
+     "right": false
+    }
+   },
+   {
+    "id": "rot-09",
+    "readable": true,
+    "ipc_bns_sections": {
+     "gold": [
+      [
+       "IPC",
+       "354A"
+      ],
+      [
+       "IPC",
+       "354B"
+      ]
+     ],
+     "model": [
+      [
+       "IPC",
+       "354A"
+      ],
+      [
+       "IPC",
+       "354B"
+      ]
+     ],
+     "right": true
+    },
+    "custody_start": {
+     "gold": "2023-03-21",
+     "model": "2023-03-21",
+     "right": true
+    },
+    "first_time_offender": {
+     "gold": true,
+     "model": true,
+     "right": true
+    },
+    "other_pending_cases": {
+     "gold": "not stated",
+     "model": "not stated",
+     "right": true
+    }
+   },
+   {
+    "id": "rot-10",
+    "readable": false,
+    "ipc_bns_sections": {
+     "gold": [],
+     "model": null,
+     "right": false
+    },
+    "custody_start": {
+     "gold": "not stated",
+     "model": null,
+     "right": false
+    },
+    "first_time_offender": {
+     "gold": "not stated",
+     "model": null,
+     "right": false
+    },
+    "other_pending_cases": {
+     "gold": "not stated",
+     "model": null,
+     "right": false
+    }
+   },
+   {
+    "id": "rot-11",
+    "readable": true,
+    "ipc_bns_sections": {
+     "gold": [
+      [
+       "IPC",
+       "120B"
+      ],
+      [
+       "IPC",
+       "170"
+      ],
+      [
+       "IPC",
+       "384"
+      ],
+      [
+       "IPC",
+       "385"
+      ],
+      [
+       "IPC",
+       "388"
+      ],
+      [
+       "IPC",
+       "419"
+      ],
+      [
+       "IPC",
+       "420"
+      ],
+      [
+       "IPC",
+       "506"
+      ]
+     ],
+     "model": [
+      [
+       "IPC",
+       "120B"
+      ],
+      [
+       "IPC",
+       "170"
+      ],
+      [
+       "IPC",
+       "384"
+      ],
+      [
+       "IPC",
+       "385"
+      ],
+      [
+       "IPC",
+       "386"
+      ],
+      [
+       "IPC",
+       "419"
+      ],
+      [
+       "IPC",
+       "420"
+      ],
+      [
+       "IPC",
+       "506"
+      ]
+     ],
+     "right": false
+    },
+    "custody_start": {
+     "gold": "2021-08-08",
+     "model": "2021-08-08",
+     "right": true
+    },
+    "first_time_offender": {
+     "gold": true,
+     "model": true,
+     "right": true
+    },
+    "other_pending_cases": {
+     "gold": true,
+     "model": "not stated",
+     "right": false
+    }
+   },
+   {
+    "id": "rot-12",
+    "readable": true,
+    "ipc_bns_sections": {
+     "gold": [
+      [
+       "IPC",
+       "120B"
+      ],
+      [
+       "IPC",
+       "121"
+      ],
+      [
+       "IPC",
+       "121A"
+      ]
+     ],
+     "model": [
+      [
+       "IPC",
+       "120B"
+      ],
+      [
+       "IPC",
+       "121"
+      ],
+      [
+       "IPC",
+       "121A"
+      ]
+     ],
+     "right": true
+    },
+    "custody_start": {
+     "gold": "2021-08-14",
+     "model": "2021-08-14",
+     "right": true
+    },
+    "first_time_offender": {
+     "gold": "not stated",
+     "model": false,
+     "right": false
+    },
+    "other_pending_cases": {
+     "gold": true,
+     "model": "not stated",
+     "right": false
+    }
+   },
+   {
+    "id": "rot-13",
+    "readable": true,
+    "ipc_bns_sections": {
+     "gold": [],
+     "model": [],
+     "right": true
+    },
+    "custody_start": {
+     "gold": "2025-09-18",
+     "model": "2025-09-18",
+     "right": true
+    },
+    "first_time_offender": {
+     "gold": "not stated",
+     "model": false,
+     "right": false
+    },
+    "other_pending_cases": {
+     "gold": "not stated",
+     "model": "not stated",
+     "right": true
+    }
+   },
+   {
+    "id": "rot-14",
+    "readable": true,
+    "ipc_bns_sections": {
+     "gold": [
+      [
+       "BNS",
+       "103(2)"
+      ],
+      [
+       "BNS",
+       "140(2)"
+      ],
+      [
+       "BNS",
+       "189(2)"
+      ],
+      [
+       "BNS",
+       "190"
+      ],
+      [
+       "BNS",
+       "191(2)"
+      ],
+      [
+       "BNS",
+       "191(3)"
+      ],
+      [
+       "BNS",
+       "61"
+      ]
+     ],
+     "model": [
+      [
+       "BNS",
+       "103(2)"
+      ],
+      [
+       "BNS",
+       "140(2)"
+      ],
+      [
+       "BNS",
+       "189(2)"
+      ],
+      [
+       "BNS",
+       "190"
+      ],
+      [
+       "BNS",
+       "191(2)"
+      ],
+      [
+       "BNS",
+       "191(3)"
+      ],
+      [
+       "BNS",
+       "61"
+      ]
+     ],
+     "right": true
+    },
+    "custody_start": {
+     "gold": "2025-08-27",
+     "model": "2025-08-27",
+     "right": true
+    },
+    "first_time_offender": {
+     "gold": true,
+     "model": true,
+     "right": true
+    },
+    "other_pending_cases": {
+     "gold": false,
+     "model": "not stated",
+     "right": false
+    }
+   },
+   {
+    "id": "rot-15",
+    "readable": true,
+    "ipc_bns_sections": {
+     "gold": [
+      [
+       "IPC",
+       "307"
+      ],
+      [
+       "IPC",
+       "324"
+      ]
+     ],
+     "model": [
+      [
+       "IPC",
+       "307"
+      ]
+     ],
+     "right": false
+    },
+    "custody_start": {
+     "gold": "2021-12-14",
+     "model": "2021-12-14",
+     "right": true
+    },
+    "first_time_offender": {
+     "gold": true,
+     "model": true,
+     "right": true
+    },
+    "other_pending_cases": {
+     "gold": "not stated",
+     "model": "not stated",
+     "right": true
+    }
+   },
+   {
+    "id": "rot-16",
+    "readable": true,
+    "ipc_bns_sections": {
+     "gold": [
+      [
+       "IPC",
+       "120B"
+      ],
+      [
+       "IPC",
+       "417"
+      ],
+      [
+       "IPC",
+       "419"
+      ],
+      [
+       "IPC",
+       "467"
+      ],
+      [
+       "IPC",
+       "468"
+      ],
+      [
+       "IPC",
+       "471"
+      ]
+     ],
+     "model": [
+      [
+       "IPC",
+       "120B"
+      ],
+      [
+       "IPC",
+       "417"
+      ],
+      [
+       "IPC",
+       "419"
+      ],
+      [
+       "IPC",
+       "467"
+      ],
+      [
+       "IPC",
+       "468"
+      ],
+      [
+       "IPC",
+       "471"
+      ]
+     ],
+     "right": true
+    },
+    "custody_start": {
+     "gold": "not stated",
+     "model": "not stated",
+     "right": true
+    },
+    "first_time_offender": {
+     "gold": "not stated",
+     "model": "not stated",
+     "right": true
+    },
+    "other_pending_cases": {
+     "gold": "not stated",
+     "model": "not stated",
+     "right": true
+    }
+   },
+   {
+    "id": "rot-17",
+    "readable": true,
+    "ipc_bns_sections": {
+     "gold": [
+      [
+       "IPC",
+       "120B"
+      ],
+      [
+       "IPC",
+       "306"
+      ],
+      [
+       "IPC",
+       "387"
+      ],
+      [
+       "IPC",
+       "504"
+      ],
+      [
+       "IPC",
+       "506"
+      ]
+     ],
+     "model": [
+      [
+       "IPC",
+       "120B"
+      ],
+      [
+       "IPC",
+       "306"
+      ],
+      [
+       "IPC",
+       "387"
+      ],
+      [
+       "IPC",
+       "504"
+      ],
+      [
+       "IPC",
+       "506"
+      ]
+     ],
+     "right": true
+    },
+    "custody_start": {
+     "gold": "2020-12-01",
+     "model": "2020-12-01",
+     "right": true
+    },
+    "first_time_offender": {
+     "gold": true,
+     "model": true,
+     "right": true
+    },
+    "other_pending_cases": {
+     "gold": false,
+     "model": "not stated",
+     "right": false
+    }
+   },
+   {
+    "id": "rot-18",
+    "readable": true,
+    "ipc_bns_sections": {
+     "gold": [],
+     "model": [],
+     "right": true
+    },
+    "custody_start": {
+     "gold": "2023-08-26",
+     "model": "2023-08-26",
+     "right": true
+    },
+    "first_time_offender": {
+     "gold": "not stated",
+     "model": "not stated",
+     "right": true
+    },
+    "other_pending_cases": {
+     "gold": "not stated",
+     "model": "not stated",
+     "right": true
+    }
+   },
+   {
+    "id": "rot-19",
+    "readable": true,
+    "ipc_bns_sections": {
+     "gold": [
+      [
+       "IPC",
+       "120B"
+      ],
+      [
+       "IPC",
+       "384"
+      ],
+      [
+       "IPC",
+       "409"
+      ]
+     ],
+     "model": [
+      [
+       "BNS",
+       "11"
+      ],
+      [
+       "IPC",
+       "120B"
+      ],
+      [
+       "IPC",
+       "384"
+      ],
+      [
+       "IPC",
+       "409"
+      ]
+     ],
+     "right": false
+    },
+    "custody_start": {
+     "gold": "2024-11-04",
+     "model": "2024-11-04",
+     "right": true
+    },
+    "first_time_offender": {
+     "gold": true,
+     "model": true,
+     "right": true
+    }
+   },
+   {
+    "id": "rot-20",
+    "readable": true,
+    "ipc_bns_sections": {
+     "gold": [
+      [
+       "IPC",
+       "153A"
+      ],
+      [
+       "IPC",
+       "354A"
+      ],
+      [
+       "IPC",
+       "504"
+      ],
+      [
+       "IPC",
+       "505"
+      ],
+      [
+       "IPC",
+       "509"
+      ]
+     ],
+     "model": [
+      [
+       "IPC",
+       "153A"
+      ],
+      [
+       "IPC",
+       "354A"
+      ],
+      [
+       "IPC",
+       "504"
+      ],
+      [
+       "IPC",
+       "505"
+      ],
+      [
+       "IPC",
+       "509"
+      ]
+     ],
+     "right": true
+    },
+    "custody_start": {
+     "gold": "2023-10-20",
+     "model": "2023-10-20",
+     "right": true
+    },
+    "first_time_offender": {
+     "gold": "not stated",
+     "model": false,
+     "right": false
+    },
+    "other_pending_cases": {
+     "gold": true,
+     "model": true,
+     "right": true
+    }
+   },
+   {
+    "id": "rot-21",
+    "readable": true,
+    "ipc_bns_sections": {
+     "gold": [],
+     "model": [],
+     "right": true
+    },
+    "custody_start": {
+     "gold": "2021-01-12",
+     "model": "2021-01-12",
+     "right": true
+    },
+    "first_time_offender": {
+     "gold": "not stated",
+     "model": "not stated",
+     "right": true
+    },
+    "other_pending_cases": {
+     "gold": "not stated",
+     "model": "not stated",
+     "right": true
+    }
+   },
+   {
+    "id": "rot-22",
+    "readable": true,
+    "ipc_bns_sections": {
+     "gold": [
+      [
+       "IPC",
+       "120B"
+      ],
+      [
+       "IPC",
+       "121"
+      ],
+      [
+       "IPC",
+       "121A"
+      ],
+      [
+       "IPC",
+       "124A"
+      ]
+     ],
+     "model": [
+      [
+       "IPC",
+       "120B"
+      ],
+      [
+       "IPC",
+       "121"
+      ],
+      [
+       "IPC",
+       "121A"
+      ],
+      [
+       "IPC",
+       "124A"
+      ]
+     ],
+     "right": true
+    },
+    "custody_start": {
+     "gold": "2022-04-18",
+     "model": "2022-04-18",
+     "right": true
+    },
+    "first_time_offender": {
+     "gold": "not stated",
+     "model": "not stated",
+     "right": true
+    },
+    "other_pending_cases": {
+     "gold": "not stated",
+     "model": "not stated",
+     "right": true
+    }
+   },
+   {
+    "id": "rot-23",
+    "readable": true,
+    "ipc_bns_sections": {
+     "gold": [
+      [
+       "IPC",
+       "143"
+      ],
+      [
+       "IPC",
+       "147"
+      ],
+      [
+       "IPC",
+       "148"
+      ],
+      [
+       "IPC",
+       "149"
+      ],
+      [
+       "IPC",
+       "201"
+      ],
+      [
+       "IPC",
+       "302"
+      ],
+      [
+       "IPC",
+       "325"
+      ],
+      [
+       "IPC",
+       "326"
+      ]
+     ],
+     "model": [
+      [
+       "IPC",
+       "143"
+      ],
+      [
+       "IPC",
+       "147"
+      ],
+      [
+       "IPC",
+       "148"
+      ],
+      [
+       "IPC",
+       "149"
+      ],
+      [
+       "IPC",
+       "201"
+      ],
+      [
+       "IPC",
+       "302"
+      ],
+      [
+       "IPC",
+       "325"
+      ],
+      [
+       "IPC",
+       "326"
+      ]
+     ],
+     "right": true
+    },
+    "custody_start": {
+     "gold": "not stated",
+     "model": "not stated",
+     "right": true
+    },
+    "first_time_offender": {
+     "gold": "not stated",
+     "model": "not stated",
+     "right": true
+    },
+    "other_pending_cases": {
+     "gold": "not stated",
+     "model": "not stated",
+     "right": true
+    }
+   },
+   {
+    "id": "rot-24",
+    "readable": true,
+    "ipc_bns_sections": {
+     "gold": [
+      [
+       "BNS",
+       "351(2)"
+      ],
+      [
+       "BNS",
+       "351(4)"
+      ],
+      [
+       "BNS",
+       "75"
+      ],
+      [
+       "BNS",
+       "78"
+      ],
+      [
+       "BNS",
+       "79"
+      ]
+     ],
+     "model": [
+      [
+       "BNS",
+       "351(2)"
+      ],
+      [
+       "BNS",
+       "351(4)"
+      ],
+      [
+       "BNS",
+       "75"
+      ],
+      [
+       "BNS",
+       "78"
+      ],
+      [
+       "BNS",
+       "79"
+      ]
+     ],
+     "right": true
+    },
+    "custody_start": {
+     "gold": "2025-03-06",
+     "model": "2025-03-06",
+     "right": true
+    },
+    "first_time_offender": {
+     "gold": "not stated",
+     "model": "not stated",
+     "right": true
+    },
+    "other_pending_cases": {
+     "gold": "not stated",
+     "model": "not stated",
+     "right": true
+    }
+   },
+   {
+    "id": "rot-25",
+    "readable": true,
+    "ipc_bns_sections": {
+     "gold": [
+      [
+       "IPC",
+       "381"
+      ],
+      [
+       "IPC",
+       "457"
+      ]
+     ],
+     "model": [
+      [
+       "IPC",
+       "381"
+      ],
+      [
+       "IPC",
+       "457"
+      ]
+     ],
+     "right": true
+    },
+    "custody_start": {
+     "gold": "not stated",
+     "model": "not stated",
+     "right": true
+    },
+    "first_time_offender": {
+     "gold": true,
+     "model": true,
+     "right": true
+    },
+    "other_pending_cases": {
+     "gold": "not stated",
+     "model": "not stated",
+     "right": true
+    }
+   }
+  ]
+ }
+}

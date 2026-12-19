@@ -57,7 +57,7 @@
         <li class="stat">
           <span class="stat-label">Real High Court orders</span>
           <span class="stat-value"><span class="from">136</span><span class="arrow" aria-hidden="true">&rarr;</span>169<span class="of">/208</span></span>
-          <span class="stat-note">Facts read right, 54 orders</span>
+          <span class="stat-note">Facts read right, 54 orders (paired test p = 0.000002)</span>
         </li>
         <li class="stat">
           <span class="stat-label">Marathi, never trained</span>
@@ -69,7 +69,7 @@
         <summary>See all results, including where it still loses</summary>
         <p><strong>Right bail decisions, untrained 4B against Rihai-479</strong> (notes never used for training):</p>
         <ul class="scorecard">
-          <li><strong>25 real High Court bail orders, answers fixed in advance:</strong> facts read right 57 to 76 of 97; offence sections 7 to 17 of 25. All 54 orders (29 added later, same method): 136 to 169 of 208.</li>
+          <li><strong>25 real High Court bail orders, answers fixed in advance:</strong> facts read right 57 to 76 of 97 (runs 2 and 3, added later: 77 and 79); offence sections 7 to 17 of 25. All 54 orders (29 added later, same method): 136 to 169 of 208. Paired check added after the results: 41 facts only Rihai-479 read right, 8 only the untrained model (exact McNemar test, p = 0.000002).</li>
           <li><strong>700 frozen test notes:</strong> 82.9% to 98.9% (wrong decisions 17.1% to 1.1%). An untrained 27B, about 7 times larger, with the full rule: 97.9%.</li>
           <li><strong>216 fresh notes in real jail formats, made after training:</strong> 71.3% to 99.5%. Untrained 27B with the full rule: 91.2%.</li>
           <li><strong>Same notes with typos and scan errors (686 kept):</strong> 80.2% to 96.4%.</li>
@@ -77,6 +77,17 @@
           <li><strong>Hardest 114 notes:</strong> 66.7% to 81.3% (mean of three runs); here the 27B reads better (98.2%).</li>
         </ul>
         <p>A person checks every result. Details and check commands: <a href="https://huggingface.co/abhi-0404/rihai-479-qwen3.5-4b" target="_blank" rel="noopener">model card</a>.</p>
+      </details>
+      <details class="headline-result">
+        <summary>How Adaption's tools shaped the model</summary>
+        <ul class="scorecard">
+          <li><strong>Visualize:</strong> showed the model failed most on jail-register shorthand (u/s, DOA, JC), and our 14,518 training rows had none of it. We added a step that writes the shorthand out in full before the model reads a note (no retraining): the hardest notes rose in all three training runs, run 1 from 80.7% to 86.0%. Next training set adds jail-register notes.</li>
+          <li><strong>Invent a Dataset:</strong> made 4,018 hard, story-like notes. With them, three training runs sit within 1.8 points on the hardest notes; earlier data swung 11 to 14 points.</li>
+          <li><strong>Adaptive Data:</strong> rewrote 10,500 notes under a fact-keeping Blueprint; 8,759 kept after our fact check, so no rewrite changed a fact the rule engine uses.</li>
+          <li><strong>Expand:</strong> made Marathi (2,241 kept) and Bengali, Tamil, Telugu, Gujarati data for experiments, not the final model, so Marathi is a test of a language it never saw.</li>
+          <li><strong>AutoScientist:</strong> 20+ controlled training runs to pick the settings.</li>
+          <li>1,247 Adaption credits in total, every call logged.</li>
+        </ul>
       </details>
     </section>
 
