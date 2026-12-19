@@ -5,13 +5,31 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Rihai-479</title>
 <meta name="description" content="Checks Section 479 BNSS bail eligibility from the facts of a case. Runs fully in your browser.">
+<meta name="theme-color" content="#0b1220">
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
+<header class="topbar">
+  <div class="topbar-inner">
+    <a class="brand" href="https://huggingface.co/abhi-0404/rihai-479-qwen3.5-4b" target="_blank" rel="noopener" aria-label="Rihai-479 model card">
+      <span class="brand-mark" aria-hidden="true">R</span>
+      <span class="brand-name">Rihai-479</span>
+    </a>
+    <nav class="toplinks" aria-label="Project links">
+      <a href="https://huggingface.co/abhi-0404/rihai-479-qwen3.5-4b" target="_blank" rel="noopener">Model</a>
+      <a href="https://huggingface.co/datasets/abhi-0404/rihaibench-479" target="_blank" rel="noopener">Data</a>
+      <a href="https://github.com/abhi-0404/rihai-479" target="_blank" rel="noopener">Code</a>
+    </nav>
+  </div>
+</header>
+
 <main>
-  <h1>Rihai-479</h1>
-  <p id="intro" class="lead"></p>
-  <p id="disclaimer" class="disclaimer"></p>
+  <section class="hero" aria-labelledby="page-title">
+    <p class="eyebrow">Section 479 BNSS &middot; bail eligibility screening</p>
+    <h1 id="page-title">Find undertrials who may already be eligible for bail.</h1>
+    <p id="intro" class="lead"></p>
+    <p id="disclaimer" class="disclaimer"></p>
+  </section>
 
   <div id="loading" class="status" role="status" aria-live="polite">
     <span class="spinner" aria-hidden="true"></span>
@@ -20,18 +38,48 @@
   <div id="load-error" class="status error" role="alert" hidden></div>
 
   <div id="app" hidden>
-    <div class="headline-result">
-      <p><strong>Right bail decisions, untrained 4B against Rihai-479</strong> (notes never used for training):</p>
-      <ul class="scorecard">
-        <li><strong>25 real High Court bail orders, answers fixed in advance:</strong> facts read right 57 to 76 of 97; offence sections 7 to 17 of 25. All 54 orders (29 added later, same method): 136 to 169 of 208.</li>
-        <li><strong>700 frozen test notes:</strong> 82.9% to 98.9% (wrong decisions 17.1% to 1.1%). An untrained 27B, about 7 times larger, with the full rule: 97.9%.</li>
-        <li><strong>216 fresh notes in real jail formats, made after training:</strong> 71.3% to 99.5%. Untrained 27B with the full rule: 91.2%.</li>
-        <li><strong>Same notes with typos and scan errors (686 kept):</strong> 80.2% to 96.4%.</li>
-        <li><strong>Marathi, never seen in training:</strong> 87.5% to 100%.</li>
-        <li><strong>Hardest 114 notes:</strong> 66.7% to 81.3% (mean of three runs); here the 27B reads better (98.2%).</li>
+    <section class="results" aria-labelledby="results-title">
+      <div class="results-head">
+        <h2 id="results-title">Untrained 4B against Rihai-479</h2>
+        <p class="muted">Right bail decisions on notes never used for training.</p>
+      </div>
+      <ul class="stats" aria-label="Key results">
+        <li class="stat">
+          <span class="stat-label">Wrong bail decisions</span>
+          <span class="stat-value"><span class="from">17.1%</span><span class="arrow" aria-hidden="true">&rarr;</span>1.1%</span>
+          <span class="stat-note">700 frozen test notes</span>
+        </li>
+        <li class="stat">
+          <span class="stat-label">Fresh notes, real jail formats</span>
+          <span class="stat-value"><span class="from">71.3%</span><span class="arrow" aria-hidden="true">&rarr;</span>99.5%</span>
+          <span class="stat-note">Untrained 27B: 91.2%</span>
+        </li>
+        <li class="stat">
+          <span class="stat-label">Real High Court orders</span>
+          <span class="stat-value"><span class="from">136</span><span class="arrow" aria-hidden="true">&rarr;</span>169<span class="of">/208</span></span>
+          <span class="stat-note">Facts read right, 54 orders</span>
+        </li>
+        <li class="stat">
+          <span class="stat-label">Marathi, never trained</span>
+          <span class="stat-value"><span class="from">87.5%</span><span class="arrow" aria-hidden="true">&rarr;</span>100%</span>
+          <span class="stat-note">Right bail decisions</span>
+        </li>
       </ul>
-      <p>A person checks every result. Details and check commands: <a href="https://huggingface.co/abhi-0404/rihai-479-qwen3.5-4b" target="_blank" rel="noopener">model card</a>.</p>
-    </div>
+      <details class="headline-result">
+        <summary>See all results, including where it still loses</summary>
+        <p><strong>Right bail decisions, untrained 4B against Rihai-479</strong> (notes never used for training):</p>
+        <ul class="scorecard">
+          <li><strong>25 real High Court bail orders, answers fixed in advance:</strong> facts read right 57 to 76 of 97; offence sections 7 to 17 of 25. All 54 orders (29 added later, same method): 136 to 169 of 208.</li>
+          <li><strong>700 frozen test notes:</strong> 82.9% to 98.9% (wrong decisions 17.1% to 1.1%). An untrained 27B, about 7 times larger, with the full rule: 97.9%.</li>
+          <li><strong>216 fresh notes in real jail formats, made after training:</strong> 71.3% to 99.5%. Untrained 27B with the full rule: 91.2%.</li>
+          <li><strong>Same notes with typos and scan errors (686 kept):</strong> 80.2% to 96.4%.</li>
+          <li><strong>Marathi, never seen in training:</strong> 87.5% to 100%.</li>
+          <li><strong>Hardest 114 notes:</strong> 66.7% to 81.3% (mean of three runs); here the 27B reads better (98.2%).</li>
+        </ul>
+        <p>A person checks every result. Details and check commands: <a href="https://huggingface.co/abhi-0404/rihai-479-qwen3.5-4b" target="_blank" rel="noopener">model card</a>.</p>
+      </details>
+    </section>
+
     <div class="tabs" role="tablist" aria-label="Sections">
       <button role="tab" id="tab-check" aria-controls="panel-check" aria-selected="true">Check the facts</button>
       <button role="tab" id="tab-screen" aria-controls="panel-screen" aria-selected="false" tabindex="-1">Screen a list</button>
@@ -41,7 +89,7 @@
     </div>
 
     <section id="panel-check" role="tabpanel" aria-labelledby="tab-check">
-      <p id="check-help"></p>
+      <p id="check-help" class="panel-help"></p>
       <form id="check-form" autocomplete="off">
         <label for="offences">Offences (one per line)</label>
         <textarea id="offences" rows="3">BNS 351(2)</textarea>
@@ -78,7 +126,7 @@
 
     <section id="panel-screen" role="tabpanel" aria-labelledby="tab-screen" hidden>
       <p class="disclaimer">Screening aid: a person checks every result. Runs in your browser; nothing is uploaded.</p>
-      <p>Paste a list with one person per row, or choose a .csv file. Each row goes through the same
+      <p class="panel-help">Paste a list with one person per row, or choose a .csv file. Each row goes through the same
       rule engine as the "Check the facts" tab.</p>
       <details class="format">
         <summary>Which columns does the list need?</summary>
@@ -100,7 +148,7 @@
         <button type="button" id="screen-run" class="primary">Screen the list</button>
         <button type="button" id="screen-sample">Load sample list</button>
         <button type="button" id="screen-download" disabled>Download results (CSV)</button>
-        <button type="button" id="screen-clear">Clear</button>
+        <button type="button" id="screen-clear" class="ghost">Clear</button>
       </div>
       <div id="screen-error" class="status error" role="alert" hidden></div>
       <div id="screen-out" aria-live="polite" hidden>
@@ -120,7 +168,7 @@
     </section>
 
     <section id="panel-examples" role="tabpanel" aria-labelledby="tab-examples" hidden>
-      <p id="examples-help"></p>
+      <p id="examples-help" class="panel-help"></p>
       <label for="pick">Pick an example</label>
       <select id="pick"></select>
       <label for="note-box">The case note</label>
@@ -129,7 +177,7 @@
     </section>
 
     <section id="panel-compare" role="tabpanel" aria-labelledby="tab-compare" hidden>
-      <p id="compare-help">Browse frozen test notes and see how the untrained Qwen3.5-4B and Rihai-479
+      <p id="compare-help" class="panel-help">Browse frozen test notes and see how the untrained Qwen3.5-4B and Rihai-479
       (the final model, run 1) each read them. Both are scored the same way: the facts the model
       read go to the same rule engine, and its decision is compared with the answer key.</p>
       <p class="muted" id="cmp-about">These are synthetic benchmark notes written for this project: no real
@@ -184,14 +232,21 @@
       <div id="model-out" class="result" aria-live="polite"></div>
     </section>
   </div>
-
-  <footer>
-    Model: <a href="https://huggingface.co/abhi-0404/rihai-479-qwen3.5-4b">huggingface.co/abhi-0404/rihai-479-qwen3.5-4b</a> .
-    Data: <a href="https://huggingface.co/datasets/abhi-0404/rihaibench-479">huggingface.co/datasets/abhi-0404/rihaibench-479</a> .
-    Code: <a href="https://github.com/abhi-0404/rihai-479">github.com/abhi-0404/rihai-479</a> .
-    Everything you type stays in your browser.
-  </footer>
 </main>
+
+<footer class="site-footer">
+  <div class="footer-inner">
+    <p class="footer-privacy">Everything you type stays in your browser.</p>
+    <p class="footer-links">
+      Model: <a href="https://huggingface.co/abhi-0404/rihai-479-qwen3.5-4b">huggingface.co/abhi-0404/rihai-479-qwen3.5-4b</a>
+      <span aria-hidden="true">&middot;</span>
+      Data: <a href="https://huggingface.co/datasets/abhi-0404/rihaibench-479">huggingface.co/datasets/abhi-0404/rihaibench-479</a>
+      <span aria-hidden="true">&middot;</span>
+      Code: <a href="https://github.com/abhi-0404/rihai-479">github.com/abhi-0404/rihai-479</a>
+    </p>
+    <p class="footer-note">Rihai means release. A screening aid, not legal advice.</p>
+  </div>
+</footer>
 
 <script src="https://cdn.jsdelivr.net/npm/marked@18.4.1/lib/marked.umd.js" defer></script>
 <script src="https://cdn.jsdelivr.net/npm/dompurify@3.5.1/dist/purify.min.js" defer></script>
