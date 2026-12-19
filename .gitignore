@@ -25,3 +25,6 @@ private_notes/
 .env*
 !.env.example
 kaggle.json
+
+# demo video and thumbnail work in progress (local only)
+demo/

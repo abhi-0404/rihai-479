@@ -122,3 +122,26 @@ SHA-256 of data/real_orders_test_2/inputs.jsonl: `944845cb95f534378f4c51b818bd02
 SHA-256 of scripts/score_real_orders_test_2.py: `d1ef82d62dd476631710a45988c78d531c1f41d07c5cb176116ac1010f81449f` (it uses scripts/score_real_orders_test.py, `e6a082e6...` as above, unchanged)
 
 Run: `uv run --offline python scripts/build_real_orders_test_labels.py real_orders_test_2`, then after the Kaggle run `uv run --offline python scripts/score_real_orders_test_2.py`.
+
+## Set 2 results (added after the runs, 19 Dec 2026)
+
+Pre-registration: public commit [a43249a](https://github.com/abhi-0404/rihai-479/commit/a43249aa4ee54e84bf04e235a170d043dcc22e14), pushed at 17:03 IST, before the models ran. Private Kaggle T4 kernel rihai-eval-rot2-4b, finished at 17:33 IST, one run each, scored with the unchanged scorer (`scripts/score_real_orders_test_2.py`). Nothing in the protocol, inputs, labels or scorer was changed. Raw answers: runs/eval/qwen3.5-4b/zero_shot/rot2/ and runs/eval/qwen3.5-4b__v2inv/zero_shot/rot2/; per-order detail: runs/eval/real_orders_test_2_results.json.
+
+| Fact read right | Set 2: scored | Untrained 4B | Final model (run 1) | Both sets: scored | Untrained 4B | Final model (run 1) |
+|---|---|---|---|---|---|---|
+| IPC/BNS sections (exact set) | 27 | 15 | 23 | 52 | 22 | 40 |
+| Custody start date | 27 | 24 | 25 | 52 | 42 | 49 |
+| First-time offender | 29 | 23 | 27 | 54 | 40 | 46 |
+| Other pending cases | 28 | 17 | 18 | 50 | 32 | 34 |
+| All four facts | 111 | 79 | 93 | 208 | 136 | 169 |
+| Answer could be read at all | 29 | 26 | 29 | 54 | 45 | 53 |
+
+Strictly valid JSON on set 2: untrained 15 of 29, final model 5 of 29 (24 of its answers write a special-Act charge under its own law and are read by the product path, as in set 1).
+
+What went wrong for the final model on set 2, read from the raw answers:
+- Other pending cases (10 misses): 9 times it answered "not stated" where the order says whether there is another case (7 of these say there is none, 2 say there is one), and once it said "no other case" where the order lists other cases still open. This is the same weakness as in set 1, and the largest one on real orders.
+- Sections (4 misses): one kept "r/w 34" inside a section ("506(R/W34)"), one dropped the abetment section 109, one wrote NDPS sections under BNS, and one wrote IPC sections under the code BNS.
+- Custody date (2 misses): one took the date from the nominal roll (22 Dec 2020) where the order also states arrest on 15 Dec 2020; one turned "arrest in August 2019" into 2019-08-01, where only a month is stated.
+- First-time offender (2 misses): "convicted before" where the order says "not a first-time offender" or "past involvement" without stating a conviction.
+
+Reading the result: set 2 agrees with set 1. The final model reads real court text better than the untrained model on every fact, most clearly on the sections and on giving an answer that can be read, and only a little better on other pending cases, where both models are weak. Same limits as set 1: AI-written labels (two independent readings, not a lawyer), one run per model, court orders not jail notes; set 2 also repeats three fact patterns.
