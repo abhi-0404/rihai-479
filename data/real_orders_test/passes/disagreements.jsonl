@@ -1,0 +1,3 @@
+{"id": "rot-03", "field": "other_pending_cases", "pass_a": true, "pass_b": "not stated"}
+{"id": "rot-07", "field": "other_pending_cases", "pass_a": "not stated", "pass_b": true}
+{"id": "rot-19", "field": "other_pending_cases", "pass_a": false, "pass_b": "not stated"}
