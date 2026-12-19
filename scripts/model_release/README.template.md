@@ -54,6 +54,7 @@ datasets:
 | Marathi, never seen in training | 200 | 87.5% | 100.0% in all three | not run |
 | Hardest notes | 114 | 66.7% | 81.3% (mean of three) | 27B with the full rule: 98.2% (it reads these better) |
 
+- Real documents: on 25 real High Court bail orders, with the answers fixed and published before any model run, Rihai-479 read 76 of 97 facts right and the untrained 4B 57 of 97 (offence sections 17 vs 7 of 25). This scores fact reading, not the decision; see "Real court orders (pre-registered)" below.
 - Safety: on the fresh notes the untrained 4B showed 7 people charged with a life-or-death offence (excluded by law) as eligible; Rihai-479 did that 0 times in all three runs. On the hardest notes it never wrongly says "eligible now" (0 of 114, all three runs).
 - Fairness: changing only the person's name changes the decision on 0.5% of notes (untrained 6.5%).
 - Adaption, 1,247 credits, every call logged: Adaptive Data (Blueprint rewrite with a fact check, Invent a Dataset), AutoScientist (20+ controlled runs, final recipe repeated three times), Visualize (found the training data has no jail-register shorthand u/s, DOA, JC; spelling it out lifted the hardest notes in all three runs, run 1 80.7% to 86.0%; see "How Visualize was used").
