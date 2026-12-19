@@ -35,7 +35,7 @@ datasets:
 **A 4B open model that reads messy jail case notes (English, Hindi, Hinglish; tested on Marathi too) and picks out the undertrials the law already says can be considered for bail. On our 700-note frozen test set, wrong bail decisions fall from 17.1% (untrained model) to 1.1% (final model, 98.9% right). Three separate training runs agree: 98.9 / 98.4 / 97.9%.**
 
 - **What is synthetic:** every training and test note (templates, notes rewritten or invented by a language model, agent-written for the messy sets). They look like jail records but are not real files; accuracy on real jail files is unknown.
-- **What is real:** 8 real High Court orders, an audit and not a score. The final model gave a usable answer on 4 of 8 under the strict reading, and the app's later fix (made after seeing these orders) gets all 8 ([the 8 orders](https://github.com/abhi-0404/rihai-479/blob/main/docs/assets/real_orders.md)). The court granted bail in 6 of the 8 and the rule engine disagrees with the courts on most of them, so a lawyer reviews every case.
+- **What is real:** 8 real High Court orders, an audit and not a score. The final model gave a usable answer on 4 of 8 under the strict reading, and the app's later fix (made after seeing these orders) gets all 8 ([the 8 orders](https://github.com/abhi-0404/rihai-479/blob/main/docs/assets/real_orders.md)). The court granted bail in 6 of the 8 and the rule engine disagrees with the courts on most of them, so a lawyer reviews every case. Plus a pre-registered test on 25 more real orders, scoring how each fact is read: facts read right 76 of 97 for Rihai-479, 57 of 97 untrained (see "Real court orders (pre-registered)").
 - **Known weakness:** on the 114 hardest notes the final model reads 81.3% right and an untrained 27B model given the full rule reads 98.2% (it reads these better). Version 1.1, retrained with jail-register notes, is in progress; the numbers on this page do not change.
 
 ![Rihai-479 results: wrong bail decisions 17.1% to 1.1% on 700 frozen test notes; fresh notes 71.3% to 99.5% (27B: 91.2%); level with a model 7 times larger, 98.9% vs 97.9%; typos and scan errors 80.2% to 96.4%; Marathi, never trained, 87.5% to 100%](https://huggingface.co/abhi-0404/rihai-479-qwen3.5-4b/resolve/main/assets/results_card.png)
@@ -190,6 +190,22 @@ Full error analysis, with examples: `docs/assets/error_analysis.md` in the repos
 "Invented law sections" counts offence sections the model wrote that are neither in the answer key
 nor in the note. "Missing facts also listed" is the share of the facts the note leaves out that the
 model also listed as missing.
+
+### Real court orders (pre-registered)
+
+The one test on real documents. On 19 Dec we took 25 public High Court bail orders (2024-2026, 11 High Courts, found on Indian Kanoon), copied only the passages that state the facts, replaced every name with "the accused", and wrote down the right answer for each fact. The protocol, the 25 inputs and the SHA-256 of the answers were pushed to GitHub before any model saw the orders ([pre-registration commit](https://github.com/abhi-0404/rihai-479/commit/a98782d79b139a1a0977a4753096b45cb5c3c680)). We score how well each fact is read, not the bail decision, because courts use discretion the rule engine does not model. Orders under special laws (NDPS, UAPA, POCSO, money laundering) are included and scored on the same facts; their own sections are outside our offence tables, so they are not part of the sections check.
+
+| Fact read right | Orders scored | Untrained 4B | Rihai-479 (run 1) |
+|---|---|---|---|
+| IPC/BNS sections (exact list) | 25 | 7 | 17 |
+| Custody start date | 25 | 18 | 24 |
+| First-time offender | 25 | 17 | 19 |
+| Other pending cases | 22 | 15 | 16 |
+| All four facts | 97 facts | 57 | 76 |
+
+The untrained model gave an answer that could not be read on 6 orders, Rihai-479 on 1. Under the strict output format, only 5 of Rihai-479's 25 answers pass as written (untrained: 13), because it records special-law charges such as NDPS under their own law name, which that format does not allow; the app reads these answers and sets those charges aside for a lawyer. Rihai-479's most common slips: reading "habitual criminal" or "previous history" as a past conviction, and answering "not stated" where the order does mention other cases.
+
+Limits: court orders are not jail case notes. The right answers were written by two independent readings by AI models (they agreed on 97 of 100 facts; the 3 disagreements are not scored), not by a lawyer or a person, and no model under test wrote them. 25 orders and one run per model: these are counts, not a statistical test. Protocol and full results: [docs/REAL_ORDERS_TEST.md](https://github.com/abhi-0404/rihai-479/blob/main/docs/REAL_ORDERS_TEST.md).
 
 ### What the data changes, run by run (honest comparison)
 
@@ -363,6 +379,8 @@ Kaggle notebook for judges: `notebooks/kaggle_rihai479_demo.ipynb` in the projec
   and test notes were not read by a native speaker.
 - Real-order evidence is thin: 8 real High Court orders, 7 of them excluded by a life offence; the
   engine agreed with the court on 1. It is an audit, not a score.
+  The pre-registered test on 25 more orders scores fact reading only (not the decision), has
+  answers checked by two AI readings and not a lawyer, and is small.
 - The engine counts every day from custody start. Courts may exclude delay caused by the accused,
   so it can say "eligible now" where a court would not.
 - 51 IPC offence-table rows are marked unverified; special laws are not covered; amendments after

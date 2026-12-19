@@ -79,3 +79,25 @@ Both run once on a private Kaggle T4 kernel, the same eval kernel as every other
 - No result from this test is used to train or tune any model.
 
 Run: `uv run --offline python scripts/build_real_orders_test_labels.py` (labels from the two passes), then, after the Kaggle run, `uv run --offline python scripts/score_real_orders_test.py`.
+
+## Results (added after the runs, 19 Dec 2026)
+
+Pre-registration: public commit [a98782d](https://github.com/abhi-0404/rihai-479/commit/a98782d79b139a1a0977a4753096b45cb5c3c680), pushed at 13:06 IST, before the models ran. Private Kaggle T4 kernel rihai-eval-rot-4b, finished 13:27 IST, one run each, nothing changed in the protocol, inputs, labels or scorer. Raw answers: runs/eval/qwen3.5-4b/zero_shot/rot/ and runs/eval/qwen3.5-4b__v2inv/zero_shot/rot/; per-order detail: runs/eval/real_orders_test_results.json.
+
+Facts read right, out of the orders scored for that fact:
+
+| Fact | Orders scored | Untrained Qwen3.5-4B | Final model (run 1) |
+|---|---|---|---|
+| IPC/BNS sections (exact set) | 25 | 7 | 17 |
+| Custody start date | 25 | 18 | 24 |
+| First-time offender | 25 | 17 | 19 |
+| Other pending cases | 22 | 15 | 16 |
+| All four facts together | 97 fact readings | 57 | 76 |
+| Answer could be read at all | 25 | 19 | 24 |
+
+What went wrong, read from the raw answers:
+
+- Untrained model: 6 answers could not be read (broken output or an invalid field), and it often wrote several sections as one entry ("274/275/276/420/468/471/120B/34") or put NDPS, Arms Act or Prevention of Corruption Act sections under the BNS code. The scoring rule counts both as wrong.
+- Final model: the one unreadable answer gave "2024-03" as a custody date (the order says only "since March, 2024"), which the date format rejects. In 19 of 25 answers it wrote special-Act charges under their own law (for example "NDPS") rather than as BNS or IPC, so they were set aside for a lawyer, as the product path does; under the strict benchmark format only 5 of its 25 answers are valid. Section misses (8, one of them the unreadable answer): in the 2 money-laundering orders it listed the IPC sections of the earlier police case that the money-laundering case rests on, which our label rule leaves out (a reader could argue either way); in 3 orders it missed some sections; 1 listed a Prevention of Corruption Act section as BNS; 1 took a section (386) from another FIR named in the same extract and dropped 388. Other pending cases (6 misses, one the unreadable answer): the other 5 are "not stated" where the order does say there is, or is not, another case. First-time offender (6 misses, one the unreadable answer): 3 say "convicted before" where the order speaks only of a "habitual criminal", "previous history" or "multiple criminal antecedents", with no conviction; 1 says "convicted before" where the order says no prior criminal involvement other than the related cases; 1 says "not stated" where the order says no prior criminal involvement.
+
+Reading the result: on real court text the final model reads the sections, the custody date and the case history better than the untrained model, but this is a small test (25 orders, one run per model, no statistical test) and the labels come from two independent AI readings, not a lawyer. Court orders are not jail case notes.

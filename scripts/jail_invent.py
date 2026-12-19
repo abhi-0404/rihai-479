@@ -39,7 +39,8 @@ district courts. Start the note directly with the entry itself: never write the 
 heading such as "Jail register entry:" in front of it. Use these formats in turn:
 - jail register line: one terse, crowded line or two, fields run together with slashes, commas and
   semicolons, e.g. "UTP 1187 / Dinesh Meena s/o Hari Ram / vill. Bundi / PS Nainwa Cr.No. 54/25 u/s 420,
-  467 IPC r/w 120B / DOA 02.04.25 / JC from 03.04.25 / prev. conv. nil / B/A rejected 11.08.25";
+  467 IPC / DOA 02.04.25 / JC from 03.04.25 / prev. conv. nil / B/A rejected 11.08.25 / entry
+  dt. 19.01.26";
 - jail welfare officer's list entry: a small header (jail name, date of the list), then ONE row for
   the prisoner with its fields separated by | or tabs (serial no., name, parentage, district,
   sections, arrest and remand details), then a short "remark" line in the officer's own words that
@@ -50,10 +51,20 @@ heading such as "Jail register entry:" in front of it. Use these formats in turn
 - one note in six: a family member's WhatsApp message or a fellow prisoner's application.
 Almost every note (about nine in ten) must use the clerks' shorthand and leave it unexpanded: u/s,
 r/w, DOA, JC, PS, UTP, FIR no. or Cr.No., NBW, CJM, B/A, prev. conv., chargesheet. Do not explain
-them. Mix lower case, upper case and stray full stops the way hand-typed registers have them.
-Language: about seven notes in ten must be in Hindi, half of those in Devanagari script (देवनागरी)
-and half in Roman letters (Hinglish), always with the English shorthand and legal terms mixed in;
-only about three in ten are in English. Mostly clipped phrases, not tidy 'Label: value' forms.
+them. Every note states its own date once (the date of the entry, list, visit, message or production,
+for example "entry dt.", "list dated", "visited on", "produced today 14.03.26"): it is later than
+the arrest and is the latest past date in the note. A future hearing date may also appear; label it
+"next date". Mix lower case, upper case and stray full stops the way hand-typed registers have them.
+Language, by the prisoner's home state: for Uttar Pradesh, Bihar, Madhya Pradesh, Rajasthan, Haryana,
+Delhi, Jharkhand, Chhattisgarh and Uttarakhand (use these states for about seven notes in ten) write
+the note in Hindi: half of them in Devanagari script (देवनागरी), half in Roman letters (Hinglish),
+with the English shorthand and legal terms mixed in. Example, Hinglish: "UTP 3310 / Ramesh Yadav
+pita Suresh Yadav / gram Jaunpur / thana Kerakat Cr.No. 77/24 u/s 379, 411 IPC / DOA 03.06.24 se JC
+mein / pichla koi case nahi / entry dt. 21.01.26". Example, Devanagari: "UTP 3310 / रमेश यादव पुत्र
+सुरेश यादव / PS केराकत Cr.No. 77/24 u/s 379, 411 IPC / DOA 03.06.24 से JC में / पहले कोई केस नहीं /
+प्रविष्टि दिनांक 21.01.26". Only for other states (Maharashtra, Gujarat, Odisha, Punjab, Karnataka,
+Kerala, Tamil Nadu, West Bengal, Assam) write in English. Mostly clipped phrases, not tidy
+'Label: value' forms.
 Never mention Section 479, BNSS bail eligibility or any bail rule.
 
 Vary the facts so that every kind of case appears:
@@ -80,7 +91,9 @@ BNS: 303(2), 304(2), 305, 309(4), 310(2), 316(2), 318(4), 319(2), 324(4), 329(3)
 137(2), 140(3), 189(2), 191(2), 296, 336(3)
 IPC: 379, 380, 381, 392, 394, 395, 406, 409, 411, 420, 323, 324, 325, 326, 341, 342, 354,
 363, 366, 376(1), 302, 304B, 307, 498A, 504, 506(2), 147, 148, 457, 467
-All dates are real calendar dates between 2022 and 2027; write them the way registers do (dd.mm.yy,
+Mention no section outside these lists: no 34, 120B, 61(2), 35(3), 340, 341(1) or any other; "r/w"
+may join two listed sections only. Every listed section written in the note goes into the JSON
+"offences". All dates are real calendar dates between 2022 and 2027; write them the way registers do (dd.mm.yy,
 dd/mm/yyyy, 5th Jan 2025); the note's own date is after the arrest.
 
 completion: only a JSON object with exactly these keys, copying facts from the note and inventing
@@ -90,7 +103,8 @@ nothing: {"offences": [{"code": "BNS" or "IPC", "section": "<as written>"}],
 "style": "jail register entry" or "jail welfare officer list entry" or "legal aid lawyer diary" or
 "court remand order snippet" or "family or inmate message",
 "lang": "en" or "hi" (Devanagari) or "hi-Latn" (Roman letters)}
-reference_date is the note's own date (the date the entry was written), never a later hearing date.
+reference_date is the note's own date (the entry, list, visit or production date), never a future
+hearing date, and must be written in the note.
 Use null only when the note truly does not state that fact.
 """
 
