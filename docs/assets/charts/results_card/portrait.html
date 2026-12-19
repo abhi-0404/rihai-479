@@ -2,24 +2,28 @@
 <link rel="stylesheet" href="card.css">
 <style>
 body{width:1200px;height:1500px}
-.card{width:1200px;height:1500px;padding:56px 72px 44px}
-h1{font-size:76px}.sub{font-size:30px;margin-top:10px;line-height:1.3}
+.card{width:1200px;height:1500px;padding:44px 72px 36px}
+h1{font-size:68px}.sub{font-size:28px;margin-top:8px;line-height:1.3}
 .pill{display:inline-block;border:1px solid var(--line);border-radius:99px;padding:8px 18px;font-size:20px;color:var(--mut);margin-top:16px}
-.hero{margin-top:24px;padding:28px 44px}
+.hero{margin-top:20px;padding:22px 44px}
 .hero .lab{font-size:22px}
-.hero .big{font-size:130px;margin-top:8px;white-space:nowrap}
-.hero .big .arr{font-size:90px;margin:0 12px}
-.hero .side{font-size:24px;color:var(--mut);line-height:1.4;margin-top:20px}
+.hero .big{font-size:112px;margin-top:8px;white-space:nowrap}
+.hero .big .arr{font-size:78px;margin:0 12px}
+.hero .side{font-size:23px;color:var(--mut);line-height:1.4;margin-top:14px}
+.real{margin-top:20px;padding:26px 40px}
+.real .rl{font-size:19px}.real .rt{font-size:42px;margin-top:6px;line-height:1.1}.real .rs{font-size:23px;margin-top:8px}
+.real .row{display:grid;grid-template-columns:1fr 1fr;gap:28px;margin-top:20px}
+.real .st .k{font-size:19px;text-transform:uppercase;letter-spacing:.05em}.real .st .v{font-size:72px;margin-top:6px}
 .grid{margin-top:20px;display:grid;grid-template-columns:1fr 1fr;gap:18px}
-.tile{padding:22px 28px}
-.tile .num{font-size:50px;margin:10px 0 12px;white-space:nowrap}
+.tile{padding:18px 28px}
+.tile .num{font-size:48px;margin:8px 0 8px;white-space:nowrap}
 .tile .t{font-size:16px}
 .tile .n{font-size:21px;margin-top:6px}
 .lab{font-size:16px}
-.flow{margin-top:22px;flex-direction:column;gap:2px}
-.step{padding:9px 24px;font-size:22px;flex-direction:row;align-items:baseline;gap:14px;justify-content:flex-start}
-.step b{font-size:24px;display:inline;min-width:190px}
-.fa{font-size:18px;justify-content:center;line-height:1}
+.flow{margin-top:20px;gap:8px;height:104px}
+.step{padding:0 16px;font-size:19px;line-height:1.25}
+.step b{font-size:22px;margin-bottom:2px}
+.fa{font-size:26px}
 .foot{margin-top:auto;padding-top:20px;font-size:22px;line-height:1.45}
 .small{font-size:18px;margin-top:10px}
 </style></head><body><div class="card">
@@ -29,6 +33,9 @@ h1{font-size:76px}.sub{font-size:30px;margin-top:10px;line-height:1.3}
 <div class="hero"><div class="lab">Wrong bail decisions</div>
 <div class="big hl"><span class="old" style="color:#ff8a8a">17.1%</span><span class="arr">→</span>1.1%</div>
 <div class="side">A 4B open model reads the note. A published rule engine decides. A person checks every result.</div></div>
+<div class="real"><div class="rl">Real documents</div><div class="rt">25 real High Court bail orders</div><div class="rs">Answers fixed and published before testing</div>
+<div class="row"><div class="st"><div class="k">Facts read right</div><div class="v"><span class="from">57</span> → <span class="to">76</span> <small>of 97</small></div></div>
+<div class="st"><div class="k">Offence sections</div><div class="v"><span class="from">7</span> → <span class="to">17</span> <small>of 25</small></div></div></div></div>
 <div class="grid">
 <div class="tile"><div class="lab">Fresh notes made after training</div><div class="num"><span class="from">71.3%</span> → <span class="to">99.5%</span></div><div class="n">27B model: 91.2%</div></div>
 <div class="tile"><div class="lab">Level with a model 7x larger</div><div class="num"><span class="to">98.9%</span> <span class="from">vs 97.9%</span></div><div class="n">Rihai-479 vs the larger model</div></div>
@@ -36,9 +43,9 @@ h1{font-size:76px}.sub{font-size:30px;margin-top:10px;line-height:1.3}
 <div class="tile"><div class="lab">Marathi, never trained</div><div class="num"><span class="from">87.5%</span> → <span class="to">100%</span></div><div class="n">A language it never saw</div></div>
 </div>
 <div class="flow">
-<div class="step"><b>Messy note</b>Hindi, Roman Hindi, English</div><div class="fa">↓</div>
-<div class="step"><b>4B model</b>reads the facts</div><div class="fa">↓</div>
-<div class="step"><b>Rule engine</b>applies Section 479</div><div class="fa">↓</div>
+<div class="step"><b>Messy note</b>Hindi, Roman Hindi, English</div><div class="fa">→</div>
+<div class="step"><b>4B model</b>reads the facts</div><div class="fa">→</div>
+<div class="step"><b>Rule engine</b>applies Section 479</div><div class="fa">→</div>
 <div class="step last"><b>A person</b>checks</div></div>
 <div class="foot"><b>Open:</b> model, data, browser demo on Hugging Face and Kaggle.<br>Built with Adaption. 1,247 credits.<div class="small">Untrained Qwen3.5-4B vs Rihai-479. Screening aid, not legal advice.</div></div>
 </div></body></html>

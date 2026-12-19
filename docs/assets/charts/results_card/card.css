@@ -25,3 +25,13 @@ h1{font-weight:800;letter-spacing:-.02em}
 .foot{color:var(--mut)}
 .foot b{color:#e8eefc;font-weight:600}
 .small{color:#6f86b0}
+
+.real{background:linear-gradient(135deg,#0f3a3f,#0f2a46);border:2px solid var(--acc);border-radius:22px;box-shadow:0 0 28px rgba(45,212,191,.22)}
+.real .rl{color:var(--acc);font-weight:700;letter-spacing:.06em;text-transform:uppercase}
+.real .rt{font-weight:800;color:#e8eefc;letter-spacing:-.01em}
+.real .rs{color:var(--mut)}
+.real .st .k{color:var(--mut);font-weight:600}
+.real .st .v{font-weight:800;letter-spacing:-.02em;line-height:1.05;white-space:nowrap}
+.real .st .v .from{color:var(--mut);font-weight:600}
+.real .st .v .to{color:var(--acc)}
+.real .st .v small{font-size:.42em;color:var(--mut);font-weight:600;letter-spacing:0}
