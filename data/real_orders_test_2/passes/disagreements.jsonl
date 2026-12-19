@@ -1,0 +1,5 @@
+{"id": "rot2-07", "field": "other_pending_cases", "pass_a": "not stated", "pass_b": true}
+{"id": "rot2-13", "field": "ipc_bns_sections", "pass_a": [["IPC", "307"]], "pass_b": []}
+{"id": "rot2-17", "field": "ipc_bns_sections", "pass_a": [], "pass_b": [["IPC", "149"], ["IPC", "302"], ["IPC", "341"], ["IPC", "342"]]}
+{"id": "rot2-21", "field": "custody_start", "pass_a": "2025-09-16", "pass_b": "2025-09-17"}
+{"id": "rot2-25", "field": "custody_start", "pass_a": "2018-08-06", "pass_b": "not stated"}

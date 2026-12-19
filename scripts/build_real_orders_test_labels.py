@@ -5,7 +5,8 @@ written from the same guide, passes/LABEL_GUIDE.md, by two separate readers that
 other's file) are compared field by field. A field is gold only where both passes agree; otherwise
 it is "disagreement" and is not scored. Writes labels.jsonl and passes/disagreements.jsonl.
 
-Run: uv run --offline python scripts/build_real_orders_test_labels.py
+Run: uv run --offline python scripts/build_real_orders_test_labels.py [real_orders_test_2]
+(the optional argument picks the folder under data/; default is set 1).
 """
 
 from __future__ import annotations
@@ -19,7 +20,7 @@ sys.path.insert(0, str(ROOT / "scripts"))
 
 from real_orders_test_norm import NOT_STATED, section_set  # noqa: E402
 
-DIR = ROOT / "data" / "real_orders_test"
+DIR = ROOT / "data" / (sys.argv[1] if len(sys.argv) > 1 else "real_orders_test")
 FIELDS = ("ipc_bns_sections", "custody_start", "first_time_offender", "other_pending_cases")
 DISAGREE = "disagreement"
 
